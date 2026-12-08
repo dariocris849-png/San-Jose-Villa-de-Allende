@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tarjeta.nombre }} | Villa 360</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}?v=10">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3eadb;
+            color: #1c2931;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 {
+            color: #1c2931;
+        }
+
+        .dorado {
+            color: #b88a39;
+            font-weight: bold;
+        }
+
+        img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .contenido {
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #b88a39;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <p class="dorado">VILLA 360 | EMPRENDIMIENTOS LOCALES</p>
+
+        <h1>{{ tarjeta.nombre }}</h1>
+
+        {% if tarjeta.imagen %}
+            <img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}">
+        {% endif %}
+
+        <p>{{ tarjeta.descripcion }}</p>
+
+        <div class="contenido">
+            {{ tarjeta.contenido|default:"Próximamente encontrarás más información sobre este emprendimiento." }}
+        </div>
+
+        {% include 'opiniones_detalle.html' with categoria='emprendimientos' tarjeta=tarjeta %}
+
+        <a href="{% url 'emprendimientos' %}">
+            Volver a emprendimientos
+        </a>
+
+    </main>
+
+</body>
+</html>

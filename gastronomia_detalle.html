@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}
+{{ tarjeta.nombre }} | Gastronomía Villa 360
+{% endblock %}
+
+{% block contenido %}
+
+<div class="regresar">
+    <a href="{% url 'gastronomia' %}">← Regresar a gastronomía</a>
+</div>
+
+<section class="detalle-editorial">
+    <div class="detalle-galeria">
+        {% if tarjeta.imagen %}
+            <div class="detalle-imagen-principal"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}"></div>
+        {% else %}
+            <div class="detalle-imagen-vacia"><span>🍲</span><p>Fotografía próximamente</p></div>
+        {% endif %}
+        <span class="detalle-pie-imagen">SABORES DE SAN JOSÉ VILLA DE ALLENDE</span>
+    </div>
+
+    <div class="detalle-editorial-contenido">
+        <span class="etiqueta-seccion">VILLA 360 / GASTRONOMÍA</span>
+        <h1>{{ tarjeta.nombre }}</h1>
+        <div class="detalle-linea"></div>
+        <h2>Una tradición de nuestra tierra</h2>
+        <p class="detalle-lugar-descripcion">{{ tarjeta.descripcion }}</p>
+        <div class="detalle-lugar-informacion">{{ tarjeta.contenido|linebreaks }}</div>
+        <div class="detalle-destacado">
+            <span>VILLA 360</span>
+            <p>Conocer nuestros sabores es también preservar la historia y las tradiciones de nuestra comunidad.</p>
+        </div>
+        <a href="{% url 'gastronomia' %}" class="boton">← Volver a los sabores</a>
+    </div>
+</section>
+
+{% include 'opiniones_detalle.html' with categoria='gastronomia' tarjeta=tarjeta %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar a gastronomía": "← Kuejmi kja jñaa ra zi",
+        "Fotografía próximamente": "Joo ra nuu ra xijmiji",
+        "SABORES DE SAN JOSÉ VILLA DE ALLENDE": "JÑAA RA ZI SAN JOSÉ VILLA DE ALLENDE",
+        "VILLA 360 / GASTRONOMÍA": "VILLA 360 / JÑAA RA ZI",
+        "Una tradición de nuestra tierra": "Na jñaa in jñiñi",
+        "Conocer nuestros sabores es también preservar la historia y las tradiciones de nuestra comunidad.": "Nüü in jñaa ra zi joo ngeje pejpi in jñaa yo b'echujnú ne in jñaa in xoñijüme.",
+        "← Volver a los sabores": "← Kuejmi kja jñaa ra zi",
+        "COMUNIDAD VILLA 360": "XOÑIJÜ VILLA 360",
+        "Opiniones de los visitantes": "Jñaa in xoñijü yo nuu",
+        "Calificación promedio:": "Jñiñi:",
+        "Comparte tu experiencia": "Ts'ixki in jñaa gi nuu",
+        "Tu calificación": "In jñiñi",
+        "Selecciona una calificación": "Jñii na jñiñi",
+        "★★★★★ - Excelente": "★★★★★ - Jñiñi mbëfime",
+        "★★★★ - Muy bueno": "★★★★ - Jñiñi",
+        "★★★ - Bueno": "★★★ - Jñiñi",
+        "★★ - Regular": "★★ - Ngeje",
+        "★ - Necesita mejorar": "★ - Ne ra xokü",
+        "Tu opinión": "In jñaa",
+        "Escribe tu experiencia...": "Xot'i in jñaa gi nuu...",
+        "Publicar opinión": "Peji in jñaa",
+        "Responder a esta opinión": "Ñonü in jñaa",
+        "Escribe tu respuesta...": "Xot'i na ñonü...",
+        "Responder": "Ñonü",
+        "Aún no hay opiniones.": "Ngejma dya b'übü jñaa.",
+        "Sé la primera persona en compartir su experiencia.": "Gi mboxkua ra ts'ixki in jñaa gi nuu."
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

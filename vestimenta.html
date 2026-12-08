@@ -1,0 +1,139 @@
+
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Vestimenta | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA DE VESTIMENTA CON IMAGEN DE FONDO -->
+<section class="portada-inicio portada-vestimenta">
+
+    <img
+        class="imagen-portada"
+        src="{% static 'img/fondo10.jpeg' %}"
+        alt="Vestimenta tradicional de San José Villa de Allende"
+    >
+
+    <div class="portada-gastronomia-texto">
+        <span class="etiqueta-seccion"
+              data-es="VILLA 360 / NUESTRA IDENTIDAD"
+              data-maz="VILLA 360 / IN JÑIÑIME">
+            VILLA 360 / NUESTRA IDENTIDAD
+        </span>
+
+        <h2
+            data-es="La vestimenta de San José Villa de Allende"
+            data-maz="In jñüjü San José Villa de Allende">
+            La vestimenta de San José Villa de Allende
+        </h2>
+
+        <p
+            data-es="Conoce las prendas, características y expresiones culturales que forman parte de nuestra identidad."
+            data-maz="Nüü yo jñüjü, yo jñaa ne yo b'echujnú yo b'übü in jñiñime.">
+            Conoce las prendas, características y expresiones culturales que forman parte de nuestra identidad.
+        </p>
+
+        <a href="#vestimenta" class="boton"
+           data-es="Descubrir nuestra vestimenta →"
+           data-maz="Nüü in jñüjü →">
+            Descubrir nuestra vestimenta →
+        </a>
+    </div>
+
+    <div class="simbolo-gastronomia">
+        <span>02</span>
+        <p data-es="Tradición e identidad" data-maz="Jñaa ne jñiñi">
+            Tradición e identidad
+        </p>
+    </div>
+
+</section>
+
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-gastronomia">
+    <span class="etiqueta-seccion" data-es="NUESTRA CULTURA" data-maz="IN JÑATJOME">NUESTRA CULTURA</span>
+
+    <h2 data-es="Prendas que representan nuestra identidad" data-maz="Yo jñüjü yo xorüji in jñiñime">Prendas que representan nuestra identidad</h2>
+
+    <p data-es="La vestimenta forma parte de la identidad cultural de San José Villa de Allende. Sus prendas, materiales y formas de elaboración reflejan conocimientos, costumbres y tradiciones que se han transmitido a través de las generaciones." data-maz="In jñüjü joo b'übü in jñiñi San José Villa de Allende. Yo jñüjü ne yo mbëfi xorüji in jñaa yo b'echujnú.">La vestimenta forma parte de la identidad cultural de San José Villa de Allende. Sus prendas, materiales y formas de elaboración reflejan conocimientos, costumbres y tradiciones que se han transmitido a través de las generaciones.</p>
+
+    <p data-es="Conocer estas expresiones nos permite valorar el trabajo, la historia y las raíces de las comunidades de nuestro municipio." data-maz="Ra nüji yo jñüjü, ra xorüji in mbëfi, in jñaa ne in jñiñi yo xoñijüme.">Conocer estas expresiones nos permite valorar el trabajo, la historia y las raíces de las comunidades de nuestro municipio.</p>
+</section>
+
+<!-- VESTIMENTA -->
+<section class="seccion-gastronomia" id="vestimenta">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="VESTIMENTA TRADICIONAL" data-maz="JÑÜJÜ YO B'ECHUJNÚ">VESTIMENTA TRADICIONAL</span>
+
+        <h2 data-es="Conoce nuestras prendas tradicionales" data-maz="Nüü in jñüjü yo b'echujnú">Conoce nuestras prendas tradicionales</h2>
+
+        <p data-es="Descubre las características y el significado de las prendas que forman parte de nuestra cultura." data-maz="Nüü yo jñüjü ne in jñaa yo b'übü in jñatjome.">Descubre las características y el significado de las prendas que forman parte de nuestra cultura.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for tarjeta in tarjetas %}
+        <article class="tarjeta-lugar">
+
+            {% if tarjeta.imagen %}
+            <div class="imagen-lugar">
+                <img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}" loading="lazy">
+            </div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto">
+                <span>👘</span>
+                <p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p>
+            </div>
+            {% endif %}
+
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar" data-es="VILLA 360 / VESTIMENTA" data-maz="VILLA 360 / JÑÜJÜ">VILLA 360 / VESTIMENTA</span>
+
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="vestimenta">
+                    <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if tarjeta.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+
+                <h3 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz|default:tarjeta.nombre }}">{{ tarjeta.nombre }}</h3>
+
+                <p class="descripcion-lugar" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz|default:tarjeta.descripcion }}">{{ tarjeta.descripcion }}</p>
+
+                <a href="{% url 'vestimenta_detalle' tarjeta.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+
+            </div>
+        </article>
+
+        {% empty %}
+        <div class="sin-lugares" data-es="Próximamente encontrarás más información sobre la vestimenta tradicional de San José Villa de Allende." data-maz="Ra xijmiji gi nuu más jñaa in jñüjü San José Villa de Allende.">
+            Próximamente encontrarás más información sobre la vestimenta tradicional de San José Villa de Allende.
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- INVITACIÓN FINAL -->
+<section class="invitacion-gastronomia">
+    <span>VILLA 360</span>
+
+    <h2 data-es="Nuestra vestimenta conserva parte de nuestra historia." data-maz="In jñüjü pejpi na jñaa yo b'echujnúme.">Nuestra vestimenta conserva parte de nuestra historia.</h2>
+
+    <p data-es="Te invitamos a conocer y valorar las expresiones culturales de San José Villa de Allende." data-maz="Ne ra nüji ra nuu ne ra xorüji in jñatjo San José Villa de Allende.">Te invitamos a conocer y valorar las expresiones culturales de San José Villa de Allende.</p>
+
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}
+

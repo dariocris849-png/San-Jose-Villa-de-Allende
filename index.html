@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Inicio | Villa 360
+{% endblock %}
+
+{% block contenido %}
+
+<!-- PORTADA PRINCIPAL -->
+<section class="portada-inicio">
+
+    <video class="imagen-portada" autoplay muted loop playsinline>
+        <source src="{% static 'video/villa de allende.mp4' %}" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+    </video>
+
+    <div class="portada-texto">
+        <span class="etiqueta">ESTADO DE MÉXICO</span>
+        <h2>San José Villa de Allende</h2>
+        <p class="subtitulo-portada">
+            Un municipio lleno de historia, cultura,
+            tradiciones y personas que mantienen vivas
+            nuestras raíces.
+        </p>
+        <a href="#descubre" class="boton">
+            Conoce nuestro municipio
+        </a>
+    </div>
+
+    <div class="portada-decoracion">
+        <span>VILLA</span>
+        <strong>360°</strong>
+        <p>Un recorrido por nuestra identidad</p>
+    </div>
+
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="bienvenida-inicio">
+    <div class="bienvenida-texto">
+        <span class="etiqueta-seccion">BIENVENIDOS A VILLA 360</span>
+        <h2>Conoce nuestra comunidad</h2>
+        <p>
+            Villa 360 es un espacio dedicado a dar a conocer
+            San José Villa de Allende, su historia, sus
+            costumbres, su gastronomía, sus artesanos y
+            los elementos que forman parte de su identidad.
+        </p>
+        <a href="{% url 'contenido' %}" class="enlace-descubrir">
+            Descubre nuestra historia →
+        </a>
+    </div>
+
+    <div class="bienvenida-destacado">
+        <span>360°</span>
+        <h3>Una mirada a nuestras raíces</h3>
+        <p>Cultura, comunidad e identidad.</p>
+    </div>
+</section>
+
+<!-- SECCIONES PARA DESCUBRIR -->
+<section class="seccion-descubre" id="descubre">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">EXPLORA VILLA 360</span>
+        <h2>Siempre hay más por descubrir</h2>
+        <p>
+            Conoce los diferentes aspectos que hacen
+            especial a San José Villa de Allende.
+        </p>
+    </div>
+
+    <div class="cuadricula-inicio">
+        <a href="{% url 'lugares' %}" class="bloque-inicio bloque-grande bloque-lugares">
+            <img class="imagen-bloque" src="{% static 'img/fondo8.jpeg' %}" alt="Lugares representativos">
+            <div class="bloque-inicio-texto">
+                <span>01 / NUESTRO MUNICIPIO</span>
+                <h3>Lugares representativos</h3>
+                <p>Conoce los espacios naturales, culturales e históricos de nuestra comunidad.</p>
+                <strong>Conocer lugares →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'gastronomia' %}" class="bloque-inicio bloque-gastronomia">
+            <img class="imagen-bloque" src="{% static 'img/fondo4.jpeg' %}" alt="Gastronomía">
+            <div class="bloque-inicio-texto">
+                <span>02 / SABORES</span>
+                <h3>Gastronomía</h3>
+                <p>Los sabores y alimentos de nuestra región.</p>
+                <strong>Descubrir →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'tradiciones' %}" class="bloque-inicio bloque-tradiciones">
+            <img class="imagen-bloque" src="{% static 'img/fondo5.jpeg' %}" alt="Tradiciones">
+            <div class="bloque-inicio-texto">
+                <span>03 / CULTURA</span>
+                <h3>Tradiciones</h3>
+                <p>Nuestras fiestas, costumbres y celebraciones.</p>
+                <strong>Conocer más →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'artesanos' %}" class="bloque-inicio bloque-artesanos">
+            <img class="imagen-bloque" src="{% static 'img/fondo7.jpeg' %}" alt="Artesanos" style="object-position: center 15%;">
+            <div class="bloque-inicio-texto">
+                <span>04 / TALENTO LOCAL</span>
+                <h3>Artesanos</h3>
+                <p>El talento y las creaciones de nuestra comunidad.</p>
+                <strong>Explorar →</strong>
+            </div>
+        </a>
+
+        {% if tarjeta_vestimenta and tarjeta_vestimenta.imagen %}
+<a href="{% url 'vestimenta' %}" class="bloque-inicio bloque-vestimenta">
+    <img class="imagen-bloque"
+         src="{{ tarjeta_vestimenta.imagen.url }}"
+         alt="Vestimenta tradicional">
+    <div class="bloque-inicio-texto">
+        <span>05 / NUESTRA IDENTIDAD</span>
+        <h3>Vestimenta</h3>
+        <p>Conoce la vestimenta y las prendas que forman parte de nuestra cultura.</p>
+        <strong>Descubrir →</strong>
+    </div>
+</a>
+{% endif %}
+
+        <a href="{% url 'emprendimientos' %}" class="bloque-inicio bloque-emprendimientos">
+            <img class="imagen-bloque" src="{% static 'img/fondo6.jpeg' %}" alt="Emprendimientos">
+            <div class="bloque-inicio-texto">
+                <span>05 / COMUNIDAD</span>
+                <h3>Emprendimientos</h3>
+                <p>Negocios, servicios y proyectos de nuestra localidad.</p>
+                <strong>Conocer proyectos →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'contenido' %}" class="bloque-inicio bloque-historia">
+            <img class="imagen-bloque" src="{% static 'img/fondo0.jpeg' %}" alt="Historia y cultura">
+            <div class="bloque-inicio-texto">
+                <span>06 / NUESTRA IDENTIDAD</span>
+                <h3>Historia y cultura</h3>
+                <p>Conoce los conocimientos y la identidad de nuestro municipio.</p>
+                <strong>Leer más →</strong>
+            </div>
+        </a>
+
+
+{% for apartado in apartados %}
+    {% if apartado.enlace %}
+        <a href="{% url apartado.enlace %}" class="bloque-inicio bloque-dinamico">
+    {% else %}
+        <a href="{% url 'apartado_detalle' apartado.slug %}" class="bloque-inicio bloque-dinamico">
+    {% endif %}
+            <div class="bloque-inicio-texto">
+                <span>APARTADO {{ forloop.counter|add:6 }}</span>
+                <h3 data-es="{{ apartado.nombre }}" data-maz="{{ apartado.nombre_maz|default:apartado.nombre }}">{{ apartado.nombre }}</h3>
+                <p data-es="{{ apartado.descripcion }}" data-maz="{{ apartado.descripcion_maz|default:apartado.descripcion }}">{{ apartado.descripcion }}</p>
+                <strong>Descubrir más →</strong>
+            </div>
+        </a>
+{% endfor %}
+
+    </div>
+</section>
+
+<!-- INVITACIÓN FINAL -->
+<section class="invitacion-inicio">
+    <span class="etiqueta-seccion">VILLA 360</span>
+    <h2>Nuestras raíces, nuestra identidad</h2>
+    <p>Cada historia, tradición y rincón de San José Villa de Allende forma parte de lo que somos.</p>
+    <a href="{% url 'contacto' %}" class="boton">Comparte tu información</a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// TRADUCCIÓN INICIO A MAZAHUA (JÑATJO) - usa lo que guardó el login
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "ESTADO DE MÉXICO": "TSIB'ONRO",
+        "Un municipio lleno de historia, cultura, tradiciones y personas que mantienen vivas nuestras raíces.": "Na joo ra xorüji yo jñaa, jñatjo, jñaa yo b'echujnú ne yo nte'e yo pejpi in jñiñi.",
+        "Conoce nuestro municipio": "Nüü in xoñijüme",
+        "Un recorrido por nuestra identidad": "Na joo ra ñ'ejme in jñiñi",
+        "BIENVENIDOS A VILLA 360": "NA JO'O BI Ñ'EJE KJA VILLA 360",
+        "Conoce nuestra comunidad": "Nüü in xoñijüme",
+        "Villa 360 es un espacio dedicado a dar a conocer San José Villa de Allende, su historia, sus costumbres, su gastronomía, sus artesanos y los elementos que forman parte de su identidad.": "Villa 360 joo na ra xorüji San José Villa de Allende, in jñaa, in jñonjü, in yo b'echujnú ne in jñiñi.",
+        "Descubre nuestra historia →": "Nüü in jñaa yo b'echujnú →",
+        "Una mirada a nuestras raíces": "Na joo ra nuu in jñiñi",
+        "Cultura, comunidad e identidad.": "Jñatjo, xoñijü ne jñiñi.",
+        "EXPLORA VILLA 360": "NUU VILLA 360",
+        "Siempre hay más por descubrir": "Ngejma b'übü yo ra nuu",
+        "Conoce los diferentes aspectos que hacen especial a San José Villa de Allende.": "Nüü yo ra xorüji San José Villa de Allende.",
+        "01 / NUESTRO MUNICIPIO": "01 / IN XOÑIJÜME",
+        "Lugares representativos": "Yo jñiñi",
+        "Conoce los espacios naturales, culturales e históricos de nuestra comunidad.": "Nüü yo jñiñi, yo jñaa ne yo b'echujnú in xoñijüme.",
+        "Conocer lugares →": "Nüü yo jñiñi →",
+        "02 / SABORES": "02 / JÑONJÜ",
+        "Gastronomía": "Jñonjü",
+        "Los sabores y alimentos de nuestra región.": "In jñonjü in xoñijüme.",
+        "Descubrir →": "Nüü →",
+        "03 / CULTURA": "03 / JÑATJO",
+        "Tradiciones": "Jñaa yo b'echujnú",
+        "Nuestras fiestas, costumbres y celebraciones.": "In mbaxua, in jñaa ne in b'echujnúme.",
+        "Conocer más →": "Nüü más →",
+        "04 / TALENTO LOCAL": "04 / MBËFI IN XOÑIJÜ",
+        "Artesanos": "Yo b'echujnú",
+        "El talento y las creaciones de nuestra comunidad.": "In mbëfi ne in b'echujnú in xoñijüme.",
+        "Explorar →": "Nüü →",
+        "05 / COMUNIDAD": "05 / XOÑIJÜ",
+        "Emprendimientos": "Mbëfi",
+        "Negocios, servicios y proyectos de nuestra localidad.": "Mbëfi, mbaxua in xoñijüme.",
+        "Conocer proyectos →": "Nüü mbëfi →",
+        "06 / NUESTRA IDENTIDAD": "06 / IN JÑIÑI",
+        "Historia y cultura": "Jñaa yo b'echujnú ne jñatjo",
+        "Conoce los conocimientos y la identidad de nuestro municipio.": "Nüü in mbaxua ne in jñiñi in xoñijüme.",
+        "Leer más →": "Xorü más →",
+        "Descubrir más →": "Nüü más →",
+        "VILLA 360": "VILLA 360",
+        "Nuestras raíces, nuestra identidad": "In jñiñi, in jñatjo",
+        "Cada historia, tradición y rincón de San José Villa de Allende forma parte de lo que somos.": "Kada jñaa, kada jñaa yo b'echujnú ne kada joo San José Villa de Allende joo in jñiñime.",
+        "Comparte tu información": "Ts'ixki in jñaa",
+        "Tu navegador no puede reproducir este video.": "In jñaa dya ra nuu."
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

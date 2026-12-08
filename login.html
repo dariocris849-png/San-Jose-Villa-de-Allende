@@ -1,0 +1,151 @@
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso | Villa 360</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}?v=10">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #fff;
+            background:
+                linear-gradient(120deg, rgba(38,20,24,.52), rgba(91,40,49,.32)),
+                var(--villa-auth-background) center/cover no-repeat fixed;
+        }
+        .contenedor {
+            width: min(420px, 100%);
+            padding: 34px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.34);
+            border-radius: 24px;
+            background: rgba(255,252,246,.78);
+            color: #30282a;
+            box-shadow: 0 24px 70px rgba(27,13,16,.32);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        h1 { margin: 0; color: #652938; letter-spacing: 2px; }
+        h2 { margin: 18px 0 6px; }
+        .dorado { color: #9a702c; font-weight: 800; letter-spacing: .5px; }
+        #txt-desc { color: #5e5657; }
+        form { margin-top: 20px; }
+        input {
+            width: 100%;
+            margin: 7px 0;
+            padding: 14px 15px;
+            border: 1px solid rgba(91,55,61,.18);
+            border-radius: 12px;
+            background: rgba(255,255,255,.92);
+            color: #30282a;
+            font: inherit;
+        }
+        input:focus {
+            outline: none;
+            border-color: #9a702c;
+            box-shadow: 0 0 0 3px rgba(154,112,44,.12);
+        }
+        button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 13px;
+            border: 0;
+            border-radius: 12px;
+            background: #713144;
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(113,49,68,.18);
+            transition: .25s ease;
+        }
+        button:hover { background: #8b3a4e; transform: translateY(-1px); }
+        a { color: #713144; font-weight: 800; }
+        .error {
+            margin: 14px 0 0;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(176,0,32,.08);
+            color: #8b1e32;
+        }
+        .selector-idioma-login {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .selector-idioma-login button {
+            width: auto;
+            margin: 0;
+            padding: 7px 12px;
+            border: 1px solid #b88a39;
+            border-radius: 999px;
+            background: rgba(255,255,255,.82);
+            color: #30282a;
+            box-shadow: none;
+            font-size: 13px;
+        }
+        @media (max-width: 520px) {
+            body { padding: 14px; background-attachment: scroll; }
+            .contenedor { padding: 26px 20px; }
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="contenedor">
+        <h1>VILLA 360</h1>
+        <p class="dorado">San José Villa de Allende</p>
+        <h2 id="txt-bienvenido">Bienvenido</h2>
+        <p id="txt-desc">Inicia sesión para descubrir nuestro municipio.</p>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <input id="inp-usuario" type="text" name="usuario" placeholder="Nombre de usuario" autocomplete="username" required>
+            <input id="inp-pass" type="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
+            <button id="btn-login" type="submit">INICIAR SESIÓN</button>
+        </form>
+        <p id="txt-cuenta">¿No tienes cuenta? <a href="{% url 'registro' %}">Crear una cuenta</a></p>
+
+        <div class="selector-idioma-login">
+            <button type="button" onclick="cambiarIdioma('es')" id="btn-es">Español</button>
+            <button type="button" onclick="cambiarIdioma('maz')" id="btn-maz">Mazahua</button>
+        </div>
+    </div>
+
+<script>
+function pintarBotones(idioma){
+    document.getElementById('btn-es').style.background = idioma === 'es' ? '#b88a39' : 'rgba(255,255,255,.82)';
+    document.getElementById('btn-es').style.color = idioma === 'es' ? 'white' : '#30282a';
+    document.getElementById('btn-maz').style.background = idioma === 'maz' ? '#b88a39' : 'rgba(255,255,255,.82)';
+    document.getElementById('btn-maz').style.color = idioma === 'maz' ? 'white' : '#30282a';
+}
+function aplicarMazahua(){
+    document.title = "Kuejmi | Villa 360";
+    document.getElementById('txt-bienvenido').textContent = "Maboxkua";
+    document.getElementById('txt-desc').textContent = "Kuejmi pa gi nuu in xoñijüme.";
+    document.getElementById('btn-login').textContent = "KUEJMI";
+    document.getElementById('txt-cuenta').innerHTML = `¿Dya gi pejpi in kuenta? <a href="{% url 'registro' %}">Jñat'i na kuenta</a>`;
+    document.getElementById('inp-usuario').placeholder = "Jñaa in jñatjo";
+    document.getElementById('inp-pass').placeholder = "Jñaa yo njuu";
+    pintarBotones('maz');
+}
+function cambiarIdioma(idioma){
+    localStorage.setItem('idioma_villa', idioma);
+    document.cookie = "django_language=" + idioma + "; path=/; SameSite=Lax";
+    location.reload();
+}
+if(localStorage.getItem('idioma_villa') === 'maz' || document.documentElement.lang === 'maz'){
+    aplicarMazahua();
+} else {
+    pintarBotones('es');
+}
+</script>
+</body>
+</html>

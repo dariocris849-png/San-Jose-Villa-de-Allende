@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}Mis favoritos | Villa 360{% endblock %}
+
+{% block contenido %}
+
+<section class="perfil-contenedor">
+    <div class="perfil-encabezado">
+        <span>MI CUENTA</span>
+        <h1>Mis favoritos ♥</h1>
+        <p>Descubre nuevamente todo lo que has guardado.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for elemento in tarjetas_favoritas %}
+            <article class="tarjeta-lugar">
+                {% if elemento.tarjeta.imagen %}
+                    <div class="imagen-lugar"><img src="{{ elemento.tarjeta.imagen.url }}" alt="{{ elemento.tarjeta.nombre }}" loading="lazy"></div>
+                {% else %}
+                    <div class="imagen-lugar-sin-foto"><span>♥</span><p>Imagen próximamente</p></div>
+                {% endif %}
+                <div class="contenido-lugar">
+                    <span class="etiqueta-lugar">{{ elemento.categoria }}</span>
+                    <h3>{{ elemento.tarjeta.nombre }}</h3>
+                    <p class="descripcion-lugar">{{ elemento.tarjeta.descripcion }}</p>
+                    <a href="{% url elemento.ruta elemento.tarjeta.slug %}" class="enlace-mapa">Descubrir más →</a>
+                    <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                        {% csrf_token %}
+                        <input type="hidden" name="categoria" value="{{ elemento.categoria_slug }}">
+                        <input type="hidden" name="tarjeta_slug" value="{{ elemento.tarjeta.slug }}">
+                        <button type="submit" class="boton-favorito">♥ Quitar de favoritos</button>
+                    </form>
+                </div>
+            </article>
+        {% empty %}
+            <div class="sin-lugares">
+                <h3>Aún no tienes favoritos.</h3>
+                <p>Explora Villa 360 y guarda los contenidos que más te gusten.</p>
+                <a href="{% url 'inicio' %}" class="boton">Explorar Villa 360 →</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "MI CUENTA": "IN KUENTA",
+        "Mis favoritos ♥": "In jñaa yo gi xorüji ♥",
+        "Descubre nuevamente todo lo que has guardado.": "Nüü jñii yo jñaa yo gi pejpi.",
+        "Imagen próximamente": "Joo ra nuu ra xijmiji",
+        "Descubrir más →": "Nüü más →",
+        "♥ Quitar de favoritos": "♥ Jñii in jñaa yo gi xorüji",
+        "Aún no tienes favoritos.": "Ngejma dya gi pejpi jñaa yo gi xorüji.",
+        "Explora Villa 360 y guarda los contenidos que más te gusten.": "Nüü Villa 360 ne pejpi in jñaa yo gi xorüji más.",
+        "Explorar Villa 360 →": "Nüü Villa 360 →",
+        "Tradiciones": "JÑIÑI",
+        "Gastronomía": "JÑAA YO NUU",
+        "Vestimenta": "JÑÜJÜ",
+        "Lugares turísticos": "JOO",
+        "Emprendimientos": "JÑAA YO JÑAT'I",
+        "Artesanos": "JÑATJO"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block contenido %}
+
+<section class="bienvenida-inicio">
+
+    <div class="bienvenida-texto">
+
+        <span>VILLA 360</span>
+
+        <h2 data-es="{{ apartado.nombre }}" data-maz="{{ apartado.nombre_maz|default:apartado.nombre }}">{{ apartado.nombre }}</h2>
+
+        <p data-es="{{ apartado.descripcion }}" data-maz="{{ apartado.descripcion_maz|default:apartado.descripcion }}">{{ apartado.descripcion }}</p>
+
+        <p class="apartado-contenido" data-es="{{ apartado.contenido }}" data-maz="{{ apartado.contenido_maz|default:apartado.contenido }}">{{ apartado.contenido }}</p>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+window.Villa360I18n.registerMazahua({"VILLA 360": "VILLA 360"});
+</script>
+{% endblock %}

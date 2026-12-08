@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}
+{{ lugar.nombre }} | Villa 360
+{% endblock %}
+
+{% block contenido %}
+
+<div class="regresar">
+    <a href="{% url 'lugares' %}">← Regresar a lugares turísticos</a>
+</div>
+
+<section class="detalle-editorial">
+    <div class="detalle-galeria">
+        {% if lugar.imagen %}
+            <div class="detalle-imagen-principal"><img src="{{ lugar.imagen.url }}" alt="{{ lugar.nombre }}"></div>
+        {% else %}
+            <div class="detalle-imagen-vacia"><span>⌖</span><p>Fotografía próximamente</p></div>
+        {% endif %}
+        <span class="detalle-pie-imagen">DESCUBRE SAN JOSÉ VILLA DE ALLENDE</span>
+    </div>
+
+    <div class="detalle-editorial-contenido">
+        <span class="etiqueta-seccion">VILLA 360 / LUGARES TURÍSTICOS</span>
+        <h1>{{ lugar.nombre }}</h1>
+        <div class="detalle-linea"></div>
+        <h2>Descubre la riqueza de nuestro territorio</h2>
+        <p class="detalle-lugar-descripcion">{{ lugar.descripcion }}</p>
+        <div class="detalle-lugar-informacion">{{ lugar.contenido|linebreaks }}</div>
+
+        {% if lugar.ubicacion %}
+            <div class="detalle-lugar-ubicacion">
+                <h2>Ubicación</h2>
+                <p>{{ lugar.ubicacion }}</p>
+            </div>
+        {% endif %}
+
+        <div class="detalle-destacado">
+            <span>VILLA 360</span>
+            <p>Cada lugar de nuestra comunidad guarda historias, paisajes y experiencias que forman parte de nuestra identidad.</p>
+        </div>
+        <a href="{% url 'lugares' %}" class="boton">← Volver a lugares turísticos</a>
+    </div>
+</section>
+
+{% if lugar.ubicacion %}
+<section class="detalle-lugar-mapa">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">ENCUÉNTRANOS</span>
+        <h2>¿Dónde se encuentra?</h2>
+        <p>{{ lugar.ubicacion }}</p>
+    </div>
+    <iframe src="https://www.google.com/maps?q={{ lugar.nombre|urlencode }},{{ lugar.ubicacion|urlencode }}&output=embed" width="100%" height="400" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+{% endif %}
+
+{% include 'opiniones_detalle.html' with categoria='lugares' tarjeta=lugar %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar a lugares turísticos": "← Kuejmi kja joo",
+        "Fotografía próximamente": "Joo ra nuu ra xijmiji",
+        "DESCUBRE SAN JOSÉ VILLA DE ALLENDE": "NUU SAN JOSÉ VILLA DE ALLENDE",
+        "VILLA 360 / LUGARES TURÍSTICOS": "VILLA 360 / JOO",
+        "Descubre la riqueza de nuestro territorio": "Nüü in jñiñi in jñiñime",
+        "Ubicación": "Joo",
+        "Cada lugar de nuestra comunidad guarda historias, paisajes y experiencias que forman parte de nuestra identidad.": "Kada joo in xoñijüme pejpi jñaa, joo ne jñaa yo b'übü in jñiñime.",
+        "← Volver a lugares turísticos": "← Kuejmi kja joo",
+        "ENCUÉNTRANOS": "NUUME KJA",
+        "¿Dónde se encuentra?": "¿Ja b'übü?"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Contenido | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+<!-- REGRESAR AL INICIO -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-inicio">
+    <img src="{% static 'img/fondo3.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-contenido-texto">
+        <span class="etiqueta-seccion">VILLA 360 / EXPLORA NUESTRO MUNICIPIO</span>
+        <h2>Conoce todo lo que forma parte de nuestra identidad</h2>
+        <p>Un espacio para descubrir la historia, cultura, tradiciones y riqueza de San José Villa de Allende.</p>
+        <a href="#explorar-contenido" class="boton">Explorar contenido →</a>
+    </div>
+    <div class="circulo-contenido">
+        <span>10</span>
+        <p>Temas para descubrir</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-contenido">
+    <span class="etiqueta-seccion">NUESTRA COMUNIDAD</span>
+    <h2>¿Qué puedes encontrar en San José Villa de Allende?</h2>
+    <p>En este espacio podrás encontrar diferentes contenidos relacionados con la cultura, historia, tradiciones y atractivos turísticos de San José Villa de Allende.</p>
+</section>
+
+<!-- LOS DIEZ CONTENIDOS -->
+<section class="explorar-contenido" id="explorar-contenido">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">RECORRE VILLA 360</span>
+        <h2>Todo lo que puedes descubrir</h2>
+        <p>Diez temas que nos permiten conocer y valorar nuestra comunidad.</p>
+    </div>
+
+    <div class="rejilla-contenido">
+        <article class="elemento-contenido"><span class="numero-contenido">01</span><div><h3>Recorridos virtuales</h3><p>Conoce los lugares turísticos mediante recorridos virtuales.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">02</span><div><h3>Lugares representativos</h3><p>Información de los lugares representativos del municipio.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">03</span><div><h3>Tradiciones y costumbres</h3><p>Conoce las tradiciones y costumbres de San José Villa de Allende.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">04</span><div><h3>Leyendas</h3><p>Historias y leyendas de nuestra región.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">05</span><div><h3>Artesanías típicas mazahuas</h3><p>Expresiones artesanales que forman parte de nuestra cultura.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">06</span><div><h3>Gastronomía tradicional</h3><p>Sabores y alimentos tradicionales de nuestro municipio.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">07</span><div><h3>Testimonios de habitantes</h3><p>Experiencias y relatos de personas de nuestra comunidad.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">08</span><div><h3>Galería de imágenes culturales</h3><p>Imágenes relacionadas con nuestra identidad cultural.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">09</span><div><h3>Información histórica</h3><p>Conoce la historia del municipio.</p></div></article>
+        <article class="elemento-contenido"><span class="numero-contenido">10</span><div><h3>Contenido multimedia</h3><p>Recursos digitales para conocer mejor nuestro municipio.</p></div></article>
+    </div>
+</section>
+
+<!-- CATEGORÍAS INFORMATIVAS -->
+<section class="categorias-contenido">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">TRES EJES PRINCIPALES</span>
+        <h2>Conoce nuestro municipio</h2>
+    </div>
+    <div class="tarjetas-categorias">
+        <article class="categoria-contenido"><span>🏛️</span><h3>Cultura</h3><p>Descubre las tradiciones, costumbres y expresiones culturales de la comunidad.</p></article>
+        <article class="categoria-contenido"><span>🌳</span><h3>Turismo</h3><p>Explora lugares representativos y atractivos turísticos de San José Villa de Allende.</p></article>
+        <article class="categoria-contenido"><span>📸</span><h3>Multimedia</h3><p>Conoce el municipio mediante imágenes, recorridos y otros recursos digitales.</p></article>
+    </div>
+</section>
+
+<!-- MENSAJE FINAL -->
+<section class="mensaje-contenido">
+    <span>VILLA 360</span>
+    <h2>Conocer nuestra historia es mantener viva nuestra identidad.</h2>
+    <p>Cada contenido nos acerca un poco más a nuestras raíces.</p>
+    <a href="{% url 'lugares' %}" class="boton">Conocer nuestros lugares →</a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar al inicio": "← Kuejmi kja mboxkua",
+        "VILLA 360 / EXPLORA NUESTRO MUNICIPIO": "VILLA 360 / NUU IN XOÑIJÜ",
+        "Conoce todo lo que forma parte de nuestra identidad": "Nüü kja yo b'übü in jñiñime",
+        "Un espacio para descubrir la historia, cultura, tradiciones y riqueza de San José Villa de Allende.": "Na joo ra nuu in jñaa yo b'echujnú, in jñatjo, in jñaa ne in jñiñi San José Villa de Allende.",
+        "Explorar contenido →": "Nüü mbaxua →",
+        "Temas para descubrir": "Mbaxua ra nuu",
+        "NUESTRA COMUNIDAD": "IN XOÑIJÜME",
+        "¿Qué puedes encontrar en San José Villa de Allende?": "¿Te gi nuu kja San José Villa de Allende?",
+        "En este espacio podrás encontrar diferentes contenidos relacionados con la cultura, historia, tradiciones y atractivos turísticos de San José Villa de Allende.": "Kja in joo gi nuu yo jñii mbaxua in jñatjo, in jñaa yo b'echujnú, in jñaa ne in xoñijü San José Villa de Allende.",
+        "RECORRE VILLA 360": "NUU VILLA 360",
+        "Todo lo que puedes descubrir": "Kja yo b'übü gi nuu",
+        "Diez temas que nos permiten conocer y valorar nuestra comunidad.": "Diez mbaxua ra nuu in xoñijüme.",
+        "Recorridos virtuales": "Mboxkua digital",
+        "Conoce los lugares turísticos mediante recorridos virtuales.": "Nüü in xoñijü kja mboxkua digital.",
+        "Lugares representativos": "Joo jñiñi",
+        "Información de los lugares representativos del municipio.": "Jñaa in joo jñiñi in xoñijü.",
+        "Tradiciones y costumbres": "Jñaa ne jñiñi",
+        "Conoce las tradiciones y costumbres de San José Villa de Allende.": "Nüü in jñaa ne in jñiñi San José Villa de Allende.",
+        "Leyendas": "Jñaa yo b'echujnú",
+        "Historias y leyendas de nuestra región.": "Jñaa yo b'echujnú in xoñijüme.",
+        "Artesanías típicas mazahuas": "B'echujnú Jñatjo",
+        "Expresiones artesanales que forman parte de nuestra cultura.": "B'echujnú yo b'übü in jñatjome.",
+        "Gastronomía tradicional": "Jñaa ra zi",
+        "Sabores y alimentos tradicionales de nuestro municipio.": "Jñaa ra zi yo b'echujnú in xoñijüme.",
+        "Testimonios de habitantes": "Jñaa in xoñijü",
+        "Experiencias y relatos de personas de nuestra comunidad.": "Jñaa in xoñijüme.",
+        "Galería de imágenes culturales": "Joo in joo jñatjo",
+        "Imágenes relacionadas con nuestra identidad cultural.": "Joo in jñiñi jñatjo.",
+        "Información histórica": "Jñaa yo b'echujnú",
+        "Conoce la historia del municipio.": "Nüü in jñaa yo b'echujnú in xoñijü.",
+        "Contenido multimedia": "Mbaxua digital",
+        "Recursos digitales para conocer mejor nuestro municipio.": "Joo digital ra nuu in xoñijüme.",
+        "TRES EJES PRINCIPALES": "JÑII MBËFI MBËFIME",
+        "Conoce nuestro municipio": "Nüü in xoñijüme",
+        "Cultura": "Jñatjo",
+        "Descubre las tradiciones, costumbres y expresiones culturales de la comunidad.": "Nüü in jñaa, in jñiñi ne in jñatjo in xoñijü.",
+        "Turismo": "Xoñijü",
+        "Explora lugares representativos y atractivos turísticos de San José Villa de Allende.": "Nüü in joo jñiñi ne in xoñijü San José Villa de Allende.",
+        "Multimedia": "Joo digital",
+        "Conoce el municipio mediante imágenes, recorridos y otros recursos digitales.": "Nüü in xoñijü kja joo, mboxkua ne joo digital.",
+        "Conocer nuestra historia es mantener viva nuestra identidad.": "Nüü in jñaa yo b'echujnúme joo pejpi in jñiñime.",
+        "Cada contenido nos acerca un poco más a nuestras raíces.": "Kada mbaxua gi xijme ra nuu in jñiñime.",
+        "Conocer nuestros lugares →": "Nüü in joo →"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

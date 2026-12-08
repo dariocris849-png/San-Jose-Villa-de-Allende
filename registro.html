@@ -1,0 +1,232 @@
+
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | Villa 360</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}?v=10">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(120deg, rgba(38,20,24,.52), rgba(91,40,49,.32)),
+                var(--villa-auth-background) center/cover no-repeat fixed;
+            color: #1c2931;
+            padding: 20px 0;
+        }
+
+        .contenedor {
+            width: 90%;
+            max-width: 440px;
+            padding: 35px;
+            background: rgba(255,252,246,.84);
+            border-radius: 18px;
+            box-shadow: 0 8px 25px #0002;
+            text-align: center;
+        }
+
+        h1 { color: #1c2931; margin-bottom: 8px; }
+
+        .dorado {
+            color: #b88a39;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #b88a39;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #9a702c; }
+
+        a { color: #9a702c; }
+
+        .error {
+            color: #b00020;
+            font-size: 14px;
+        }
+
+        .selector-idioma {
+            margin-top: 18px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .selector-idioma button {
+            width: auto;
+            padding: 7px 12px;
+            margin-top: 0;
+            border: 1px solid #b88a39;
+            border-radius: 20px;
+            background: white;
+            color: #1c2931;
+        }
+
+        @media (max-width: 480px) {
+            .contenedor { padding: 25px 20px; }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <div class="contenedor">
+
+        <h1>VILLA 360</h1>
+        <p class="dorado">San José Villa de Allende</p>
+
+        <h2 id="titulo">Crear una cuenta</h2>
+        <p id="descripcion">Regístrate para descubrir nuestro municipio.</p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input
+                id="inp-nombre"
+                type="text"
+                name="nombre"
+                placeholder="Nombre completo"
+                maxlength="150"
+                required
+            >
+
+            <input
+                id="inp-usuario"
+                type="text"
+                name="usuario"
+                placeholder="Nombre de usuario"
+                maxlength="150"
+                required
+            >
+
+            <input
+                id="inp-correo"
+                type="email"
+                name="correo"
+                placeholder="Correo electrónico"
+                required
+            >
+
+            <input
+                id="inp-password"
+                type="password"
+                name="password"
+                placeholder="Crear contraseña"
+                required
+            >
+
+            <input
+                id="inp-confirmar"
+                type="password"
+                name="confirmar"
+                placeholder="Confirmar contraseña"
+                required
+            >
+
+            <button id="btn-registro" type="submit">
+                CREAR CUENTA
+            </button>
+        </form>
+
+        <p id="txt-cuenta">
+            ¿Ya tienes cuenta?
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        </p>
+
+        <div class="selector-idioma">
+            <button type="button" onclick="cambiarIdioma('es')" id="btn-es">
+                Español
+            </button>
+
+            <button type="button" onclick="cambiarIdioma('maz')" id="btn-maz">
+                Mazahua
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function pintarBotones(idioma) {
+            document.getElementById('btn-es').style.background =
+                idioma === 'es' ? '#b88a39' : 'white';
+
+            document.getElementById('btn-es').style.color =
+                idioma === 'es' ? 'white' : '#1c2931';
+
+            document.getElementById('btn-maz').style.background =
+                idioma === 'maz' ? '#b88a39' : 'white';
+
+            document.getElementById('btn-maz').style.color =
+                idioma === 'maz' ? 'white' : '#1c2931';
+        }
+
+        function aplicarMazahua() {
+            document.title = "Jñat'i na kuenta | Villa 360";
+
+            document.getElementById('titulo').textContent = "Jñat'i na kuenta";
+            document.getElementById('descripcion').textContent =
+                "Jñat'i in kuenta pa gi nuu in xoñijüme.";
+
+            document.getElementById('inp-nombre').placeholder = "In chjoo";
+            document.getElementById('inp-usuario').placeholder = "Jñaa in jñatjo";
+            document.getElementById('inp-correo').placeholder = "Correo electrónico";
+            document.getElementById('inp-password').placeholder = "Jñaa yo njuu";
+            document.getElementById('inp-confirmar').placeholder = "Confirma in jñaa";
+
+            document.getElementById('btn-registro').textContent = "JÑAT'I";
+
+            document.getElementById('txt-cuenta').innerHTML =
+                `¿Ya gi pejpi na kuenta?
+                <a href="{% url 'login' %}">Kuejmi</a>`;
+
+            pintarBotones('maz');
+        }
+
+        function cambiarIdioma(idioma) {
+            localStorage.setItem('idioma_villa', idioma);
+            document.cookie = "django_language=" + idioma + "; path=/; SameSite=Lax";
+            location.reload();
+        }
+
+        if (
+            localStorage.getItem('idioma_villa') === 'maz' ||
+            document.documentElement.lang === 'maz'
+        ) {
+            aplicarMazahua();
+        } else {
+            pintarBotones('es');
+        }
+    </script>
+
+</body>
+</html>

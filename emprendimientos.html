@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Emprendimientos | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-emprendimientos">
+    <img src="{% static 'img/fondo6.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-emprendimientos-texto">
+        <span class="etiqueta-seccion" data-es="VILLA 360 / TALENTO LOCAL" data-maz="VILLA 360 / MBËFI IN XOÑIJÜ">VILLA 360 / TALENTO LOCAL</span>
+        <h2 data-es="Emprendimientos que impulsan nuestra comunidad" data-maz="Mbëfi yo pejpi in xoñijüme">Emprendimientos que impulsan nuestra comunidad</h2>
+        <p data-es="Conoce los negocios, servicios y proyectos que contribuyen al desarrollo de San José Villa de Allende." data-maz="Nüü in mbëfi, in joo ne in mbaxua yo pejpi San José Villa de Allende.">Conoce los negocios, servicios y proyectos que contribuyen al desarrollo de San José Villa de Allende.</p>
+        <a href="#emprendimientos" class="boton" data-es="Explorar proyectos →" data-maz="Nüü mbaxua →">Explorar proyectos →</a>
+    </div>
+    <div class="simbolo-emprendimientos">
+        <span>04</span>
+        <p data-es="Ideas que generan oportunidades" data-maz="Mbaxua yo uni joo">Ideas que generan oportunidades</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-emprendimientos">
+    <span class="etiqueta-seccion" data-es="ESFUERZO Y CREATIVIDAD" data-maz="MBËFI NE MBAXUA">ESFUERZO Y CREATIVIDAD</span>
+    <h2 data-es="El talento de nuestra comunidad" data-maz="In mbëfi in xoñijüme">El talento de nuestra comunidad</h2>
+    <p data-es="Los emprendimientos locales representan el esfuerzo, la creatividad y la iniciativa de las personas que buscan desarrollar sus propios negocios y proyectos." data-maz="In mbëfi in xoñijü xorüji in mbëfi, in mbaxua ne in jñiñi in xoñijü yo ne ra b'übü in mbëfi.">Los emprendimientos locales representan el esfuerzo, la creatividad y la iniciativa de las personas que buscan desarrollar sus propios negocios y proyectos.</p>
+    <p data-es="En San José Villa de Allende existen diferentes actividades comerciales y de servicios que contribuyen a la economía de las familias y al crecimiento de las comunidades." data-maz="Kja San José Villa de Allende b'übü yo jñii mbëfi ra pejpi in xoñijü ne in b'übü in xoñijü.">En San José Villa de Allende existen diferentes actividades comerciales y de servicios que contribuyen a la economía de las familias y al crecimiento de las comunidades.</p>
+</section>
+
+<!-- TARJETAS DE EMPRENDIMIENTOS -->
+<section class="seccion-emprendimientos" id="emprendimientos">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="ACTIVIDAD LOCAL" data-maz="MBËFI IN XOÑIJÜ">ACTIVIDAD LOCAL</span>
+        <h2 data-es="Conoce los diferentes emprendimientos" data-maz="Nüü in yo jñii mbëfi">Conoce los diferentes emprendimientos</h2>
+        <p data-es="Distintas iniciativas que forman parte de la actividad económica de nuestro municipio." data-maz="Yo jñii mbaxua yo b'übü in mbëfi in xoñijüme.">Distintas iniciativas que forman parte de la actividad económica de nuestro municipio.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for tarjeta in tarjetas %}
+        <article class="tarjeta-lugar">
+            {% if tarjeta.imagen %}
+            <div class="imagen-lugar"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}" loading="lazy"></div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto"><span>🏪</span><p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p></div>
+            {% endif %}
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar" data-es="VILLA 360 / EMPRENDIMIENTOS" data-maz="VILLA 360 / MBËFI">VILLA 360 / EMPRENDIMIENTOS</span>
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="emprendimientos">
+                    <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if tarjeta.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+                <!-- TARJETA DINÁMICA -->
+                <h3 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz|default:tarjeta.nombre }}">{{ tarjeta.nombre }}</h3>
+                <p class="descripcion-lugar" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz|default:tarjeta.descripcion }}">{{ tarjeta.descripcion }}</p>
+                <a href="{% url 'emprendimiento_detalle' tarjeta.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+            </div>
+        </article>
+        {% empty %}
+            <div class="sin-lugares" data-es="Próximamente encontrarás más información sobre los emprendimientos de Villa de Allende." data-maz="Ra xijmiji gi nuu más jñaa in mbëfi Villa de Allende.">Próximamente encontrarás más información sobre los emprendimientos de Villa de Allende.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- IMPORTANCIA DE APOYAR LO LOCAL -->
+<section class="importancia-emprendimientos">
+    <div class="numero-emprendimiento-grande">05</div>
+    <div class="texto-importancia-emprendimientos">
+        <span class="etiqueta-seccion" data-es="CRECIMIENTO COMUNITARIO" data-maz="B'ÜBÜ IN XOÑIJÜ">CRECIMIENTO COMUNITARIO</span>
+        <h2 data-es="La importancia de apoyar lo local" data-maz="In jñiñi ra peji in xoñijü">La importancia de apoyar lo local</h2>
+        <p data-es="Apoyar los negocios de nuestra comunidad ayuda a fortalecer la economía local, generar oportunidades y reconocer el esfuerzo de las personas emprendedoras." data-maz="Peji in mbëfi in xoñijüme pejpi ra xokü in xoñijü, ra uni joo ne ra nuu in mbëfi in xoñijü.">Apoyar los negocios de nuestra comunidad ayuda a fortalecer la economía local, generar oportunidades y reconocer el esfuerzo de las personas emprendedoras.</p>
+        <p data-es="Este proyecto busca ofrecer un espacio informativo para dar visibilidad a los proyectos y actividades comerciales de San José Villa de Allende." data-maz="In mbaxua ne ra uni na joo ra xorüji in mbaxua ne in mbëfi San José Villa de Allende.">Este proyecto busca ofrecer un espacio informativo para dar visibilidad a los proyectos y actividades comerciales de San José Villa de Allende.</p>
+    </div>
+</section>
+
+<!-- INVITACIÓN -->
+<section class="invitacion-emprendimientos">
+    <span>VILLA 360</span>
+    <h2 data-es="Las grandes ideas también nacen en nuestra comunidad." data-maz="In mbaxua mbëfime ngeje yo b'übü kja in xoñijüme.">Las grandes ideas también nacen en nuestra comunidad.</h2>
+    <p data-es="¿Tienes un emprendimiento? Nos interesa conocer los proyectos y negocios de nuestra comunidad para contribuir a su difusión." data-maz="¿Gi pejpi na mbëfi? Ne ra nüü in mbaxua ne in mbëfi in xoñijüme ra xorüji.">¿Tienes un emprendimiento? Nos interesa conocer los proyectos y negocios de nuestra comunidad para contribuir a su difusión.</p>
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}
+

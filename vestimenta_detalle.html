@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<style>
+  .detalle-fondo{background:#FFF9EE;padding:30px 20px 60px}
+  .btn-regresar{background:#fff;border:1px solid #eee;padding:10px 22px;border-radius:12px;font-weight:700;color:#1e3a4a;text-decoration:none;display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .detalle-grid{max-width:1200px;margin:35px auto 0;display:flex;gap:50px;align-items:flex-start}
+  .detalle-grid .foto{flex:1.1}
+  .detalle-grid .foto img{width:100%;height:580px;object-fit:cover;border-radius:18px;display:block}
+  .pie-foto{color:#999;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:14px}
+  .detalle-grid .info{flex:1;padding-top:10px}
+  .detalle-grid .etiqueta{color:#7a2434;font-size:13px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+  .detalle-grid h1{font-family:serif;font-size:58px;line-height:1.05;color:#1e2e3a;margin:22px 0 18px}
+  .detalle-grid .linea{width:60px;height:3px;background:#b9973a;margin:18px 0 22px}
+  .detalle-grid .sub{color:#7a2434;font-family:serif;font-size:24px;font-weight:700;margin:0 0 10px}
+  .desc-corta{color:#5a6b6b;font-size:17px;line-height:1.8;text-align:center}
+  .desc-larga{color:#5a6b6b;font-size:17px;line-height:1.9;text-align:justify;margin-top:28px}
+  .caja-villa{border-left:4px solid #b9973a;background:#F5EBD3;border-radius:0 12px 12px 0;padding:22px 26px;margin-top:38px}
+  .caja-villa small{color:#7a2434;font-weight:700;letter-spacing:2px;font-size:12px}
+  .caja-villa p{color:#444;font-size:16px;line-height:1.7;margin:10px 0 0}
+  .btn-volver{display:block;width:fit-content;margin:40px auto 0;background:#7a2434;color:#fff;text-decoration:none;padding:14px 30px;border-radius:999px;font-weight:700}
+  .caja-opinion{background:#f9efdb;border-radius:16px;padding:22px;margin:40px auto 0;max-width:1200px}
+  .caja-opinion h3{font-family:serif;font-size:22px;margin:0 0 8px}
+  .caja-opinion p{color:#5a6b6b;font-size:14px}
+  .caja-opinion textarea{width:100%;border:1px solid #e8dcc3;border-radius:10px;padding:12px;min-height:100px;box-sizing:border-box;font-family:inherit}
+  .btn-enviar{background:#7a2434;color:#fff;border:none;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;margin-top:12px}
+  .comentario{background:#fff;border-radius:12px;padding:16px;margin-top:12px}
+  .comentario p{color:#444;margin:8px 0 0;line-height:1.6}
+  @media(max-width:800px){.detalle-grid{flex-direction:column}.detalle-grid .foto img{height:340px}.detalle-grid h1{font-size:38px}}
+</style>
+
+<div class="detalle-fondo">
+  <div style="max-width:1200px;margin:0 auto">
+    <a href="{% url 'vestimenta' %}" class="btn-regresar">← Regresar a vestimenta</a>
+  </div>
+
+  <div class="detalle-grid">
+    <div class="foto">
+      {% if tarjeta.imagen %}
+      <img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}">
+      {% endif %}
+      <p class="pie-foto">Vestimenta de San José Villa de Allende</p>
+    </div>
+    <div class="info">
+      <span class="etiqueta">Villa 360 / Vestimenta</span>
+      <h1 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz }}">{{ tarjeta.nombre }}</h1>
+      <div class="linea"></div>
+      <p class="sub">Una tradición de nuestra tierra</p>
+      <p class="desc-corta" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz }}">{{ tarjeta.descripcion }}</p>
+      <p class="desc-larga" data-es="{{ tarjeta.contenido }}" data-maz="{{ tarjeta.contenido_maz }}">{{ tarjeta.contenido }}</p>
+
+      <div class="caja-villa">
+        <small>VILLA 360</small>
+        <p>Conocer nuestra vestimenta es también preservar la historia y las tradiciones de nuestra comunidad.</p>
+      </div>
+
+      <p style="margin-top:20px;color:#333">⭐ {{ tarjeta.promedio_valoracion|floatformat:1 }} ({{ tarjeta.opiniones.count }} opiniones)</p>
+    </div>
+  </div>
+
+  {% include 'opiniones_detalle.html' with categoria='vestimenta' tarjeta=tarjeta %}
+
+  <a href="{% url 'vestimenta' %}" class="btn-volver">← Volver a vestimenta</a>
+</div>
+{% endblock %}

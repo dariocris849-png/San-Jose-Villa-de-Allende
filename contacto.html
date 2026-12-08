@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+contacto | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-inicio">
+    <img src="{% static 'img/fondo9.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-contacto-texto">
+        <span class="etiqueta-seccion">VILLA 360 / CONECTANDO COMUNIDAD</span>
+        <h2>Contacto con nuestra comunidad</h2>
+        <p>Tu opinión es importante para seguir compartiendo la cultura, las tradiciones y la identidad de San José Villa de Allende.</p>
+    </div>
+</section>
+
+<!-- INFORMACIÓN Y FORMULARIO -->
+<section class="seccion-contacto">
+    <div class="informacion-contacto">
+        <span class="numero-contacto">01 / CONTACTO</span>
+        <h2>¡Nos interesa conocerte!</h2>
+        <p>¿Tienes alguna pregunta, comentario o sugerencia sobre nuestro municipio o sobre esta plataforma? Este espacio está pensado para escucharte.</p>
+
+        <div class="nota-contacto">
+            <span>✦</span>
+            <div>
+                <h3>Tu participación cuenta</h3>
+                <p>Cada mensaje contribuye a mejorar nuestro proyecto y a difundir la riqueza de nuestra comunidad.</p>
+            </div>
+        </div>
+
+        <div class="frase-contacto">
+            <p>"Una comunidad crece cuando sus voces son escuchadas".</p>
+            <span>San José Villa de Allende, Estado de México</span>
+        </div>
+    </div>
+
+    <div class="contenedor-formulario">
+        <div class="encabezado-formulario">
+            <span>ENVÍANOS UN MENSAJE</span>
+            <h2>Formulario de contacto</h2>
+            <p>Completa los siguientes campos.</p>
+        </div>
+
+        <form id="formulario-contacto" method="post">
+            {% csrf_token %}
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" minlength="3" placeholder="Escribe tu nombre" required>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+            <label for="comentarios">Comentarios</label>
+            <textarea id="comentarios" name="comentarios" maxlength="200" placeholder="Escribe aquí tus comentarios..." required></textarea>
+
+            <button type="submit">Enviar información →</button>
+
+            {% if mensaje_enviado %}
+                <p id="mensaje-enviado">{{ mensaje_enviado }}</p>
+            {% endif %}
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar al inicio": "← Kuejmi kja mboxkua",
+        "VILLA 360 / CONECTANDO COMUNIDAD": "VILLA 360 / JÑONJÜ XOÑIJÜ",
+        "Contacto con nuestra comunidad": "Ñonü kja in xoñijüme",
+        "Tu opinión es importante para seguir compartiendo la cultura, las tradiciones y la identidad de San José Villa de Allende.": "In jñaa gi xijme joo ra nuu ra xorüji in jñatjo, in jñaa yo b'echujnú ne in jñiñi San José Villa de Allende.",
+        "01 / CONTACTO": "01 / ÑONÜ",
+        "¡Nos interesa conocerte!": "¡Ne ra nüüchi!",
+        "¿Tienes alguna pregunta, comentario o sugerencia sobre nuestro municipio o sobre esta plataforma? Este espacio está pensado para escucharte.": "¿Gi pejpi na ñonü, na jñaa o na mbëfi in xoñijüme o in plataforma? In joo joo ra ëëchi.",
+        "Tu participación cuenta": "In mbëfi gi nuu",
+        "Cada mensaje contribuye a mejorar nuestro proyecto y a difundir la riqueza de nuestra comunidad.": "Kada jñaa pejpi ra xokü in mbaxua ne ra xorüji in jñatjo in xoñijüme.",
+        "\"Una comunidad crece cuando sus voces son escuchadas\".": "\"Na xoñijü b'übü nu gi ëëji in jñaa yo b'übü.\"",
+        "San José Villa de Allende, Estado de México": "San José Villa de Allende, Estado de México",
+        "ENVÍANOS UN MENSAJE": "PEJIME NA JÑAA",
+        "Formulario de contacto": "Joo ra xot'i ñonü",
+        "Completa los siguientes campos.": "Xokü in joo yo b'übü.",
+        "Nombre completo": "Jñiñi kja",
+        "Correo electrónico": "Correo electrónico",
+        "Comentarios": "Jñaa",
+        "Enviar información →": "Peji jñaa →"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

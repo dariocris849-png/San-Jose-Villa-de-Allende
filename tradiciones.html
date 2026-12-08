@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Tradiciones | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-tradiciones">
+    <img src="{% static 'img/fondo4.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-tradiciones-texto">
+        <span class="etiqueta-seccion" data-es="VILLA 360 / NUESTRA IDENTIDAD" data-maz="VILLA 360 / IN JÑIÑIME">VILLA 360 / NUESTRA IDENTIDAD</span>
+        <h2 data-es="Tradiciones de San José Villa de Allende" data-maz="Jñiñi San José Villa de Allende">Tradiciones de San José Villa de Allende</h2>
+        <p data-es="Conoce las costumbres, celebraciones y expresiones culturales que dan identidad a nuestras comunidades." data-maz="Nüü in jñiñi, in mbaxua ne in jñaa jñatjo yo xorüji jñiñi in xoñijüme.">Conoce las costumbres, celebraciones y expresiones culturales que dan identidad a nuestras comunidades.</p>
+        <a href="#tradiciones" class="boton" data-es="Descubrir nuestras tradiciones →" data-maz="Nüü in jñiñime →">Descubrir nuestras tradiciones →</a>
+    </div>
+    <div class="simbolo-gastronomia">
+        <span>02</span>
+        <p data-es="Cultura y raíces" data-maz="Jñatjo ne jñiñi">Cultura y raíces</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-gastronomia">
+    <span class="etiqueta-seccion" data-es="NUESTRAS RAÍCES" data-maz="IN JÑIÑIME">NUESTRAS RAÍCES</span>
+    <h2 data-es="Costumbres que mantienen viva nuestra historia" data-maz="Jñiñi yo pejpi nza'yo in jñaa yo b'echujnú">Costumbres que mantienen viva nuestra historia</h2>
+    <p data-es="Las tradiciones de San José Villa de Allende forman parte de la identidad de sus habitantes. A través de las celebraciones, la música, las danzas y las reuniones comunitarias se conservan conocimientos y costumbres transmitidos de generación en generación." data-maz="In jñiñi San José Villa de Allende joo b'übü in jñiñi in xoñijü. Kja in mbaxua, in jñaa, in jñaa ne in mbaxua in xoñijü ra pejpi jñiñi yo b'übü in jñaa yo b'echujnú.">Las tradiciones de San José Villa de Allende forman parte de la identidad de sus habitantes. A través de las celebraciones, la música, las danzas y las reuniones comunitarias se conservan conocimientos y costumbres transmitidos de generación en generación.</p>
+    <p data-es="Estas expresiones culturales fortalecen la convivencia y permiten que las nuevas generaciones conozcan y valoren sus raíces." data-maz="In jñaa jñatjo joo ngeje pejpi in mbaxua ne ra jñii in jñaa yo nza'yo ra nüü ne ra xorüji in jñiñi.">Estas expresiones culturales fortalecen la convivencia y permiten que las nuevas generaciones conozcan y valoren sus raíces.</p>
+</section>
+
+<!-- TARJETAS DE TRADICIONES -->
+<section class="seccion-gastronomia" id="tradiciones">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="CULTURA Y COMUNIDAD" data-maz="JÑATJO NE XOÑIJÜ">CULTURA Y COMUNIDAD</span>
+        <h2 data-es="Tradiciones de nuestra región" data-maz="Jñiñi in xoñijüme">Tradiciones de nuestra región</h2>
+        <p data-es="Descubre algunas de las costumbres y celebraciones que forman parte de la riqueza cultural de Villa de Allende." data-maz="Nüü yo jñii jñiñi ne mbaxua yo b'übü in jñiñi jñatjo Villa de Allende.">Descubre algunas de las costumbres y celebraciones que forman parte de la riqueza cultural de Villa de Allende.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for tarjeta in tarjetas %}
+        <article class="tarjeta-lugar">
+            {% if tarjeta.imagen %}
+            <div class="imagen-lugar"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}" loading="lazy"></div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto"><span>🎭</span><p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p></div>
+            {% endif %}
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar" data-es="VILLA 360 / TRADICIONES" data-maz="VILLA 360 / JÑIÑI">VILLA 360 / TRADICIONES</span>
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="tradiciones">
+                    <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if tarjeta.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+                <!-- TARJETA DINÁMICA -->
+                <h3 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz|default:tarjeta.nombre }}">{{ tarjeta.nombre }}</h3>
+                <p class="descripcion-lugar" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz|default:tarjeta.descripcion }}">{{ tarjeta.descripcion }}</p>
+                <a href="{% url 'tradicion_detalle' tarjeta.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+            </div>
+        </article>
+        {% empty %}
+            <div class="sin-lugares" data-es="Próximamente encontrarás más información sobre las tradiciones de Villa de Allende." data-maz="Ra xijmiji gi nuu más jñaa in jñiñi Villa de Allende.">Próximamente encontrarás más información sobre las tradiciones de Villa de Allende.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- INVITACIÓN FINAL -->
+<section class="invitacion-gastronomia">
+    <span>VILLA 360</span>
+    <h2 data-es="Nuestras tradiciones son parte de nuestra identidad." data-maz="In jñiñime joo b'übü in jñiñime.">Nuestras tradiciones son parte de nuestra identidad.</h2>
+    <p data-es="Te invitamos a conocer, compartir y preservar la riqueza cultural de San José Villa de Allende." data-maz="Ne ra nüji ra nuu, ra ts'ixki ne ra pejpi in jñiñi jñatjo San José Villa de Allende.">Te invitamos a conocer, compartir y preservar la riqueza cultural de San José Villa de Allende.</p>
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Buscar | Villa 360
+{% endblock %}
+
+{% block contenido %}
+<section class="seccion-descubre">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">VILLA 360</span>
+        <h2 data-es="Resultados de búsqueda" data-maz="Nüü jñaa">Resultados de búsqueda</h2>
+
+        {% if consulta %}
+            <p><span data-es="Resultados para:" data-maz="Nüü:">Resultados para:</span> <strong data-no-translate>{{ consulta }}</strong></p>
+        {% else %}
+            <p data-es="Escribe algo para comenzar tu búsqueda." data-maz="Xot'i na jñaa pa ra mboxkua.">Escribe algo para comenzar tu búsqueda.</p>
+        {% endif %}
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for resultado in resultados %}
+            <article class="tarjeta-lugar">
+
+                {% if resultado.tarjeta.imagen %}
+                    <div class="imagen-lugar">
+                        <img
+                            src="{{ resultado.tarjeta.imagen.url }}"
+                            alt="{{ resultado.tarjeta.nombre }}"
+                            loading="lazy"
+                        >
+                    </div>
+                {% else %}
+                    <div class="imagen-lugar-sin-foto">
+                        <span>{{ resultado.emoji }}</span>
+                        <p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p>
+                    </div>
+                {% endif %}
+
+                <div class="contenido-lugar">
+                    <span class="etiqueta-lugar">
+                        VILLA 360 / <span data-es="{{ resultado.categoria }}">{{ resultado.categoria }}</span>
+                    </span>
+
+                    {% if resultado.favoritos_habilitados %}
+                        <form
+                            method="POST"
+                            action="{% url 'alternar_favorito' %}"
+                            class="formulario-favorito"
+                        >
+                            {% csrf_token %}
+                            <input type="hidden" name="categoria" value="{{ resultado.categoria_slug }}">
+                            <input type="hidden" name="tarjeta_slug" value="{{ resultado.tarjeta.slug }}">
+                            <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos">
+                                {% if resultado.tarjeta.slug in resultado.favoritos %}♥{% else %}♡{% endif %}
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    <h3 data-es="{{ resultado.tarjeta.nombre }}" data-maz="{{ resultado.tarjeta.nombre_maz|default:resultado.tarjeta.nombre }}">{{ resultado.tarjeta.nombre }}</h3>
+
+                    {% with descripcion=resultado.tarjeta.descripcion|default:"Descubre más información sobre este apartado." %}
+                    <p class="descripcion-lugar" data-es="{{ descripcion }}" data-maz="{{ resultado.tarjeta.descripcion_maz|default:descripcion }}">{{ descripcion }}</p>
+                    {% endwith %}
+
+                    <a
+                        href="{% url resultado.ruta resultado.tarjeta.slug %}"
+                        class="enlace-mapa"
+                    >
+                        <span data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</span>
+                    </a>
+                </div>
+            </article>
+        {% empty %}
+            {% if consulta %}
+                <p class="sin-lugares">
+                    <span data-es="No encontramos resultados para tu búsqueda." data-maz="Dya nuu jñaa yo gi ts'ixki.">No encontramos resultados para tu búsqueda.</span>
+                </p>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

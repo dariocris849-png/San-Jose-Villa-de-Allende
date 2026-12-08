@@ -1,0 +1,643 @@
+
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Villa 360 | {% trans "San José Villa de Allende" %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'estilos.css' %}?v=10">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<header class="encabezado">
+    <div class="barra-superior-villa">
+        <div class="identidad-sitio">
+            <div class="marca-villa"><span>V</span></div>
+            <div class="logo">
+                <h1>{% trans "San José Villa de Allende" %}</h1>
+                <p>{% trans "Cultura · Tradiciones · Identidad" %}</p>
+            </div>
+        </div>
+
+        <div class="herramientas-encabezado">
+            <div class="buscador-encabezado">
+                <button
+                    type="button"
+                    class="icono-encabezado"
+                    id="botonMostrarBusqueda"
+                    aria-expanded="false"
+                    aria-controls="campoBusqueda"
+                >
+                    🔎 <span>Buscar</span>
+                </button>
+
+                <form
+                    action="{% url 'buscar' %}"
+                    method="get"
+                    class="formulario-busqueda"
+                    id="campoBusqueda"
+                    hidden
+                >
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="¿Qué deseas encontrar?"
+                        aria-label="Buscar contenido"
+                        required
+                    >
+                    <button type="submit" class="icono-encabezado">
+                        Buscar
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="selector-idiomas">
+            <button type="button" class="icono-encabezado" id="botonIdiomas" aria-label="Seleccionar idioma" aria-expanded="false">
+                🌐 <span>Idioma</span>
+            </button>
+
+            <div class="panel-idiomas" id="panelIdiomas">
+                <label for="selectorIdioma">Selecciona un idioma:</label>
+                <form action="{% url 'set_language' %}" method="post" id="formularioIdioma" onsubmit="return false;">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <select name="language" id="selectorIdioma">
+                        <option value="es">🇲🇽 Español</option>
+                        <option value="en">🇺🇸 Inglés</option>
+                        <option value="ja">🇯🇵 Japonés</option>
+                        <option value="fr">🇫🇷 Francés</option>
+                        <option value="maz">🌿 Mazahua</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <a href="{% url 'mis_favoritos' %}" class="icono-encabezado">
+            ❤️ <span>{% trans "Favoritos" %}</span>
+        </a>
+
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'mi_perfil' %}" class="icono-encabezado perfil-encabezado">
+                {% with perfil_usuario=request.user.perfil %}
+                    {% if perfil_usuario.foto %}
+                        <img src="{{ perfil_usuario.foto.url }}" alt="" class="avatar-encabezado">
+                    {% else %}
+                        <img src="{% static 'img/perfil-predeterminado.svg' %}" alt="" class="avatar-encabezado">
+                    {% endif %}
+                {% endwith %}
+                <span class="nombre-usuario" data-no-translate>{{ request.user.username }}</span>
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="icono-encabezado">
+                <img src="{% static 'img/perfil-predeterminado.svg' %}" alt="" class="avatar-encabezado">
+                <span>{% trans "Cuenta" %}</span>
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="distintivo-villa">
+        <span>{% trans "PROYECTO TRANSVERSAL" %}</span>
+        <strong>VILLA 360</strong>
+    </div>
+
+    <button class="boton-menu" id="botonMenu" type="button" aria-expanded="false" aria-controls="menuPrincipal">
+        ☰ <span>{% trans "Menú" %}</span>
+    </button>
+</header>
+
+<div class="fondo-menu" id="fondoMenu"></div>
+
+<nav class="menu" id="menuPrincipal" aria-label="Navegación principal">
+    <div class="menu-encabezado">
+        <div>
+            <span>{% trans "DESCUBRE" %}</span>
+            <h2>Villa 360</h2>
+        </div>
+        <button type="button" id="cerrarMenu" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <p class="menu-subtitulo">{% trans "Explora nuestra cultura e identidad" %}</p>
+
+    <a href="{% url 'inicio' %}">⌂ <span>{% trans "Inicio" %}</span></a>
+    <a href="{% url 'objetivo' %}">◎ <span>{% trans "Objetivo" %}</span></a>
+    <a href="{% url 'contenido' %}">▤ <span>{% trans "Contenido" %}</span></a>
+
+    <div class="menu-separador">{% trans "CONOCE NUESTRA COMUNIDAD" %}</div>
+
+    <a href="{% url 'gastronomia' %}">♨ <span>{% trans "Gastronomía" %}</span></a>
+    <a href="{% url 'vestimenta' %}">◇ <span>{% trans "Vestimenta" %}</span></a>
+    <a href="{% url 'tradiciones' %}">✿ <span>{% trans "Tradiciones" %}</span></a>
+    <a href="{% url 'emprendimientos' %}">⌂ <span>{% trans "Emprendimientos" %}</span></a>
+    <a href="{% url 'artesanos' %}">✧ <span>{% trans "Artesanos" %}</span></a>
+    <a href="{% url 'lugares' %}">⌖ <span>{% trans "Lugares turísticos" %}</span></a>
+
+    <div class="menu-separador">{% trans "PARTICIPA" %}</div>
+
+    <a href="{% url 'contacto' %}">✉ <span>{% trans "Contacto" %}</span></a>
+
+    <div class="menu-pie">
+        {% if request.user.is_authenticated %}
+            <p>{% trans "Sesión iniciada como" %}</p>
+            <strong data-no-translate>{{ request.user.username }}</strong>
+            <a href="{% url 'cerrar_sesion' %}">{% trans "Cerrar sesión" %}</a>
+        {% else %}
+            <a href="{% url 'login' %}">{% trans "Iniciar sesión" %}</a>
+        {% endif %}
+        <form action="{% url 'acceso_administrador' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">⚙ {% trans "Administrador" %}</button>
+        </form>
+    </div>
+</nav>
+
+<main>
+    {% if messages %}
+        <div class="mensajes-sitio" aria-live="polite">
+            {% for message in messages %}
+                <p class="mensaje-sitio {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie-villa">
+    <div class="pie-contenido">
+        <div>
+            <h2>Villa 360</h2>
+            <p>{% trans "Un espacio para conocer nuestra comunidad." %}</p>
+        </div>
+        <div>
+            <strong>{% trans "San José Villa de Allende" %}</strong>
+            <p>{% trans "Estado de México" %}</p>
+        </div>
+    </div>
+    <div class="pie-final">
+        © 2026 San José Villa de Allende | {% trans "Proyecto Transversal" %}
+    </div>
+</footer>
+
+<script>
+// --- MENU ---
+const botonMenu = document.getElementById('botonMenu');
+const menuPrincipal = document.getElementById('menuPrincipal');
+const cerrarMenu = document.getElementById('cerrarMenu');
+const fondoMenu = document.getElementById('fondoMenu');
+
+function abrirMenu() {
+    menuPrincipal.classList.add('abierto');
+    fondoMenu.classList.add('visible');
+    botonMenu.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-activo');
+}
+
+function ocultarMenu() {
+    menuPrincipal.classList.remove('abierto');
+    fondoMenu.classList.remove('visible');
+    botonMenu.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-activo');
+}
+
+botonMenu.addEventListener('click', abrirMenu);
+cerrarMenu.addEventListener('click', ocultarMenu);
+fondoMenu.addEventListener('click', ocultarMenu);
+
+document.addEventListener('keydown', function(evento) {
+    if (evento.key === 'Escape') ocultarMenu();
+});
+
+menuPrincipal.querySelectorAll('a').forEach(function(enlace) {
+    enlace.addEventListener('click', ocultarMenu);
+});
+
+const botonIdiomas = document.getElementById('botonIdiomas');
+const panelIdiomas = document.getElementById('panelIdiomas');
+const selectorIdioma = document.getElementById('selectorIdioma');
+
+botonIdiomas.addEventListener('click', function() {
+    panelIdiomas.classList.toggle('visible');
+    const abierto = panelIdiomas.classList.contains('visible');
+    botonIdiomas.setAttribute('aria-expanded', abierto);
+});
+
+document.addEventListener('click', function(evento) {
+    if (!evento.target.closest('.selector-idiomas')) {
+        panelIdiomas.classList.remove('visible');
+        botonIdiomas.setAttribute('aria-expanded', 'false');
+    }
+});
+
+// ============================================================
+// SISTEMA DE IDIOMAS VILLA 360 - 5 IDIOMAS
+// ============================================================
+
+const traduccionMazahua = {
+    "San José Villa de Allende": "San José Villa de Allende",
+    "Cultura · Tradiciones · Identidad": "Jñatjo · Jñaa · Jñiñi",
+    "Buscar": "Jodü",
+    "Idioma": "Jñaa",
+    "Seleccionar idioma": "Tsogi jñaa:",
+    "Selecciona un idioma:": "Tsogi jñaa:",
+    "Favoritos": "Meje",
+    "Cuenta": "Kuenta",
+    "PROYECTO TRANSVERSAL": "MBAXUA XOÑIJÜ",
+    "Menú": "Menu",
+    "DESCUBRE": "NUU",
+    "Cerrar menú": "Kuejmi menu",
+    "Explora nuestra cultura e identidad": "Nuu in jñatjome",
+    "Inicio": "Jñatjo / Mboxkua",
+    "Objetivo": "Mbëfi",
+    "Contenido": "Mbaxua",
+    "CONOCE NUESTRA COMUNIDAD": "NÜJME IN XOÑIJÜME",
+    "Gastronomía": "Ts'ib'onro / Jñonjü",
+    "Vestimenta": "Jñüjü",
+    "Tradiciones": "Jñaa yo b'echujnú",
+    "Emprendimientos": "Mbëfi",
+    "Artesanos": "Yo b'echujnú",
+    "Lugares turísticos": "Yo jñiñi",
+    "Otros contenidos": "Nza'yo jñaa",
+    "PARTICIPA": "PEJI",
+    "Contacto": "Ñonü",
+    "Sesión iniciada como": "Gi b'übü kja",
+    "Cerrar sesión": "Kuejmi",
+    "Iniciar sesión": "Kja kja",
+    "Administrador": "Mbëpi",
+    "Un espacio para conocer nuestra comunidad.": "Na joo ra xorüji in xoñijüme.",
+    "Estado de México": "Tsib'onro",
+    "Proyecto Transversal": "Mbaxua Xoñijü"
+};
+
+function getCacheTrad(){
+    try {
+        return JSON.parse(localStorage.getItem('cache_trad_villa') || '{}');
+    } catch(e) {
+        return {};
+    }
+}
+
+function setCacheTrad(cache){
+    try {
+        localStorage.setItem('cache_trad_villa', JSON.stringify(cache));
+    } catch(e) {
+        console.warn('No se pudo guardar la caché de traducciones.', e);
+    }
+}
+
+async function traducirGoogle(texto, destino){
+    if(!texto || !texto.trim()) return texto;
+
+    let key = destino + '||' + texto;
+
+    if(cacheTraducida[key]) return cacheTraducida[key];
+    if(traduccionesEnCurso.has(key)) return traduccionesEnCurso.get(key);
+
+    const solicitud = (async function(){
+        let url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl='
+            + destino + '&dt=t&q=' + encodeURIComponent(texto);
+        let resp = await fetch(url);
+        if (!resp.ok) throw new Error('El servicio de traducción respondió ' + resp.status);
+        let data = await resp.json();
+        if (!Array.isArray(data[0])) throw new Error('Respuesta de traducción no válida.');
+        let traducido = data[0].map(function(p){ return p[0]; }).join('');
+        cacheTraducida[key] = traducido;
+        setCacheTrad(cacheTraducida);
+        return traducido;
+    })();
+
+    traduccionesEnCurso.set(key, solicitud);
+    try {
+        return await solicitud;
+    } finally {
+        traduccionesEnCurso.delete(key);
+    }
+}
+
+const textosOriginales = new WeakMap();
+const atributosOriginales = new WeakMap();
+const traduccionesEnCurso = new Map();
+const traduccionesMazahuaPagina = [];
+let cacheTraducida = getCacheTrad();
+
+window.Villa360I18n = {
+    registerMazahua: function (diccionario) {
+        traduccionesMazahuaPagina.push(diccionario);
+    }
+};
+
+function recopilarTextos(root){
+    const objetivos = [];
+    if (root.nodeType === Node.TEXT_NODE) {
+        const parent = root.parentElement;
+        if (parent && root.nodeValue.trim() && !parent.closest('script,style,noscript,textarea,input,select,option,[data-no-translate]')) {
+            if (!textosOriginales.has(root)) textosOriginales.set(root, root.nodeValue.trim());
+            objetivos.push({
+                node: root,
+                elemento: parent,
+                original: textosOriginales.get(root),
+                mazahua: ''
+            });
+        }
+        return objetivos;
+    }
+    const marcados = root.querySelectorAll ? root.querySelectorAll('[data-es]') : [];
+    const elementos = Array.from(marcados);
+
+    if (root.nodeType === 1 && root.matches('[data-es]')) elementos.unshift(root);
+    elementos.forEach(function(el){
+        if (el.children.length) return;
+        const node = Array.from(el.childNodes).find(function(child){
+            return child.nodeType === Node.TEXT_NODE && child.nodeValue.trim();
+        });
+        if (node) objetivos.push({
+            node: node,
+            elemento: el,
+            original: el.getAttribute('data-es'),
+            mazahua: el.getAttribute('data-maz') || ''
+        });
+    });
+
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue.trim()) continue;
+        if (parent.closest('script,style,noscript,textarea,input,select,option,[data-no-translate]')) continue;
+        const elementoMarcado = parent.closest('[data-es]');
+        if (elementoMarcado && !elementoMarcado.children.length) continue;
+        if (!textosOriginales.has(node)) textosOriginales.set(node, node.nodeValue.trim());
+        objetivos.push({
+            node: node,
+            elemento: parent,
+            original: textosOriginales.get(node),
+            mazahua: ''
+        });
+    }
+
+    const attrs = root.querySelectorAll
+        ? root.querySelectorAll('input[placeholder],textarea[placeholder],[title],[aria-label],[alt]')
+        : [];
+    const elementosConAtributos = Array.from(attrs);
+    if (root.nodeType === 1 && root.matches('input[placeholder],textarea[placeholder],[title],[aria-label],[alt]')) {
+        elementosConAtributos.unshift(root);
+    }
+    elementosConAtributos.forEach(function(el){
+        if (el.closest('[data-no-translate]')) return;
+        let originales = atributosOriginales.get(el);
+        if (!originales) {
+            originales = {};
+            atributosOriginales.set(el, originales);
+        }
+        ['placeholder','title','aria-label','alt'].forEach(function(atributo){
+            if (!el.hasAttribute(atributo)) return;
+            const clave = 'data-' + atributo.replace('aria-', 'aria-');
+            const sourceKey = atributo === 'placeholder' ? 'placeholderEs' : '';
+            const fuenteMarcada = sourceKey && el.dataset[sourceKey];
+            if (!(atributo in originales)) originales[atributo] = fuenteMarcada || el.getAttribute(atributo);
+            if (originales[atributo]) objetivos.push({
+                elemento: el,
+                atributo: atributo,
+                original: originales[atributo],
+                mazahua: atributo === 'placeholder' ? (el.dataset.placeholderMaz || '') : '',
+                clave: clave
+            });
+        });
+    });
+
+    return objetivos;
+}
+
+function buscarTraduccionMazahua(texto){
+    for (let indice = traduccionesMazahuaPagina.length - 1; indice >= 0; indice--) {
+        const traduccion = traduccionesMazahuaPagina[indice][texto]
+            || traduccionesMazahuaPagina[indice][texto.trim()];
+        if (traduccion) return traduccion;
+    }
+    return traduccionMazahua[texto] || traduccionMazahua[texto.trim()] || texto;
+}
+
+function establecerTexto(node, valor){
+    const actual = node.nodeValue;
+    const inicio = (actual.match(/^\s*/) || [''])[0];
+    const fin = (actual.match(/\s*$/) || [''])[0];
+    node.nodeValue = inicio + valor + fin;
+}
+
+async function aplicarIdioma(idioma, root){
+    root = root || document;
+    const objetivos = recopilarTextos(root);
+    const traducciones = new Map();
+    const textosPendientes = Array.from(new Set(objetivos
+        .filter(function(objetivo){
+            return idioma !== 'es' && idioma !== 'maz' && objetivo.original;
+        })
+        .map(function(objetivo){ return objetivo.original; })));
+    let siguienteTexto = 0;
+    const cantidadWorkers = Math.min(6, textosPendientes.length);
+
+    try {
+        await Promise.all(Array.from({length: cantidadWorkers}, async function(){
+            while (siguienteTexto < textosPendientes.length) {
+                const texto = textosPendientes[siguienteTexto++];
+                traducciones.set(texto, await traducirGoogle(texto, idioma));
+            }
+        }));
+    } catch(error) {
+        console.error('No se pudo completar la traducción; se conserva el texto original.', error);
+        let aviso = document.getElementById('avisoTraduccion');
+        if (!aviso) {
+            aviso = document.createElement('p');
+            aviso.id = 'avisoTraduccion';
+            aviso.className = 'aviso-traduccion';
+            aviso.setAttribute('role', 'alert');
+            panelIdiomas.appendChild(aviso);
+        }
+        aviso.textContent = 'No se pudo completar la traducción. Se conservaron los textos originales.';
+        aviso.hidden = false;
+        return;
+    }
+
+    const aviso = document.getElementById('avisoTraduccion');
+    if (aviso) aviso.hidden = true;
+
+    objetivos.forEach(function(objetivo){
+        let valor = objetivo.original;
+        if (idioma === 'maz') {
+            valor = objetivo.mazahua || buscarTraduccionMazahua(valor);
+        } else if (idioma !== 'es') {
+            valor = traducciones.get(valor) || valor;
+        }
+
+        if (objetivo.node) establecerTexto(objetivo.node, valor);
+        else if (objetivo.atributo && objetivo.elemento.getAttribute(objetivo.atributo) !== valor) {
+            objetivo.elemento.setAttribute(objetivo.atributo, valor);
+        }
+    });
+}
+
+// --- SELECTOR DE IDIOMAS ---
+let idiomaGuardado = localStorage.getItem('idioma_villa') || 'es';
+
+if(['es','en','ja','fr','maz'].includes(idiomaGuardado)){
+    selectorIdioma.value = idiomaGuardado;
+} else {
+    selectorIdioma.value = 'es';
+    idiomaGuardado = 'es';
+}
+
+selectorIdioma.addEventListener('change', function() {
+    let nuevo = selectorIdioma.value;
+    localStorage.setItem('idioma_villa', nuevo);
+    document.cookie = "django_language=" + nuevo + "; path=/; SameSite=Lax";
+    location.reload();
+});
+
+function inicializarTraduccion(){
+    document.documentElement.lang = idiomaGuardado;
+    if (idiomaGuardado !== 'es') aplicarIdioma(idiomaGuardado);
+
+    const observadorIdioma = new MutationObserver(function(cambios){
+        cambios.forEach(function(cambio){
+            cambio.addedNodes.forEach(function(nodo){
+                if (nodo.nodeType === Node.ELEMENT_NODE || nodo.nodeType === Node.TEXT_NODE) {
+                    aplicarIdioma(idiomaGuardado, nodo).catch(function(error){
+                        console.error('No se pudo traducir contenido dinámico.', error);
+                    });
+                }
+            });
+        });
+    });
+    observadorIdioma.observe(document.body, { childList: true, subtree: true });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarTraduccion, { once: true });
+} else {
+    inicializarTraduccion();
+}
+
+// --- MOSTRAR Y OCULTAR EL BUSCADOR ---
+const botonMostrarBusqueda = document.getElementById('botonMostrarBusqueda');
+const campoBusqueda = document.getElementById('campoBusqueda');
+
+if (botonMostrarBusqueda && campoBusqueda) {
+    botonMostrarBusqueda.addEventListener('click', function () {
+        campoBusqueda.hidden = !campoBusqueda.hidden;
+
+        const abierto = !campoBusqueda.hidden;
+        botonMostrarBusqueda.setAttribute('aria-expanded', abierto);
+
+        if (abierto) {
+            campoBusqueda.querySelector('input').focus();
+        }
+    });
+}
+
+// ============================================================
+// FAVORITOS SIN RECARGAR LA PÁGINA
+// ============================================================
+
+document.addEventListener('submit', async function(evento) {
+    const formulario = evento.target.closest('.formulario-favorito');
+
+    if (!formulario) return;
+
+    evento.preventDefault();
+
+    const boton = formulario.querySelector('button[type="submit"]');
+
+    if (!boton || boton.disabled) return;
+
+    boton.disabled = true;
+
+    const datos = new FormData(formulario);
+
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: 'POST',
+            body: datos,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            },
+            credentials: 'same-origin'
+        });
+
+        if (!respuesta.ok) {
+            throw new Error('No se pudo actualizar el favorito.');
+        }
+
+        const resultado = await respuesta.json();
+
+        if (!resultado.success) {
+            throw new Error('La operación no pudo completarse.');
+        }
+
+        // En las categorías y en los resultados de búsqueda:
+        // cambia el corazón sin mover ni recargar la página.
+        if (resultado.is_favorite) {
+            boton.textContent = '♥';
+            boton.classList.add('favorito-activo');
+            boton.setAttribute('aria-pressed', 'true');
+            boton.setAttribute('title', 'Quitar de favoritos');
+            boton.setAttribute('aria-label', 'Quitar de favoritos');
+        } else {
+            boton.textContent = '♡';
+            boton.classList.remove('favorito-activo');
+            boton.setAttribute('aria-pressed', 'false');
+            boton.setAttribute('title', 'Agregar a favoritos');
+            boton.setAttribute('aria-label', 'Agregar a favoritos');
+        }
+
+        // En Mis favoritos, al quitar una tarjeta,
+        // desaparece sin salir de esta página.
+        if (
+            resultado.action === 'removed' &&
+            window.location.pathname.includes('/mis-favoritos/')
+        ) {
+            const tarjeta = formulario.closest('.tarjeta-lugar');
+
+            if (tarjeta) {
+                tarjeta.remove();
+            }
+
+            const rejilla = document.querySelector('.rejilla-lugares');
+            const tarjetasRestantes = rejilla
+                ? rejilla.querySelectorAll('.tarjeta-lugar')
+                : [];
+
+            if (rejilla && tarjetasRestantes.length === 0) {
+                const mensaje = document.createElement('div');
+                mensaje.className = 'sin-lugares';
+                mensaje.innerHTML = `
+                    <h3 data-es="Aún no tienes favoritos." data-maz="Ngejma dya gi pejpi jñaa yo gi xorüji.">
+                        Aún no tienes favoritos.
+                    </h3>
+                    <p data-es="Explora Villa 360 y guarda los contenidos que más te gusten." data-maz="Nüü Villa 360 ne pejpi in jñaa yo gi xorüji más.">
+                        Explora Villa 360 y guarda los contenidos que más te gusten.
+                    </p>
+                    <a href="{% url 'inicio' %}" class="boton" data-es="Explorar Villa 360 →" data-maz="Nüü Villa 360 →">
+                        Explorar Villa 360 →
+                    </a>
+                `;
+
+                rejilla.appendChild(mensaje);
+            }
+        }
+
+    } catch(error) {
+        console.error(error);
+        alert('No se pudo actualizar el favorito. Inténtalo nuevamente.');
+    } finally {
+        boton.disabled = false;
+    }
+});
+
+</script>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

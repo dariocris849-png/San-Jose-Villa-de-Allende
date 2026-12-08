@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}
+{{ tarjeta.nombre }} | Emprendimientos Villa 360
+{% endblock %}
+
+{% block contenido %}
+
+<div class="regresar">
+    <a href="{% url 'emprendimientos' %}">← Regresar a emprendimientos</a>
+</div>
+
+<section class="detalle-editorial">
+    <div class="detalle-galeria">
+        {% if tarjeta.imagen %}
+            <div class="detalle-imagen-principal">
+                <img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}">
+            </div>
+        {% else %}
+            <div class="detalle-imagen-vacia">
+                <span>◇</span>
+                <p>Fotografía próximamente</p>
+            </div>
+        {% endif %}
+        <span class="detalle-pie-imagen">EMPRENDIMIENTO Y DESARROLLO LOCAL</span>
+    </div>
+
+    <div class="detalle-editorial-contenido">
+        <span class="etiqueta-seccion">VILLA 360 / EMPRENDIMIENTOS</span>
+        <h1>{{ tarjeta.nombre }}</h1>
+        <div class="detalle-linea"></div>
+        <h2>Ideas que impulsan nuestra comunidad</h2>
+        <p class="detalle-lugar-descripcion">{{ tarjeta.descripcion }}</p>
+        <div class="detalle-lugar-informacion">{{ tarjeta.contenido|linebreaks }}</div>
+        <div class="detalle-destacado">
+            <span>VILLA 360</span>
+            <p>Los emprendimientos locales reflejan la creatividad, el esfuerzo y la iniciativa de las personas que contribuyen al desarrollo de nuestra comunidad.</p>
+        </div>
+        <a href="{% url 'emprendimientos' %}" class="boton">← Volver a emprendimientos</a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar a emprendimientos": "← Kuejmi kja mbëfi",
+        "Fotografía próximamente": "Joo ra nuu ra xijmiji",
+        "EMPRENDIMIENTO Y DESARROLLO LOCAL": "MBËFI NE B'ÜBÜ IN XOÑIJÜ",
+        "VILLA 360 / EMPRENDIMIENTOS": "VILLA 360 / MBËFI",
+        "Ideas que impulsan nuestra comunidad": "Mbaxua yo pejpi in xoñijüme",
+        "Los emprendimientos locales reflejan la creatividad, el esfuerzo y la iniciativa de las personas que contribuyen al desarrollo de nuestra comunidad.": "In mbëfi in xoñijü xorüji in mbëfi, in mbaxua ne in jñiñi in xoñijü yo pejpi in xoñijüme.",
+        "← Volver a emprendimientos": "← Kuejmi kja mbëfi"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

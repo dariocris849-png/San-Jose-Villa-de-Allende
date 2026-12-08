@@ -1,0 +1,33 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.inicio, name='inicio'),
+    path('buscar/', views.buscar, name='buscar'),
+    path('login/', views.login_usuario, name='login'),
+    path('registro/', views.registro_usuario, name='registro'),
+    path('cerrar-sesion/', views.cerrar_sesion, name='cerrar_sesion'),
+    path('mi-perfil/', views.mi_perfil, name='mi_perfil'),
+    path('mis-favoritos/', views.mis_favoritos, name='mis_favoritos'),
+    path('objetivo/', views.objetivo, name='objetivo'),
+    path('contenido/', views.contenido, name='contenido'),
+    path('contacto/', views.contacto, name='contacto'),
+    path('acceso-administrador/', views.acceso_administrador, name='acceso_administrador'),
+    path('apartado/<slug:slug>/', views.apartado_detalle, name='apartado_detalle'),
+    path('gastronomia/', views.gastronomia, name='gastronomia'),
+    path('gastronomia/<slug:slug>/', views.gastronomia_detalle, name='gastronomia_detalle'),
+    path('tradiciones/', views.tradiciones, name='tradiciones'),
+    path('tradiciones/<slug:slug>/', views.tradicion_detalle, name='tradicion_detalle'),
+    path('vestimenta/', views.vestimenta, name='vestimenta'),
+    path('vestimenta/<slug:slug>/', views.vestimenta_detalle, name='vestimenta_detalle'),
+    path('emprendimientos/', views.emprendimientos, name='emprendimientos'),
+    path('emprendimientos/<slug:slug>/', views.emprendimiento_detalle, name='emprendimiento_detalle'),
+    path('artesanos/', views.artesanos, name='artesanos'),
+    path('artesanos/<slug:slug>/', views.artesano_detalle, name='artesano_detalle'),
+    path('lugares/', views.lugares, name='lugares'),
+    path('lugares/<slug:slug>/', views.lugar_detalle, name='lugar_detalle'),
+    path('enviar-opinion/', views.enviar_opinion, name='enviar_opinion'),
+    path('responder-opinion/<int:opinion_id>/', views.responder_opinion, name='responder_opinion'),
+    path('eliminar-opinion/<int:opinion_id>/', views.eliminar_opinion, name='eliminar_opinion'),
+    path('alternar-favorito/', views.alternar_favorito, name='alternar_favorito'),
+]

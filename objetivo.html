@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Objetivo | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR AL INICIO -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA DE OBJETIVOS -->
+<section class="portada-inicio">
+    <img src="{% static 'img/fondo2.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-objetivos-texto">
+        <span class="etiqueta-seccion">VILLA 360 / NUESTRO PROPÓSITO</span>
+        <h2>Un proyecto con identidad y visión</h2>
+        <p>Conocer, preservar y difundir el patrimonio cultural de San José Villa de Allende mediante una herramienta digital.</p>
+    </div>
+    <div class="simbolo-objetivos">
+        <span>360°</span>
+        <p>Nuestra comunidad</p>
+    </div>
+</section>
+
+<!-- OBJETIVO GENERAL -->
+<section class="objetivo-general">
+    <div class="numero-objetivo">01</div>
+    <div class="objetivo-general-contenido">
+        <span class="etiqueta-seccion">PROPÓSITO PRINCIPAL</span>
+        <h2>Objetivo General</h2>
+        <p>Desarrollar un sistema web multimedia para recopilar, organizar, administrar y difundir información sobre el patrimonio cultural de San José Villa de Allende.</p>
+        <p>El proyecto busca ofrecer a los usuarios una herramienta digital accesible e interactiva que permita conocer y valorar los aspectos culturales, históricos y turísticos del municipio.</p>
+    </div>
+</section>
+
+<!-- OBJETIVOS ESPECÍFICOS -->
+<section class="objetivos-especificos">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion">NUESTRO PLAN DE ACCIÓN</span>
+        <h2>Objetivos específicos</h2>
+        <p>Tres acciones fundamentales para dar vida a Villa 360.</p>
+    </div>
+
+    <div class="tarjetas-objetivos">
+        <article class="tarjeta-objetivo">
+            <span class="icono-objetivo">📚</span>
+            <span class="numero-tarjeta">01 / RECOPILAR</span>
+            <h3>Recopilar</h3>
+            <p>Reunir información relevante sobre la cultura, historia y turismo de San José Villa de Allende.</p>
+        </article>
+
+        <article class="tarjeta-objetivo">
+            <span class="icono-objetivo">🗂️</span>
+            <span class="numero-tarjeta">02 / ORGANIZAR</span>
+            <h3>Organizar</h3>
+            <p>Presentar la información de manera clara, ordenada y accesible para los usuarios.</p>
+        </article>
+
+        <article class="tarjeta-objetivo">
+            <span class="icono-objetivo">🌎</span>
+            <span class="numero-tarjeta">03 / DIFUNDIR</span>
+            <h3>Difundir</h3>
+            <p>Promover el patrimonio cultural y turístico del municipio mediante una plataforma web.</p>
+        </article>
+    </div>
+</section>
+
+<!-- MENSAJE FINAL -->
+<section class="mensaje-objetivos">
+    <span>VILLA 360</span>
+    <h2>Conocer nuestras raíces es valorar nuestra identidad.</h2>
+    <p>Un espacio digital dedicado a nuestra comunidad.</p>
+    <a href="{% url 'contenido' %}" class="boton">Explorar el contenido →</a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar al inicio": "← Kuejmi kja mboxkua",
+        "VILLA 360 / NUESTRO PROPÓSITO": "VILLA 360 / IN MBËFI",
+        "Un proyecto con identidad y visión": "Na mbaxua kja in jñiñi ne in nuu",
+        "Conocer, preservar y difundir el patrimonio cultural de San José Villa de Allende mediante una herramienta digital.": "Nüü, pejpi ne xorüji in jñatjo San José Villa de Allende kja na joo ra mbaxua digital.",
+        "Nuestra comunidad": "In xoñijüme",
+        "PROPÓSITO PRINCIPAL": "MBËFI MBËFIME",
+        "Objetivo General": "Mbëfi Jñiñi",
+        "Desarrollar un sistema web multimedia para recopilar, organizar, administrar y difundir información sobre el patrimonio cultural de San José Villa de Allende.": "B'echujnú na sistema web ra jñonjü, ra xorüji, ra pejpi ne ra xorüji jñaa in jñatjo San José Villa de Allende.",
+        "El proyecto busca ofrecer a los usuarios una herramienta digital accesible e interactiva que permita conocer y valorar los aspectos culturales, históricos y turísticos del municipio.": "In mbaxua ne ra uni na joo ra mbaxua digital ra nuu ne ra xorüji in jñatjo, in jñaa yo b'echujnú ne in xoñijü.",
+        "NUESTRO PLAN DE ACCIÓN": "IN MBAXUA",
+        "Objetivos específicos": "Mbëfi yo ts'ijmi",
+        "Tres acciones fundamentales para dar vida a Villa 360.": "Jñii mbaxua ra xorüji Villa 360.",
+        "01 / RECOPILAR": "01 / JÑONJÜ",
+        "Recopilar": "Jñonjü",
+        "Reunir información relevante sobre la cultura, historia y turismo de San José Villa de Allende.": "Jñonjü jñaa in jñatjo, in jñaa yo b'echujnú ne in xoñijü San José Villa de Allende.",
+        "02 / ORGANIZAR": "02 / XOXKUA",
+        "Organizar": "Xoxkua",
+        "Presentar la información de manera clara, ordenada y accesible para los usuarios.": "Xorüji in jñaa kja na joo ra nuu, ra xoxkua ne ra ñ'ejme.",
+        "03 / DIFUNDIR": "03 / XORÜJI",
+        "Difundir": "Xorüji",
+        "Promover el patrimonio cultural y turístico del municipio mediante una plataforma web.": "Xorüji in jñatjo ne in xoñijü kja na plataforma web.",
+        "VILLA 360": "VILLA 360",
+        "Conocer nuestras raíces es valorar nuestra identidad.": "Nüü in jñiñime joo nuu in jñiñi.",
+        "Un espacio digital dedicado a nuestra comunidad.": "Na joo digital ra xorüji in xoñijüme.",
+        "Explorar el contenido →": "Nüü in mbaxua →"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

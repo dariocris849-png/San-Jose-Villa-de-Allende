@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}
+{{ tarjeta.nombre }} | Artesanos Villa 360
+{% endblock %}
+
+{% block contenido %}
+
+<div class="regresar">
+    <a href="{% url 'artesanos' %}">← Regresar a artesanos</a>
+</div>
+
+<section class="detalle-editorial">
+    <div class="detalle-galeria">
+        {% if tarjeta.imagen %}
+            <div class="detalle-imagen-principal">
+                <img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}">
+            </div>
+        {% else %}
+            <div class="detalle-imagen-vacia">
+                <span>✧</span>
+                <p>Fotografía próximamente</p>
+            </div>
+        {% endif %}
+        <span class="detalle-pie-imagen">ARTESANÍA E IDENTIDAD DE NUESTRA COMUNIDAD</span>
+    </div>
+
+    <div class="detalle-editorial-contenido">
+        <span class="etiqueta-seccion">VILLA 360 / ARTESANOS</span>
+        <h1>{{ tarjeta.nombre }}</h1>
+        <div class="detalle-linea"></div>
+        <h2>Manos que conservan nuestra historia</h2>
+        <p class="detalle-lugar-descripcion">{{ tarjeta.descripcion }}</p>
+        <div class="detalle-lugar-informacion">{{ tarjeta.contenido|linebreaks }}</div>
+        <div class="detalle-destacado">
+            <span>VILLA 360</span>
+            <p>El trabajo artesanal representa el talento, la creatividad y los conocimientos que forman parte de nuestra identidad cultural.</p>
+        </div>
+        <a href="{% url 'artesanos' %}" class="boton">← Volver a los artesanos</a>
+    </div>
+</section>
+
+{% include 'opiniones_detalle.html' with categoria='artesanos' tarjeta=tarjeta %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "← Regresar a artesanos": "← Kuejmi kja yo b'echujnú",
+        "Fotografía próximamente": "Joo ra nuu ra xijmiji",
+        "ARTESANÍA E IDENTIDAD DE NUESTRA COMUNIDAD": "B'ECHUJNÚ NE JÑIÑI IN XOÑIJÜME",
+        "VILLA 360 / ARTESANOS": "VILLA 360 / YO B'ECHUJNÚ",
+        "Manos que conservan nuestra historia": "Yo jye'e yo pejpi in jñaa yo b'echujnúme",
+        "El trabajo artesanal representa el talento, la creatividad y los conocimientos que forman parte de nuestra identidad cultural.": "In mbëfi yo b'echujnú xorüji in mbëfi, in mbaxua ne in jñiñi jñatjo.",
+        "← Volver a los artesanos": "← Kuejmi kja yo b'echujnú"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

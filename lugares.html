@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Lugares | San José Villa de Allende
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.portada-lugares { position: relative; }
+.portada-lugares-texto { position: relative; z-index: 2; }
+.buscador-lugares { position: absolute; top: -10px; right: 0; z-index: 10; width: 360px; max-width: 100%; }
+.buscador-lugares form { display: flex; background: white; border-radius: 50px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.35); }
+#inputBuscador { flex: 1; border: none; padding: 12px 15px; outline: none; font-size: 14px; min-width: 0; }
+#btnBuscar { background: #C9A86A; color: white; border: none; padding: 0 18px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+#btnBuscar:hover { background: #b39255; }
+#mensajeBusqueda { color: white; font-size: 13px; text-align: right; margin-top: 6px; text-shadow: 1px 1px 2px black; }
+#mensajeBusqueda a { color: #FFD98A; font-weight: bold; }
+.tarjeta-lugar.resaltado { outline: 4px solid #C9A86A; outline-offset: 4px; box-shadow: 0 0 25px rgba(201,168,106,0.8); transform: scale(1.02); transition: all 0.3s ease; }
+@media (max-width: 700px) { .buscador-lugares { position: static; margin: 15px 0; width: 100%; } }
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-lugares">
+    <img src="{% static 'img/fondo8.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-lugares-texto">
+        <span class="etiqueta-seccion" data-es="VILLA 360 / CONOCE NUESTRO MUNICIPIO" data-maz="VILLA 360 / NUU IN XOÑIJÜME">VILLA 360 / CONOCE NUESTRO MUNICIPIO</span>
+
+        <!-- BUSCADOR DE LUGARES -->
+        <div class="buscador-lugares">
+          <form id="formBuscador" onsubmit="return false;">
+            <input type="search" id="inputBuscador" placeholder="Buscar lugar... ej: Iglesia, parque, presa" data-placeholder-es="Buscar lugar... ej: Iglesia, parque, presa" data-placeholder-maz="Nüü joo... ej: Iglesia, parque, presa" />
+            <button type="button" id="btnBuscar" data-es="🔍 Buscar" data-maz="🔍 Nüü">🔍 Buscar</button>
+          </form>
+          <p id="mensajeBusqueda"></p>
+        </div>
+
+        <h2 data-es="Lugares representativos de San José Villa de Allende" data-maz="Joo jñiñi San José Villa de Allende">Lugares representativos de San José Villa de Allende</h2>
+        <p data-es="Descubre los espacios naturales, culturales e históricos que forman parte de nuestra comunidad." data-maz="Nüü in joo in jñiñi, in jñatjo ne in jñaa yo b'echujnú yo b'übü in xoñijüme.">Descubre los espacios naturales, culturales e históricos que forman parte de nuestra comunidad.</p>
+        <a href="#explorar-lugares" class="boton" data-es="Explorar lugares →" data-maz="Nüü joo →">Explorar lugares →</a>
+    </div>
+    <div class="simbolo-lugares">
+        <span>06</span>
+        <p data-es="Espacios de nuestra identidad" data-maz="Joo in jñiñime">Espacios de nuestra identidad</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-lugares">
+    <span class="etiqueta-seccion" data-es="NUESTRO TERRITORIO" data-maz="IN JÑIÑI">NUESTRO TERRITORIO</span>
+    <h2 data-es="Un municipio lleno de historia y riqueza natural" data-maz="Na xoñijü kja jñaa yo b'echujnú ne jñiñi in jñiñi">Un municipio lleno de historia y riqueza natural</h2>
+    <p data-es="San José Villa de Allende cuenta con diversos lugares que forman parte de su identidad cultural, histórica y natural. Cada espacio representa una parte importante de la historia y las características de nuestras comunidades." data-maz="San José Villa de Allende pejpi yo jñii joo yo b'übü in jñiñi jñatjo, in jñaa yo b'echujnú ne in jñiñi. Kada joo xorüji na jñaa yo b'echujnú in xoñijüme.">San José Villa de Allende cuenta con diversos lugares que forman parte de su identidad cultural, histórica y natural. Cada espacio representa una parte importante de la historia y las características de nuestras comunidades.</p>
+</section>
+
+<!-- TARJETA DE GOOGLE MAPS -->
+<section class="seccion-mapa">
+    <details class="tarjeta-google-maps">
+        <summary class="encabezado-mapa">
+            <span class="etiqueta-seccion" data-es="EXPLORA NUESTRO MUNICIPIO" data-maz="NUU IN XOÑIJÜME">EXPLORA NUESTRO MUNICIPIO</span>
+            <h2 data-es="Descubre Villa de Allende en Google Maps" data-maz="Nüü Villa de Allende kja Google Maps">Descubre Villa de Allende en Google Maps</h2>
+            <p data-es="Explora San José Villa de Allende y conoce sus comunidades desde nuestro mapa interactivo." data-maz="Nüü San José Villa de Allende ne nüü in xoñijü kja in mapa.">Explora San José Villa de Allende y conoce sus comunidades desde nuestro mapa interactivo.</p>
+            <strong data-es="Explorar mapa →" data-maz="Nüü mapa →">Explorar mapa →</strong>
+        </summary>
+        <div class="mapa-interactivo">
+            <iframe src="https://www.google.com/maps?q=San+Jos%C3%A9+Villa+de+Allende,+Estado+de+M%C3%A9xico&output=embed" width="100%" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </details>
+</section>
+
+<!-- LUGARES DINÁMICOS -->
+<section class="seccion-lugares" id="explorar-lugares">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="DESCUBRE VILLA DE ALLENDE" data-maz="NUU VILLA DE ALLENDE">DESCUBRE VILLA DE ALLENDE</span>
+        <h2 data-es="Conoce nuestros lugares" data-maz="Nüü in joo">Conoce nuestros lugares</h2>
+        <p data-es="Explora los espacios registrados en nuestro proyecto." data-maz="Nüü in joo yo b'übü kja in mbaxua.">Explora los espacios registrados en nuestro proyecto.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for lugar in lugares_turisticos %}
+        <article class="tarjeta-lugar" id="lugar-{{ lugar.slug }}">
+            {% if lugar.imagen %}
+            <div class="imagen-lugar"><img src="{{ lugar.imagen.url }}" alt="{{ lugar.nombre }}" loading="lazy"></div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto"><span>📍</span><p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p></div>
+            {% endif %}
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar">SAN JOSÉ VILLA DE ALLENDE</span>
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="lugares">
+                    <input type="hidden" name="tarjeta_slug" value="{{ lugar.slug }}">
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if lugar.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+                <!-- TARJETA DINÁMICA -->
+                <h3 data-es="{{ lugar.nombre }}" data-maz="{{ lugar.nombre_maz|default:lugar.nombre }}">{{ lugar.nombre }}</h3>
+                <p class="descripcion-lugar" data-es="{{ lugar.descripcion }}" data-maz="{{ lugar.descripcion_maz|default:lugar.descripcion }}">{{ lugar.descripcion }}</p>
+                {% if lugar.ubicacion %}
+                <p class="ubicacion-lugar"><strong data-es="Ubicación:" data-maz="Joo:">Ubicación:</strong> <span data-es="{{ lugar.ubicacion }}" data-maz="{{ lugar.ubicacion_maz|default:lugar.ubicacion }}">{{ lugar.ubicacion }}</span></p>
+                {% endif %}
+                <a href="{% url 'lugar_detalle' lugar.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="sin-lugares">
+            <span>📍</span>
+            <h3 data-es="Próximamente conocerás nuestros lugares" data-maz="Ra xijmiji gi nuu in joo">Próximamente conocerás nuestros lugares</h3>
+            <p data-es="Estamos preparando información sobre los espacios representativos de San José Villa de Allende." data-maz="Ne ra xokü jñaa in joo jñiñi San José Villa de Allende.">Estamos preparando información sobre los espacios representativos de San José Villa de Allende.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- MENSAJE FINAL -->
+<section class="invitacion-lugares">
+    <span>VILLA 360</span>
+    <h2 data-es="Cada rincón de nuestro municipio tiene algo que contar." data-maz="Kada joo in xoñijüme pejpi na jñaa ra xorüji.">Cada rincón de nuestro municipio tiene algo que contar.</h2>
+    <p data-es="Conocer nuestros lugares también significa valorar nuestra historia, cultura y comunidad." data-maz="Nüü in joo joo ngeje xorüji in jñaa yo b'echujnú, in jñatjo ne in xoñijüme.">Conocer nuestros lugares también significa valorar nuestra historia, cultura y comunidad.</p>
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// BUSCADOR - ahora usa localStorage, no CURRENT_LANGUAGE
+const inputBuscador = document.getElementById('inputBuscador');
+const btnBuscar = document.getElementById('btnBuscar');
+const mensaje = document.getElementById('mensajeBusqueda');
+window.Villa360I18n.registerMazahua({
+  'No se encontró ningún lugar.': 'Dya nuu na joo.',
+  'Encontrado:': 'Nuu:',
+  'Ir al lugar →': 'Nüü joo →'
+});
+function normalizarBusqueda(texto) {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function buscarLugar(llevar) {
+  const texto = normalizarBusqueda(inputBuscador.value.trim());
+  const lugares = document.querySelectorAll('.tarjeta-lugar');
+  lugares.forEach(l => { l.classList.remove('resaltado'); l.style.display = ''; });
+  if (texto === '') { mensaje.replaceChildren(); return; }
+  let encontrado = null;
+  lugares.forEach(lugar => {
+    // Busca en el nombre original (data-es) para que jale en cualquier idioma
+    let nombreOriginal = lugar.querySelector('h3')?.getAttribute('data-es') || lugar.textContent;
+    if (normalizarBusqueda(nombreOriginal).includes(texto) && !encontrado) { encontrado = lugar; }
+  });
+  if (!encontrado) {
+    mensaje.textContent = 'No se encontró ningún lugar.';
+    return;
+  }
+  const nombreLugar = encontrado.querySelector('h3').textContent;
+  const enlaceDetalle = encontrado.querySelector('a.enlace-mapa');
+  const urlDetalle = enlaceDetalle ? enlaceDetalle.getAttribute('href') : '#explorar-lugares';
+  mensaje.replaceChildren(
+    document.createTextNode('Encontrado: '),
+    Object.assign(document.createElement('strong'), { textContent: nombreLugar }),
+    document.createTextNode(' - ')
+  );
+  const resultado = document.createElement('a');
+  resultado.href = urlDetalle;
+  resultado.textContent = 'Ir al lugar →';
+  mensaje.appendChild(resultado);
+  if (llevar) {
+    encontrado.classList.add('resaltado');
+    encontrado.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { encontrado.classList.remove('resaltado'); }, 4000);
+  }
+}
+if (btnBuscar && inputBuscador) {
+  btnBuscar.addEventListener('click', function() { buscarLugar(true); });
+  inputBuscador.addEventListener('input', function() { buscarLugar(false); });
+  inputBuscador.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); buscarLugar(true); }
+  });
+}
+
+</script>
+{% endblock %}

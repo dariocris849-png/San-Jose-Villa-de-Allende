@@ -1,0 +1,4553 @@
+/* =====================================================
+   VILLA 360 — DISEÑO PROFESIONAL
+   SAN JOSÉ VILLA DE ALLENDE
+   Identidad cultural mazahua
+===================================================== */
+
+/* 1. VARIABLES GENERALES */
+:root {
+    --villa-crema: #f3ecdf;
+    --villa-crema-claro: #faf7f0;
+    --villa-blanco: #ffffff;
+    --villa-grafito: #26333d;
+    --villa-oscuro: #1c2730;
+    --villa-texto: #35434e;
+    --villa-secundario: #727c83;
+    --villa-borde: #e5dccd;
+    --villa-vino: #803746;
+    --villa-verde: #42634e;
+    --villa-ocre: #b18437;
+    --villa-azul: #405b78;
+    --villa-auth-background: url("img/fondo11.jpeg");
+    --sombra-suave: 0 5px 22px rgba(28,39,48,.07);
+    --sombra-media: 0 10px 30px rgba(28,39,48,.12);
+    --radio: 22px;
+    --transicion: .3s ease;
+}
+
+/* 2. CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: var(--villa-crema);
+    color: var(--villa-texto);
+    line-height: 1.7;
+    font-size: 16px;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4 { letter-spacing: -.4px; line-height: 1.25; }
+p { line-height: 1.8; }
+a { transition: var(--transicion); }
+main { background: transparent; }
+section { scroll-margin-top: 90px; }
+::selection { background: var(--villa-vino); color: white; }
+
+/* 3. ENCABEZADO PRINCIPAL */
+header.encabezado {
+    width: 100%;
+    background: var(--villa-oscuro);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    border-bottom: 3px solid var(--villa-ocre);
+    box-shadow: 0 5px 22px rgba(28,39,48,.14);
+    position: relative;
+    z-index: 10;
+}
+.identidad-sitio { display: flex; align-items: center; gap: 14px; }
+.marca-villa {
+    width: 53px;
+    height: 53px;
+    min-width: 53px;
+    border-radius: 15px;
+    background: var(--villa-crema);
+    color: var(--villa-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+}
+.logo h1 { color: white; font-size: 23px; font-weight: 800; margin: 0; }
+.logo p { color: #c7cdd1; font-size: 13px; margin-top: 5px; }
+.distintivo-villa { display: flex; flex-direction: column; text-align: right; gap: 4px; }
+.distintivo-villa span { color: #c2c8ce; font-size: 9px; letter-spacing: 1.5px; }
+.distintivo-villa strong { color: #e3bd72; font-size: 19px; letter-spacing: 2px; }
+
+/* 4. MENÚ DE NAVEGACIÓN */
+.menu {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 15px;
+}
+.menu a {
+    color: #f1eee7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+.menu a:hover { background: rgba(255,255,255,.10); color: #e6c47e; }
+.boton-menu {
+    display: none;
+    background: var(--villa-ocre);
+    color: white;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transicion);
+}
+.boton-menu:hover { background: #946b29; transform: translateY(-2px); }
+
+/* 5. PORTADA PRINCIPAL Y PORTADAS INTERIORES */
+.portada-inicio,
+.portada-objetivos,
+.portada-contenido,
+.portada-gastronomia,
+.portada-tradiciones,
+.portada-emprendimientos,
+.portada-artesanos,
+.portada-lugares {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    max-width: 1300px;
+    min-height: 390px;
+    margin: 30px auto;
+    padding: 60px 7%;
+    border-radius: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    color: white;
+    background: linear-gradient(120deg, #263b4d, #687e8e);
+}
+section[class*="portada"] .imagen-portada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+.portada-inicio::after,
+.portada-objetivos::after,
+.portada-contenido::after,
+.portada-gastronomia::after,
+.portada-tradiciones::after,
+.portada-emprendimientos::after,
+.portada-artesanos::after,
+.portada-lugares::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20,30,40,.82), rgba(20,30,40,.40));
+    z-index: -1;
+    pointer-events: none;
+}
+.portada-texto,
+.portada-objetivos-texto,
+.portada-contenido-texto,
+.portada-gastronomia-texto,
+.portada-tradiciones-texto,
+.portada-emprendimientos-texto,
+.portada-artesanos-texto,
+.portada-lugares-texto {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+.etiqueta, .etiqueta-seccion {
+    display: inline-block;
+    color: #e5bd6c;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+.portada-inicio h2 { font-size: 52px; line-height: 1.15; margin-bottom: 22px; }
+.portada-objetivos h2,
+.portada-contenido h2,
+.portada-gastronomia h2,
+.portada-tradiciones h2,
+.portada-emprendimientos h2,
+.portada-artesanos h2,
+.portada-lugares h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+.subtitulo-portada,
+.portada-inicio p,
+.portada-objetivos p,
+.portada-contenido p,
+.portada-gastronomia p,
+.portada-tradiciones p,
+.portada-emprendimientos p,
+.portada-artesanos p,
+.portada-lugares p {
+    color: #edf1f6;
+    font-size: 17px;
+    max-width: 650px;
+    margin-bottom: 22px;
+}
+.portada-decoracion,
+.simbolo-objetivos,
+.circulo-contenido,
+.simbolo-gastronomia,
+.simbolo-tradiciones,
+.simbolo-emprendimientos,
+.simbolo-artesanos,
+.simbolo-lugares {
+    width: 205px;
+    height: 205px;
+    min-width: 205px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+.portada-decoracion span,
+.simbolo-objetivos span,
+.circulo-contenido span,
+.simbolo-gastronomia span,
+.simbolo-tradiciones span,
+.simbolo-emprendimientos span,
+.simbolo-artesanos span,
+.simbolo-lugares span {
+    color: #f1cd7c;
+    font-size: 48px;
+    font-weight: 800;
+}
+.portada-decoracion p,
+.simbolo-objetivos p,
+.circulo-contenido p,
+.simbolo-gastronomia p,
+.simbolo-tradiciones p,
+.simbolo-emprendimientos p,
+.simbolo-artesanos p,
+.simbolo-lugares p { color: #edf1f6; font-size: 13px; margin: 5px 0 0; }
+
+/* 6. PORTADA DE CONTACTO */
+.portada-contacto {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(120deg, #263b4d, #687e8e);
+    color: white;
+    padding: 65px 8%;
+    border-radius: 23px;
+    margin: 25px 0 35px;
+}
+.portada-contacto-texto { position: relative; z-index: 1; max-width: 650px; }
+.etiqueta-contacto {
+    display: inline-block;
+    color: #e5bd6c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+.portada-contacto h2 {
+    font-size: clamp(30px,5vw,48px);
+    max-width: 650px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    color: white;
+}
+.portada-contacto p { max-width: 620px; color: #e5edf3; line-height: 1.8; }
+
+/* 7. BOTONES GENERALES */
+.boton {
+    display: inline-block;
+    background: var(--villa-ocre);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 13px 27px;
+    border-radius: 12px;
+    border: none;
+    transition: var(--transicion);
+}
+.boton:hover { background: #916a2c; transform: translateY(-3px); box-shadow: var(--sombra-media); }
+
+/* 8. BIENVENIDA DE INICIO */
+.bienvenida-inicio {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+.bienvenida-texto h2 { font-size: 34px; color: var(--villa-grafito); margin-bottom: 15px; }
+.bienvenida-texto p { color: var(--villa-secundario); font-size: 17px; }
+.bienvenida-destacado {
+    background: var(--villa-blanco);
+    padding: 35px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--villa-borde);
+}
+.bienvenida-destacado span { color: var(--villa-ocre); font-size: 48px; font-weight: 800; }
+.bienvenida-destacado h3 { color: var(--villa-grafito); margin: 10px 0; }
+
+/* 9. CUADRÍCULA DE INICIO */
+.cuadricula-inicio {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-auto-rows: 230px;
+    gap: 20px;
+    margin-top: 35px;
+}
+.bloque-inicio {
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg,#405b78,#8296a9);
+    transition: var(--transicion);
+}
+.bloque-inicio:hover { transform: translateY(-6px); box-shadow: var(--sombra-media); }
+.imagen-bloque {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    transition: transform .5s ease;
+}
+.bloque-inicio::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,25,40,.15), rgba(10,25,40,.82));
+    z-index: -1;
+}
+.bloque-inicio:hover .imagen-bloque { transform: scale(1.06); }
+.bloque-inicio-texto { position: relative; z-index: 1; color: white; }
+.bloque-inicio-texto span { color: #f8d77c; font-size: 11px; letter-spacing: 1.5px; font-weight: bold; }
+.bloque-inicio-texto h3 { color: white; font-size: 23px; margin: 8px 0; }
+.bloque-inicio-texto p { color: #f0f3f7; font-size: 14px; margin-bottom: 13px; }
+.bloque-inicio-texto strong { color: #ffe08a; font-size: 13px; }
+.bloque-grande { grid-column: span 2; grid-row: span 2; }
+.bloque-gastronomia { background: linear-gradient(135deg,#8b704d,#bd9c6d); }
+.bloque-tradiciones { background: linear-gradient(135deg,#765b75,#a68ba1); }
+.bloque-artesanos { background: linear-gradient(135deg,#47796d,#80a99a); }
+.bloque-emprendimientos { background: linear-gradient(135deg,#657b96,#91a4ba); }
+.bloque-historia { background: linear-gradient(135deg,#8a7056,#b99a77); }
+
+/* 10. SECCIONES GENERALES */
+.seccion, .seccion-invitacion {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--villa-blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+}
+.seccion h2 { color: var(--villa-grafito); text-align: center; margin-bottom: 22px; font-size: 30px; }
+.seccion p { color: var(--villa-secundario); margin-bottom: 15px; text-align: center; }
+.introduccion { max-width: 850px; margin: 0 auto; font-size: 17px; color: var(--villa-secundario); }
+.seccion-descubre { max-width: 1200px; margin: 40px auto; padding: 35px; background: #e8dfd1; border-radius: var(--radio); }
+.titulo-seccion { color: var(--villa-grafito); text-align: center; font-size: 32px; margin-bottom: 25px; }
+.seccion-invitacion { text-align: center; }
+.invitacion-inicio { max-width: 1200px; margin: 55px auto; padding: 55px 25px; text-align: center; background: white; border-radius: 27px; box-shadow: var(--sombra-suave); }
+.invitacion-inicio h2 { color: var(--villa-grafito); font-size: 34px; margin-bottom: 15px; }
+.invitacion-inicio p { color: var(--villa-secundario); margin-bottom: 25px; }
+
+/* 11. TARJETAS GENERALES */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 22px; margin-top: 30px; }
+.tarjeta, .tarjeta-contenido {
+    background: var(--villa-crema-claro);
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--villa-borde);
+    transition: var(--transicion);
+}
+.tarjeta:hover, .tarjeta-contenido:hover { transform: translateY(-6px); box-shadow: var(--sombra-media); background: white; }
+.tarjeta h3, .tarjeta-contenido h3 { color: var(--villa-grafito); margin-bottom: 13px; font-size: 21px; }
+.tarjeta p, .tarjeta-contenido p { color: var(--villa-secundario); }
+
+/* 12. LISTAS DE CONTENIDO */
+.lista-contenido { max-width: 900px; margin: 20px auto; padding-left: 30px; }
+.lista-contenido li { padding: 8px; color: var(--villa-texto); }
+
+/* 13. INTRODUCCIONES DE CADA PÁGINA */
+.introduccion-contenido,
+.introduccion-gastronomia,
+.introduccion-tradiciones,
+.introduccion-emprendimientos,
+.introduccion-artesanos,
+.introduccion-lugares {
+    max-width: 1050px;
+    margin: 60px auto;
+    padding: 25px;
+    text-align: center;
+}
+.introduccion-contenido h2,
+.introduccion-gastronomia h2,
+.introduccion-tradiciones h2,
+.introduccion-emprendimientos h2,
+.introduccion-artesanos h2,
+.introduccion-lugares h2 {
+    color: var(--villa-grafito);
+    font-size: 32px;
+    margin: 12px 0 18px;
+}
+.introduccion-contenido p,
+.introduccion-gastronomia p,
+.introduccion-tradiciones p,
+.introduccion-emprendimientos p,
+.introduccion-artesanos p,
+.introduccion-lugares p {
+    max-width: 850px;
+    margin: 12px auto;
+    color: var(--villa-secundario);
+    font-size: 16px;
+}
+
+/* 14. OBJETIVOS */
+.objetivo-general,
+.importancia-gastronomia,
+.preservar-tradiciones,
+.importancia-emprendimientos,
+.importancia-artesanos {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: var(--sombra-suave);
+}
+.numero-objetivo,
+.numero-importancia,
+.numero-preservar,
+.numero-emprendimiento-grande,
+.numero-artesano-grande { color: var(--villa-ocre); font-size: 65px; font-weight: 800; line-height: 1; }
+.objetivo-general-contenido,
+.texto-importancia,
+.texto-preservar,
+.texto-importancia-emprendimientos,
+.texto-importancia-artesanos { flex: 1; }
+.objetivo-general h2,
+.texto-importancia h2,
+.texto-preservar h2,
+.texto-importancia-emprendimientos h2,
+.texto-importancia-artesanos h2 { color: var(--villa-grafito); font-size: 30px; margin: 12px 0 18px; }
+.objetivo-general p,
+.texto-importancia p,
+.texto-preservar p,
+.texto-importancia-emprendimientos p,
+.texto-importancia-artesanos p { color: var(--villa-secundario); font-size: 16px; margin-bottom: 14px; }
+
+/* 15. TARJETAS DE OBJETIVOS Y SECCIONES */
+.objetivos-especificos,
+.explorar-contenido,
+.categorias-contenido,
+.seccion-gastronomia,
+.seccion-tradiciones,
+.seccion-expresiones,
+.seccion-emprendimientos,
+.seccion-artesanos,
+.seccion-lugares {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 20px;
+}
+.tarjetas-objetivos { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 35px; }
+.tarjeta-objetivo,
+.tarjeta-gastronomia,
+.tarjeta-tradicion,
+.tarjeta-emprendimiento,
+.tarjeta-artesano {
+    min-height: 255px;
+    padding: 30px;
+    background: white;
+    border-radius: 22px;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--villa-borde);
+    border-bottom: 4px solid var(--villa-ocre);
+    transition: var(--transicion);
+}
+.tarjeta-objetivo:hover,
+.tarjeta-gastronomia:hover,
+.tarjeta-tradicion:hover,
+.tarjeta-emprendimiento:hover,
+.tarjeta-artesano:hover { transform: translateY(-6px); box-shadow: var(--sombra-media); }
+.icono-objetivo, .icono-gastronomia, .icono-tradicion, .icono-emprendimiento, .icono-artesano { display: block; font-size: 38px; margin-bottom: 18px; }
+.numero-tarjeta, .numero-gastronomia, .numero-tradicion, .numero-emprendimiento, .numero-artesano { color: var(--villa-ocre); font-size: 11px; font-weight: bold; letter-spacing: 1.5px; }
+.tarjeta-objetivo h3,
+.tarjeta-gastronomia h3,
+.tarjeta-tradicion h3,
+.tarjeta-emprendimiento h3,
+.tarjeta-artesano h3 { color: var(--villa-grafito); font-size: 23px; margin: 12px 0; }
+.tarjeta-objetivo p,
+.tarjeta-gastronomia p,
+.tarjeta-tradicion p,
+.tarjeta-emprendimiento p,
+.tarjeta-artesano p { color: var(--villa-secundario); font-size: 15px; }
+
+/* 16. CONTENIDO Y CATEGORÍAS */
+.rejilla-contenido { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 35px; }
+.elemento-contenido { display: flex; align-items: flex-start; gap: 20px; padding: 25px; background: white; border-radius: 19px; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); transition: var(--transicion); }
+.elemento-contenido:hover { transform: translateY(-5px); box-shadow: var(--sombra-media); }
+.numero-contenido { color: var(--villa-ocre); font-size: 30px; font-weight: 800; min-width: 45px; }
+.elemento-contenido h3 { color: var(--villa-grafito); font-size: 18px; margin-bottom: 9px; }
+.elemento-contenido p { color: var(--villa-secundario); font-size: 14px; }
+.tarjetas-categorias { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 30px; }
+.categoria-contenido { background: white; padding: 32px; border-radius: 22px; text-align: center; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); transition: var(--transicion); }
+.categoria-contenido:hover { transform: translateY(-6px); box-shadow: var(--sombra-media); }
+.categoria-contenido span { font-size: 38px; }
+.categoria-contenido h3 { color: var(--villa-grafito); font-size: 22px; margin: 15px 0; }
+.categoria-contenido p { color: var(--villa-secundario); font-size: 14px; }
+
+/* 17. EXPRESIONES CULTURALES */
+.rejilla-expresiones { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 35px; }
+.tarjeta-expresion { padding: 32px; background: white; border-radius: 22px; text-align: center; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); transition: var(--transicion); }
+.tarjeta-expresion:hover { transform: translateY(-6px); }
+.tarjeta-expresion span { display: block; font-size: 38px; margin-bottom: 15px; }
+.tarjeta-expresion h3 { color: var(--villa-grafito); font-size: 21px; margin-bottom: 12px; }
+.tarjeta-expresion p { color: var(--villa-secundario); font-size: 14px; }
+
+/* 18. MENSAJES E INVITACIONES */
+.mensaje-objetivos,
+.mensaje-contenido,
+.invitacion-gastronomia,
+.invitacion-tradiciones,
+.invitacion-emprendimientos,
+.invitacion-artesanos,
+.invitacion-lugares {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 50px 25px;
+    background: white;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: var(--sombra-suave);
+}
+.mensaje-objetivos > span,
+.mensaje-contenido > span,
+.invitacion-gastronomia > span,
+.invitacion-tradiciones > span,
+.invitacion-emprendimientos > span,
+.invitacion-artesanos > span,
+.invitacion-lugares > span { color: var(--villa-ocre); font-size: 12px; font-weight: bold; letter-spacing: 3px; }
+.mensaje-objetivos h2,
+.mensaje-contenido h2,
+.invitacion-gastronomia h2,
+.invitacion-tradiciones h2,
+.invitacion-emprendimientos h2,
+.invitacion-artesanos h2,
+.invitacion-lugares h2 { max-width: 750px; margin: 15px auto; color: var(--villa-grafito); font-size: 30px; }
+.mensaje-objetivos p,
+.mensaje-contenido p,
+.invitacion-gastronomia p,
+.invitacion-tradiciones p,
+.invitacion-emprendimientos p,
+.invitacion-artesanos p,
+.invitacion-lugares p { color: var(--villa-secundario); margin-bottom: 25px; }
+
+/* 19. LUGARES REPRESENTATIVOS */
+.lugares { max-width: 1200px; margin: 35px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 25px; }
+.rejilla-lugares {
+    max-width: 1200px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+.lugar, .tarjeta-lugar { background: white; border-radius: 23px; overflow: hidden; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); transition: var(--transicion); }
+.lugar:hover, .tarjeta-lugar:hover { transform: translateY(-6px); box-shadow: var(--sombra-media); }
+.lugar img { width: 100%; height: 230px; object-fit: cover; display: block; }
+.lugar-contenido, .contenido-lugar { padding: 25px; }
+.lugar-contenido h3, .contenido-lugar h3 { color: var(--villa-grafito); font-size: 23px; margin-bottom: 12px; }
+.lugar-contenido p, .descripcion-lugar { color: var(--villa-secundario); margin-bottom: 12px; }
+.lugar-contenido a { display: inline-block; color: var(--villa-azul); font-weight: bold; text-decoration: none; margin-top: 10px; }
+.lugar-contenido a:hover { color: var(--villa-ocre); }
+.imagen-lugar { width: 100%; height: 230px; overflow: hidden; background: #dce2e9; }
+.imagen-lugar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.imagen-lugar-sin-foto { height: 230px; background: linear-gradient(135deg,#dce3eb,#f2f4f7); display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--villa-secundario); }
+.imagen-lugar-sin-foto span { font-size: 45px; }
+.imagen-lugar-sin-foto p { font-size: 13px; margin-top: 10px; }
+.etiqueta-lugar { color: var(--villa-ocre); font-size: 10px; font-weight: bold; letter-spacing: 1.4px; }
+.ubicacion-lugar { color: var(--villa-secundario); font-size: 13px; margin-bottom: 15px; }
+.enlace-mapa { display: inline-block; margin-top: 8px; padding: 11px 17px; border-radius: 10px; background: var(--villa-ocre); color: white; text-decoration: none; font-size: 13px; font-weight: bold; }
+.enlace-mapa:hover { background: #916a2c; }
+.sin-lugares { grid-column: 1 / -1; padding: 50px 25px; text-align: center; background: white; border-radius: 23px; box-shadow: var(--sombra-suave); }
+.sin-lugares span { font-size: 45px; }
+.sin-lugares h3 { color: var(--villa-grafito); margin: 15px 0; }
+.sin-lugares p { color: var(--villa-secundario); }
+
+/* 20. CONTACTO Y FORMULARIOS */
+.seccion-contacto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 35px; align-items: start; padding: 20px 0 55px; }
+.informacion-contacto { padding: 20px 10px; }
+.numero-contacto { color: var(--villa-ocre); font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+.informacion-contacto h2 { color: var(--villa-grafito); font-size: 30px; margin: 18px 0; }
+.informacion-contacto > p { color: var(--villa-secundario); }
+.nota-contacto { display: flex; gap: 15px; background: var(--villa-crema-claro); padding: 20px; border-radius: 15px; margin-top: 28px; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); }
+.nota-contacto > span { color: var(--villa-ocre); font-size: 27px; }
+.nota-contacto h3 { color: var(--villa-grafito); margin-bottom: 8px; }
+.nota-contacto p { color: var(--villa-secundario); }
+.frase-contacto { border-left: 4px solid var(--villa-vino); padding: 8px 0 8px 18px; margin-top: 35px; }
+.frase-contacto p { color: var(--villa-grafito); font-size: 19px; font-style: italic; }
+.frase-contacto span { color: var(--villa-secundario); font-size: 12px; }
+.contacto, .contenedor-formulario { background: var(--villa-crema-claro); padding: 32px; border-radius: 20px; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); }
+.contacto { max-width: 1000px; margin: 40px auto; }
+.contacto-texto, .encabezado-formulario { margin-bottom: 25px; text-align: center; }
+.contacto-texto h2, .encabezado-formulario h2 { color: var(--villa-grafito); font-size: 27px; margin-bottom: 12px; }
+.contacto-texto p, .encabezado-formulario p { color: var(--villa-secundario); }
+.encabezado-formulario span { color: var(--villa-ocre); font-size: 11px; font-weight: bold; letter-spacing: 2px; }
+#formulario-contacto { max-width: 650px; margin: auto; display: flex; flex-direction: column; gap: 12px; }
+#formulario-contacto label { color: var(--villa-grafito); font-weight: 600; font-size: 14px; }
+#formulario-contacto input,
+#formulario-contacto textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dcd2c3;
+    border-radius: 11px;
+    background: white;
+    color: var(--villa-texto);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: var(--transicion);
+}
+#formulario-contacto input:focus,
+#formulario-contacto textarea:focus { border-color: var(--villa-ocre); box-shadow: 0 0 0 3px rgba(177,132,55,.14); }
+#formulario-contacto textarea { min-height: 140px; resize: vertical; }
+#formulario-contacto button { padding: 15px; background: var(--villa-ocre); color: white; border: none; border-radius: 11px; font-size: 15px; font-weight: bold; cursor: pointer; transition: var(--transicion); }
+#formulario-contacto button:hover { background: #916a2c; transform: translateY(-2px); }
+#mensaje-enviado { text-align: center; color: #27633c; background: #e8f5ec; border-radius: 10px; padding: 13px; font-weight: bold; margin-top: 15px; }
+
+/* 21. TARJETA GOOGLE MAPS */
+.seccion-mapa { max-width: 1200px; margin: 50px auto; padding: 20px; }
+.tarjeta-google-maps { display: block; width: 100%; background: white; border: 1px solid var(--villa-borde); border-radius: 22px; overflow: hidden; box-shadow: var(--sombra-media); }
+.encabezado-mapa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+    padding: 35px;
+    cursor: pointer;
+    list-style: none;
+    background: linear-gradient(rgba(15,35,60,.55), rgba(15,35,60,.75)), url("img/fondo_mapa.jpeg") center / cover no-repeat;
+}
+.encabezado-mapa::-webkit-details-marker { display: none; }
+.encabezado-mapa h2 { color: white; margin: 12px 0; }
+.encabezado-mapa p { color: #edf1f6; margin-bottom: 18px; }
+.encabezado-mapa strong { display: inline-block; width: fit-content; background: var(--villa-ocre); color: white; padding: 12px 22px; border-radius: 10px; transition: var(--transicion); }
+.encabezado-mapa strong:hover { background: #916a2c; }
+.mapa-interactivo { width: 100%; height: 450px; }
+.mapa-interactivo iframe { width: 100%; height: 100%; display: block; border: 0; }
+
+/* 22. BOTÓN REGRESAR */
+.regresar { max-width: 1200px; margin: 25px auto; padding: 0 20px; }
+.regresar a { display: inline-block; background: white; color: var(--villa-grafito); text-decoration: none; font-weight: bold; padding: 12px 25px; border-radius: 12px; box-shadow: var(--sombra-suave); border: 1px solid var(--villa-borde); }
+.regresar a:hover { background: var(--villa-ocre); color: white; transform: translateX(-4px); }
+
+/* 23. PIE DE PÁGINA */
+footer, .pie-villa {
+    background: var(--villa-oscuro);
+    color: white;
+    padding: 40px 7% 18px;
+    margin-top: 60px;
+    border-top: 3px solid var(--villa-ocre);
+    text-align: center;
+}
+.pie-contenido { display: flex; justify-content: space-between; gap: 25px; flex-wrap: wrap; padding-bottom: 25px; text-align: left; }
+.pie-contenido h2 { color: #e5bd6c; margin-bottom: 10px; }
+.pie-contenido p { color: #d5dce5; margin-top: 7px; }
+.pie-final { border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; text-align: center; color: #cbd3de; font-size: 13px; }
+footer p { color: #d5dce5; margin: 5px; }
+
+/* 24. ACCESIBILIDAD */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible { outline: 3px solid var(--villa-ocre); outline-offset: 3px; }
+
+/* 25. ADAPTACIÓN PARA TABLETAS */
+@media screen and (max-width: 900px) {
+    header.encabezado { padding: 17px 4%; }
+    .boton-menu { display: block; }
+    .menu { display: none; flex-direction: column; align-items: stretch; width: 100%; padding: 12px 0; }
+    .menu.abierto { display: flex; }
+    .menu a { text-align: center; }
+    .portada-decoracion,
+    .simbolo-objetivos,
+    .circulo-contenido,
+    .simbolo-gastronomia,
+    .simbolo-tradiciones,
+    .simbolo-emprendimientos,
+    .simbolo-artesanos,
+    .simbolo-lugares { display: none; }
+    .bienvenida-inicio { grid-template-columns: 1fr; }
+    .cuadricula-inicio { grid-template-columns: repeat(2,1fr); }
+    .tarjetas-objetivos, .tarjetas-categorias { grid-template-columns: repeat(2,1fr); }
+    .rejilla-expresiones { grid-template-columns: repeat(2,1fr); }
+    .portada-inicio,
+    .portada-objetivos,
+    .portada-contenido,
+    .portada-gastronomia,
+    .portada-tradiciones,
+    .portada-emprendimientos,
+    .portada-artesanos,
+    .portada-lugares { margin: 20px; }
+    .seccion-contacto { grid-template-columns: 1fr; gap: 20px; }
+    .objetivo-general,
+    .importancia-gastronomia,
+    .preservar-tradiciones,
+    .importancia-emprendimientos,
+    .importancia-artesanos { margin: 35px 20px; }
+}
+@media screen and (min-width: 901px) {
+    .boton-menu { display: none; }
+    .menu { display: flex; }
+}
+
+/* 26. ADAPTACIÓN PARA CELULARES */
+@media screen and (max-width: 600px) {
+    body { font-size: 15px; }
+    header.encabezado { padding: 16px; }
+    .identidad-sitio { gap: 10px; }
+    .marca-villa { width: 43px; height: 43px; min-width: 43px; font-size: 24px; }
+    .logo h1 { font-size: 17px; }
+    .logo p { font-size: 11px; }
+    .distintivo-villa { display: none; }
+    .boton-menu { padding: 10px 14px; font-size: 13px; }
+    .menu { gap: 5px; }
+    .menu a { width: 100%; padding: 11px; }
+    .portada-inicio,
+    .portada-objetivos,
+    .portada-contenido,
+    .portada-gastronomia,
+    .portada-tradiciones,
+    .portada-emprendimientos,
+    .portada-artesanos,
+    .portada-lugares { min-height: 310px; margin: 15px 12px; padding: 40px 23px; border-radius: 21px; }
+    .portada-inicio h2 { font-size: 36px; }
+    .portada-objetivos h2,
+    .portada-contenido h2,
+    .portada-gastronomia h2,
+    .portada-tradiciones h2,
+    .portada-emprendimientos h2,
+    .portada-artesanos h2,
+    .portada-lugares h2 { font-size: 31px; }
+    .portada-inicio p,
+    .portada-objetivos p,
+    .portada-contenido p,
+    .portada-gastronomia p,
+    .portada-tradiciones p,
+    .portada-emprendimientos p,
+    .portada-artesanos p,
+    .portada-lugares p { font-size: 15px; }
+    .portada-contacto { padding: 42px 23px; margin: 15px 12px 25px; }
+    .bienvenida-inicio { margin: 25px 10px; padding: 15px; }
+    .bienvenida-texto h2 { font-size: 27px; }
+    .bienvenida-destacado { padding: 25px; }
+    .cuadricula-inicio { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+    .bloque-grande { grid-column: span 1; grid-row: span 1; }
+    .seccion, .seccion-invitacion { margin: 20px 12px; padding: 25px 18px; }
+    .seccion h2 { font-size: 25px; }
+    .introduccion, .seccion-descubre { margin: 20px 12px; padding: 22px 17px; }
+    .titulo-seccion { font-size: 26px; }
+    .tarjetas { grid-template-columns: 1fr; }
+    .tarjeta { padding: 23px; }
+    .introduccion-contenido,
+    .introduccion-gastronomia,
+    .introduccion-tradiciones,
+    .introduccion-emprendimientos,
+    .introduccion-artesanos,
+    .introduccion-lugares { margin: 30px 10px; padding: 15px; }
+    .introduccion-contenido h2,
+    .introduccion-gastronomia h2,
+    .introduccion-tradiciones h2,
+    .introduccion-emprendimientos h2,
+    .introduccion-artesanos h2,
+    .introduccion-lugares h2 { font-size: 26px; }
+    .objetivo-general,
+    .importancia-gastronomia,
+    .preservar-tradiciones,
+    .importancia-emprendimientos,
+    .importancia-artesanos { margin: 30px 15px; padding: 25px; flex-direction: column; gap: 15px; }
+    .numero-objetivo,
+    .numero-importancia,
+    .numero-preservar,
+    .numero-emprendimiento-grande,
+    .numero-artesano-grande { font-size: 45px; }
+    .objetivo-general h2,
+    .texto-importancia h2,
+    .texto-preservar h2,
+    .texto-importancia-emprendimientos h2,
+    .texto-importancia-artesanos h2 { font-size: 25px; }
+    .objetivos-especificos,
+    .explorar-contenido,
+    .categorias-contenido,
+    .seccion-gastronomia,
+    .seccion-tradiciones,
+    .seccion-expresiones,
+    .seccion-emprendimientos,
+    .seccion-artesanos,
+    .seccion-lugares { margin: 30px auto; padding: 12px; }
+    .tarjetas-objetivos,
+    .tarjetas-categorias,
+    .rejilla-contenido,
+    .rejilla-expresiones,
+    .rejilla-tradiciones,
+    .rejilla-gastronomia,
+    .rejilla-emprendimientos,
+    .rejilla-artesanos,
+    .rejilla-lugares { grid-template-columns: 1fr; }
+    .tarjeta-objetivo,
+    .tarjeta-gastronomia,
+    .tarjeta-tradicion,
+    .tarjeta-emprendimiento,
+    .tarjeta-artesano { min-height: auto; padding: 24px; }
+    .elemento-contenido { padding: 20px; gap: 13px; }
+    .numero-contenido { font-size: 25px; min-width: 35px; }
+    .mensaje-objetivos,
+    .mensaje-contenido,
+    .invitacion-inicio,
+    .invitacion-gastronomia,
+    .invitacion-tradiciones,
+    .invitacion-emprendimientos,
+    .invitacion-artesanos,
+    .invitacion-lugares { margin: 30px 12px; padding: 35px 20px; }
+    .mensaje-objetivos h2,
+    .mensaje-contenido h2,
+    .invitacion-inicio h2,
+    .invitacion-gastronomia h2,
+    .invitacion-tradiciones h2,
+    .invitacion-emprendimientos h2,
+    .invitacion-artesanos h2,
+    .invitacion-lugares h2 { font-size: 25px; }
+    .lugares { grid-template-columns: 1fr; margin: 20px auto; padding: 0 12px; }
+    .lugar img, .imagen-lugar, .imagen-lugar-sin-foto { height: 210px; }
+    .contenido-lugar, .lugar-contenido { padding: 22px; }
+    .contacto, .contenedor-formulario { margin: 20px 12px; padding: 23px; }
+    .contacto-texto h2, .informacion-contacto h2 { font-size: 25px; }
+    .informacion-contacto { padding: 10px 5px; }
+    .seccion-contacto { padding: 10px 0 30px; }
+    .regresar { padding: 0 12px; }
+    .seccion-mapa { margin: 25px auto; padding: 12px; }
+    .encabezado-mapa { min-height: 250px; padding: 24px; }
+    .mapa-interactivo, .mapa-interactivo iframe { height: 350px; }
+    .pie-contenido { flex-direction: column; text-align: center; }
+    footer, .pie-villa { padding: 30px 15px 18px; }
+}
+
+/* 27. PREFERENCIAS DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* FICHA DE DETALLE DE LUGARES */
+
+.detalle-lugar {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 35px;
+    background: var(--villa-blanco);
+    border: 1px solid var(--villa-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-suave);
+}
+
+.detalle-lugar > .etiqueta-seccion {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.detalle-lugar-imagen {
+    width: 100%;
+    max-width: 650px;
+    height: 320px;
+    margin: 0 auto 30px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--villa-crema);
+}
+
+.detalle-lugar-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.detalle-lugar-contenido {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.detalle-lugar-contenido h1 {
+    color: var(--villa-grafito);
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.detalle-lugar-descripcion {
+    color: var(--villa-secundario);
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.detalle-lugar-informacion {
+    color: var(--villa-texto);
+    font-size: 16px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.detalle-lugar-ubicacion {
+    margin-top: 30px;
+    padding: 20px;
+    background: var(--villa-crema-claro);
+    border: 1px solid var(--villa-borde);
+    border-radius: 14px;
+}
+
+.detalle-lugar-ubicacion h2,
+.detalle-lugar-mapa h2 {
+    color: var(--villa-grafito);
+    margin-bottom: 12px;
+}
+
+.detalle-lugar-ubicacion p {
+    color: var(--villa-secundario);
+    line-height: 1.7;
+}
+
+.detalle-lugar-mapa {
+    margin-top: 30px;
+}
+
+.detalle-lugar-mapa iframe {
+    display: block;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+@media screen and (max-width: 600px) {
+    .detalle-lugar {
+        margin: 25px 12px;
+        padding: 20px;
+    }
+
+    .detalle-lugar-imagen {
+        height: 220px;
+    }
+
+    .detalle-lugar-contenido h1 {
+        font-size: 25px;
+    }
+
+    .detalle-lugar-informacion {
+        text-align: left;
+        font-size: 15px;
+    }
+}
+
+/* Buscador en el banner de Lugares */
+.buscador-lugares {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  width: 340px;
+  max-width: 90%;
+}
+
+.buscador-lugares form {
+  display: flex;
+  background: white;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+#inputBuscador {
+  flex: 1;
+  border: none;
+  padding: 12px 15px;
+  outline: none;
+  font-size: 14px;
+}
+
+#btnBuscar {
+  background: #C9A86A; /* dorado como tu botón Explorar */
+  color: white;
+  border: none;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#btnBuscar:hover {
+  background: #b39255;
+}
+
+#mensajeBusqueda {
+  color: white;
+  font-size: 13px;
+  text-align: right;
+  margin-top: 5px;
+  text-shadow: 1px 1px 2px black;
+}
+
+
+/* ==========================================
+   28. SISTEMA DE OPINIONES Y COMENTARIOS
+========================================== */
+
+.opiniones-tarjeta {
+    margin-top: 25px;
+    padding: 22px;
+    background: var(--villa-crema-claro);
+    border: 1px solid var(--villa-borde);
+    border-radius: 17px;
+    text-align: left;
+}
+
+.opiniones-tarjeta h3 {
+    color: var(--villa-grafito);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.opiniones-tarjeta > p {
+    color: var(--villa-secundario);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.promedio-opiniones {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    background: white;
+    border: 1px solid var(--villa-borde);
+    border-radius: 12px;
+}
+
+.promedio-opiniones strong {
+    color: var(--villa-grafito);
+}
+
+.promedio-opiniones span,
+.comentario-publicado span {
+    color: var(--villa-ocre);
+    font-size: 19px;
+}
+
+.promedio-opiniones small {
+    color: var(--villa-secundario);
+    margin-left: 5px;
+}
+
+.opiniones-tarjeta form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opiniones-tarjeta form > label {
+    color: var(--villa-grafito);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.seleccion-estrellas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.seleccion-estrellas label {
+    color: var(--villa-ocre);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.seleccion-estrellas input {
+    accent-color: var(--villa-ocre);
+    cursor: pointer;
+}
+
+.opiniones-tarjeta textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px;
+    border: 1px solid var(--villa-borde);
+    border-radius: 12px;
+    background: white;
+    color: var(--villa-texto);
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+    transition: var(--transicion);
+}
+
+.opiniones-tarjeta textarea:focus {
+    border-color: var(--villa-ocre);
+    box-shadow: 0 0 0 3px rgba(177,132,55,.14);
+}
+
+.opiniones-tarjeta .boton {
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.lista-opiniones {
+    margin-top: 20px;
+    border-top: 1px solid var(--villa-borde);
+    padding-top: 16px;
+}
+
+.lista-opiniones summary {
+    color: var(--villa-azul);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.lista-opiniones summary:hover {
+    color: var(--villa-ocre);
+}
+
+.lista-opiniones > p {
+    color: var(--villa-secundario);
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.comentario-publicado {
+    margin-top: 12px;
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--villa-borde);
+    border-left: 4px solid var(--villa-ocre);
+    border-radius: 12px;
+}
+
+.comentario-publicado > strong,
+.respuesta-publicada > strong {
+    color: var(--villa-grafito);
+    font-size: 14px;
+}
+
+.comentario-publicado > p {
+    color: var(--villa-texto);
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.comentario-publicado small,
+.respuesta-publicada small {
+    color: var(--villa-secundario);
+    font-size: 12px;
+}
+
+.respuesta-publicada {
+    margin: 15px 0 15px 20px;
+    padding: 14px;
+    background: var(--villa-crema-claro);
+    border-radius: 10px;
+    border-left: 3px solid var(--villa-azul);
+}
+
+.respuesta-publicada p {
+    color: var(--villa-texto);
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Adaptación para celulares */
+@media screen and (max-width: 600px) {
+    .opiniones-tarjeta {
+        padding: 16px;
+    }
+
+    .seleccion-estrellas {
+        gap: 8px;
+    }
+
+    .opiniones-tarjeta .boton {
+        width: 100%;
+        text-align: center;
+    }
+
+    .respuesta-publicada {
+        margin-left: 10px;
+    }
+}
+
+
+/* ==========================================
+   NUEVO ENCABEZADO VILLA 360
+   INSPIRACIÓN EN COLORES MAZAHUAS
+========================================== */
+
+.encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px 5%;
+    background: var(--villa-grafito);
+    border-bottom: 4px solid var(--villa-ocre);
+}
+
+/* IDENTIDAD E ICONOS EN UNA SOLA FILA */
+
+.barra-superior-villa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.identidad-sitio {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.marca-villa {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--villa-ocre);
+    border: 2px solid var(--villa-crema);
+    border-radius: 14px;
+}
+
+.marca-villa span {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.logo h1 {
+    margin: 0;
+    color: var(--villa-crema-claro);
+    font-size: clamp(19px, 2.5vw, 27px);
+}
+
+.logo p {
+    margin: 5px 0 0;
+    color: var(--villa-crema);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ICONOS DEL LADO DERECHO */
+
+.herramientas-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.icono-encabezado {
+    min-width: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 12px;
+    color: var(--villa-crema-claro);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.icono-encabezado:hover {
+    color: white;
+    background: rgba(177, 132, 55, 0.22);
+    border-color: var(--villa-ocre);
+    transform: translateY(-3px);
+}
+
+.icono-encabezado:first-letter {
+    font-size: 22px;
+}
+
+/* DISTINTIVO VILLA 360 */
+
+.distintivo-villa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.distintivo-villa span {
+    color: var(--villa-crema);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.distintivo-villa strong {
+    color: var(--villa-ocre);
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.menu a {
+    padding: 10px 13px;
+    color: var(--villa-crema-claro);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.menu a:hover {
+    color: white;
+    background: var(--villa-verde);
+}
+
+.form-admin {
+    margin: 0;
+}
+
+.enlace-admin {
+    padding: 10px 16px;
+    color: white;
+    background: var(--villa-vino);
+    border: 1px solid var(--villa-ocre);
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.enlace-admin:hover {
+    background: var(--villa-ocre);
+    color: var(--villa-oscuro);
+    transform: translateY(-2px);
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 700px) {
+
+    .encabezado {
+        padding: 16px 4%;
+    }
+
+    .barra-superior-villa {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .identidad-sitio {
+        justify-content: center;
+        text-align: left;
+    }
+
+    .herramientas-encabezado {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .icono-encabezado {
+        min-width: 65px;
+        padding: 8px;
+    }
+
+    .distintivo-villa {
+        order: 2;
+    }
+
+    .boton-menu {
+        display: block;
+        align-self: center;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .menu.abierto {
+        display: flex;
+    }
+
+    .menu a {
+        text-align: center;
+    }
+
+    .form-admin {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+
+/* ==========================================
+   REDISEÑO VISUAL DE VILLA 360
+   TARJETAS Y TIPOGRAFÍA
+========================================== */
+
+/* TIPOGRAFÍA GENERAL */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--villa-texto);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    letter-spacing: -0.4px;
+}
+
+/* CONTENEDORES DE TARJETAS */
+
+.tarjetas,
+.tarjetas-objetivos,
+.tarjetas-categorias {
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* TARJETAS INFORMATIVAS */
+
+.tarjeta,
+.tarjeta-contenido,
+.tarjeta-objetivo,
+.tarjeta-gastronomia,
+.tarjeta-tradicion,
+.tarjeta-emprendimiento,
+.tarjeta-artesano,
+.categoria-contenido {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        var(--villa-crema-claro)
+    );
+    border: 1px solid var(--villa-borde);
+    border-radius: 20px;
+    box-shadow: 0 7px 22px rgba(38, 51, 61, 0.08);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+/* DETALLE DORADO SUPERIOR */
+
+.tarjeta::before,
+.tarjeta-contenido::before,
+.tarjeta-objetivo::before,
+.tarjeta-gastronomia::before,
+.tarjeta-tradicion::before,
+.tarjeta-emprendimiento::before,
+.tarjeta-artesano::before,
+.categoria-contenido::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--villa-vino),
+        var(--villa-ocre),
+        var(--villa-verde)
+    );
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.tarjeta:hover,
+.tarjeta-contenido:hover,
+.tarjeta-objetivo:hover,
+.tarjeta-gastronomia:hover,
+.tarjeta-tradicion:hover,
+.tarjeta-emprendimiento:hover,
+.tarjeta-artesano:hover,
+.categoria-contenido:hover {
+    transform: translateY(-7px);
+    border-color: var(--villa-ocre);
+    box-shadow: 0 15px 32px rgba(38, 51, 61, 0.15);
+}
+
+/* TÍTULOS */
+
+.tarjeta h3,
+.tarjeta-contenido h3,
+.tarjeta-objetivo h3,
+.tarjeta-gastronomia h3,
+.tarjeta-tradicion h3,
+.tarjeta-emprendimiento h3,
+.tarjeta-artesano h3,
+.categoria-contenido h3 {
+    color: var(--villa-grafito);
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+/* DESCRIPCIONES */
+
+.tarjeta p,
+.tarjeta-contenido p,
+.tarjeta-objetivo p,
+.tarjeta-gastronomia p,
+.tarjeta-tradicion p,
+.tarjeta-emprendimiento p,
+.tarjeta-artesano p,
+.categoria-contenido p {
+    color: var(--villa-secundario);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* ICONOS DECORATIVOS */
+
+.icono-objetivo,
+.icono-gastronomia,
+.icono-tradicion,
+.icono-emprendimiento,
+.icono-artesano {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    background: var(--villa-crema);
+    border-radius: 18px;
+    font-size: 32px;
+}
+
+/* NÚMEROS DE LAS TARJETAS */
+
+.numero-tarjeta,
+.numero-gastronomia,
+.numero-tradicion,
+.numero-emprendimiento,
+.numero-artesano {
+    color: var(--villa-vino);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* DISEÑO ADAPTABLE */
+
+@media (max-width: 768px) {
+    .tarjetas,
+    .tarjetas-objetivos,
+    .tarjetas-categorias {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .tarjeta,
+    .tarjeta-contenido,
+    .tarjeta-objetivo,
+    .tarjeta-gastronomia,
+    .tarjeta-tradicion,
+    .tarjeta-emprendimiento,
+    .tarjeta-artesano,
+    .categoria-contenido {
+        border-radius: 16px;
+    }
+}
+
+
+/* ==========================================
+   VILLA 360 - REDISEÑO DE TARJETAS
+   CLASES REALES DE GASTRONOMIA
+========================================== */
+
+.rejilla-lugares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    align-items: stretch;
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.tarjeta-lugar {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fffdf8;
+    border: 1px solid #e5dccd;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(38, 51, 61, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-lugar:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(38, 51, 61, 0.17);
+}
+
+/* IMÁGENES */
+
+.imagen-lugar,
+.imagen-lugar-sin-foto {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.imagen-lugar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tarjeta-lugar:hover .imagen-lugar img {
+    transform: scale(1.06);
+}
+
+.imagen-lugar-sin-foto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #eee7d9;
+    color: #727c83;
+}
+
+.imagen-lugar-sin-foto span {
+    font-size: 42px;
+}
+
+/* CONTENIDO */
+
+.contenido-lugar {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.etiqueta-lugar {
+    color: #a17a36;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contenido-lugar h3 {
+    margin: 12px 0;
+    color: #26333d;
+    font-size: 23px;
+    line-height: 1.35;
+}
+
+.descripcion-lugar {
+    color: #68747b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* BOTÓN DESCUBRIR MÁS */
+
+.enlace-mapa {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    margin-top: auto;
+    padding: 13px 20px;
+    color: white;
+    background: #803746;
+    border: 1px solid #803746;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.enlace-mapa:hover {
+    color: #26333d;
+    background: #b18437;
+    border-color: #b18437;
+    transform: translateY(-3px);
+}
+
+/* SECCIÓN DE OPINIONES */
+
+.opiniones-tarjeta {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f5efe3;
+    border: 1px solid #e5dccd;
+    border-radius: 16px;
+}
+
+.opiniones-tarjeta h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.opiniones-tarjeta textarea {
+    width: 100%;
+    min-height: 95px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8cdbb;
+    border-radius: 10px;
+    background: #fffdf8;
+    font: inherit;
+}
+
+.opiniones-tarjeta textarea:focus {
+    outline: 2px solid #b18437;
+    border-color: #b18437;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+    .rejilla-lugares {
+        grid-template-columns: 1fr;
+        padding: 0 14px;
+        gap: 22px;
+    }
+
+    .imagen-lugar,
+    .imagen-lugar-sin-foto {
+        height: 215px;
+    }
+
+    .contenido-lugar {
+        padding: 20px;
+    }
+}
+
+
+/* AJUSTE DE ANCHO Y RESPONSIVIDAD */
+
+.seccion-gastronomia,
+.rejilla-lugares {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.rejilla-lugares {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 320px), 1fr)
+    );
+}
+
+.tarjeta-lugar {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.contenido-lugar {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 700px) {
+    .rejilla-lugares {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 14px;
+    }
+}
+
+
+/* =====================================================
+   VILLA 360 — AJUSTE VISUAL UNIFICADO
+   Primera fase: tipografía, superficies y tarjetas
+===================================================== */
+:root {
+    --villa-crema: #f4eee3;
+    --villa-crema-claro: #fbf8f2;
+    --villa-blanco: #fffefa;
+    --villa-grafito: #293640;
+    --villa-oscuro: #202c35;
+    --villa-texto: #394650;
+    --villa-secundario: #737d83;
+    --villa-borde: #e7ddce;
+    --villa-vino: #813b4a;
+    --villa-verde: #46634f;
+    --villa-ocre: #b48a43;
+    --villa-azul: #49647c;
+    --sombra-suave: 0 8px 26px rgba(38, 48, 55, .07);
+    --sombra-media: 0 16px 38px rgba(38, 48, 55, .14);
+    --radio: 20px;
+}
+
+body {
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    background: var(--villa-crema-claro);
+    color: var(--villa-texto);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--villa-grafito);
+    letter-spacing: -.35px;
+}
+
+p { color: var(--villa-texto); }
+
+/* Superficies generales */
+.bienvenida-inicio,
+.seccion-descubre,
+.seccion-gastronomia,
+.seccion-tradiciones,
+.seccion-emprendimientos,
+.seccion-artesanos,
+.seccion-lugares,
+.seccion-contenido,
+.seccion-objetivos {
+    border-radius: 24px;
+}
+
+.titulo-seccion h2,
+.bienvenida-texto h2 {
+    font-size: clamp(28px, 3.2vw, 40px);
+    margin-bottom: 12px;
+}
+
+.etiqueta-seccion {
+    color: var(--villa-vino);
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Tarjetas de exploración de la página de inicio */
+.cuadricula-inicio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(265px, auto);
+    gap: 22px;
+}
+
+.bloque-inicio {
+    min-height: 265px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: var(--sombra-suave);
+    isolation: isolate;
+}
+
+.bloque-inicio::after {
+    background: linear-gradient(0deg, rgba(24, 34, 40, .91) 0%, rgba(24, 34, 40, .48) 58%, rgba(24, 34, 40, .10) 100%);
+}
+
+.bloque-inicio:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--sombra-media);
+}
+
+.bloque-inicio-texto {
+    padding: 25px;
+    align-self: end;
+}
+
+.bloque-inicio-texto span {
+    color: #f0cd83;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+}
+
+.bloque-inicio-texto h3 {
+    color: #fffefa;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(21px, 2vw, 27px);
+    margin: 9px 0;
+}
+
+.bloque-inicio-texto p {
+    color: rgba(255,255,255,.88);
+    line-height: 1.55;
+}
+
+.bloque-inicio-texto strong {
+    display: inline-block;
+    color: #f2d18d;
+    margin-top: 5px;
+}
+
+/* Tarjetas blancas de las secciones interiores */
+.tarjetas,
+.tarjetas-objetivos,
+.tarjetas-categorias {
+    gap: 24px;
+}
+
+.tarjeta,
+.tarjeta-contenido,
+.tarjeta-objetivo,
+.tarjeta-gastronomia,
+.tarjeta-tradicion,
+.tarjeta-emprendimiento,
+.tarjeta-artesano,
+.tarjeta-expresion,
+.lugar,
+.tarjeta-lugar {
+    background: var(--villa-blanco);
+    border: 1px solid var(--villa-borde);
+    border-radius: 19px;
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.tarjeta:hover,
+.tarjeta-contenido:hover,
+.tarjeta-objetivo:hover,
+.tarjeta-gastronomia:hover,
+.tarjeta-tradicion:hover,
+.tarjeta-emprendimiento:hover,
+.tarjeta-artesano:hover,
+.tarjeta-expresion:hover,
+.lugar:hover,
+.tarjeta-lugar:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-media);
+}
+
+/* Botones y enlaces de acción */
+.boton,
+button.boton {
+    border-radius: 999px;
+    background: var(--villa-vino);
+    box-shadow: 0 6px 16px rgba(129, 59, 74, .18);
+}
+
+.boton:hover,
+button.boton:hover {
+    background: #692d3a;
+    transform: translateY(-2px);
+}
+
+/* Ajustes para pantallas medianas y móviles */
+@media (max-width: 900px) {
+    .cuadricula-inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .cuadricula-inicio {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(235px, auto);
+        gap: 17px;
+    }
+    .bloque-inicio { min-height: 235px; }
+    .bloque-inicio-texto { padding: 21px; }
+    .titulo-seccion h2,
+    .bienvenida-texto h2 { font-size: 29px; }
+}
+
+/* ===== VILLA 360: ENCABEZADO Y MENU LATERAL ===== */
+.encabezado{position:relative;z-index:100;background:var(--villa-crema-claro,#faf7f0);border-bottom:1px solid var(--villa-borde,#e5dccd);}
+.barra-superior-villa{max-width:1240px;margin:0 auto;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.identidad-sitio{display:flex;align-items:center;gap:13px;}
+.marca-villa{width:48px;height:48px;border-radius:15px;background:var(--villa-vino,#803746);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:27px;font-weight:700;box-shadow:0 6px 18px #80374630;}
+.logo h1{margin:0;color:var(--villa-grafito,#26333d);font-family:Georgia,serif;font-size:clamp(19px,2.4vw,27px);}
+.logo p{margin:4px 0 0;color:var(--villa-secundario,#727c83);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;}
+.herramientas-encabezado{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.icono-encabezado{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid var(--villa-borde,#e5dccd);border-radius:999px;background:#fff;color:var(--villa-grafito,#26333d);text-decoration:none;font:inherit;font-size:13px;cursor:pointer;}
+.icono-encabezado:hover{border-color:var(--villa-ocre,#b18437);color:var(--villa-vino,#803746);}
+.distintivo-villa{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 16px;background:var(--villa-oscuro,#1c2730);color:#fff;letter-spacing:2px;font-size:10px;}
+.distintivo-villa strong{color:#e5c47f;font-size:12px;}
+.boton-menu{position:fixed;left:18px;top:112px;z-index:1200;display:flex;align-items:center;gap:9px;padding:12px 17px;border:0;border-radius:999px;background:var(--villa-vino,#803746);color:white;font-weight:600;box-shadow:0 8px 24px #26333d35;cursor:pointer;}
+.menu{position:fixed;inset:0 auto 0 0;z-index:1300;width:min(340px,86vw);height:100dvh;padding:88px 22px 28px;background:var(--villa-crema-claro,#faf7f0);box-shadow:18px 0 55px #17212a35;display:flex;flex-direction:column;gap:5px;overflow-y:auto;transform:translateX(-110%);transition:transform .28s ease;visibility:hidden;}
+.menu.abierto{transform:translateX(0);visibility:visible;}
+.menu a{display:block;padding:12px 14px;border-radius:10px;color:var(--villa-grafito,#26333d);text-decoration:none;font-weight:550;}
+.menu a:hover{background:#80374612;color:var(--villa-vino,#803746);}
+.menu::before{content:'VILLA 360';position:absolute;top:27px;left:26px;color:var(--villa-vino,#803746);font-family:Georgia,serif;font-size:23px;font-weight:700;letter-spacing:2px;}
+.menu::after{content:'';position:fixed;inset:0 auto 0 min(340px,86vw);width:100vw;background:#10182070;pointer-events:none;opacity:0;transition:opacity .28s;}
+.form-admin{margin-top:12px;padding-top:12px;border-top:1px solid var(--villa-borde,#e5dccd);}
+.enlace-admin{width:100%;padding:12px 14px;border:0;border-radius:10px;background:var(--villa-verde,#42634e);color:white;text-align:left;font:inherit;font-weight:600;cursor:pointer;}
+@media(max-width:700px){.barra-superior-villa{align-items:flex-start;flex-direction:column;padding:14px 5% 14px 74px;gap:13px}.herramientas-encabezado{gap:6px}.icono-encabezado{padding:8px 10px;font-size:12px}.icono-encabezado span{display:none}.boton-menu{top:18px;left:12px}.distintivo-villa{justify-content:flex-end;padding-right:18px}.menu{padding-top:82px}}
+
+
+/* ===== MEJORAS DE PORTADA VILLA 360 ===== */
+
+.portada-inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 480px;
+    border-radius: 28px;
+    margin: 35px auto;
+    width: calc(100% - 60px);
+    display: flex;
+    align-items: center;
+    background: #26333d;
+}
+
+.imagen-portada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.portada-capa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(28, 39, 48, 0.90),
+        rgba(28, 39, 48, 0.48)
+    );
+    z-index: -1;
+}
+
+.portada-texto {
+    position: relative;
+    max-width: 750px;
+    padding: 65px;
+    color: #ffffff;
+}
+
+.portada-texto h2 {
+    color: #ffffff !important;
+    font-size: clamp(32px, 4vw, 55px);
+    line-height: 1.15;
+    margin: 20px 0;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.35);
+}
+
+.portada-texto p {
+    color: #ffffff !important;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.portada-texto .etiqueta {
+    color: #e7c77e;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.portada-decoracion {
+    width: 245px;
+    height: 245px;
+    min-width: 245px;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 35px 70px 35px auto;
+    color: #f1ce80;
+    text-align: center;
+    background: rgba(255,255,255,0.07);
+}
+
+.portada-decoracion span {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.portada-decoracion strong {
+    font-size: 52px;
+}
+
+.portada-decoracion p {
+    color: white;
+    max-width: 180px;
+    line-height: 1.5;
+}
+
+/* INTRODUCCIÓN */
+
+.bienvenida-inicio {
+    max-width: 1200px;
+    margin: 90px auto;
+    padding: 35px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.bienvenida-texto h2,
+.titulo-seccion h2 {
+    color: #26333d;
+}
+
+.bienvenida-texto p {
+    color: #59636a;
+    line-height: 1.9;
+}
+
+.bienvenida-destacado {
+    background: #26333d;
+    color: white;
+    border-radius: 22px;
+    padding: 35px;
+    text-align: center;
+}
+
+.bienvenida-destacado span {
+    display: block;
+    color: #e7c77e;
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.bienvenida-destacado h3 {
+    color: white;
+}
+
+.enlace-descubrir {
+    color: #803746;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* TARJETAS */
+
+.cuadricula-inicio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.bloque-inicio {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #26333d;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(38,51,61,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bloque-inicio:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(38,51,61,0.2);
+}
+
+.imagen-bloque {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bloque-inicio:hover .imagen-bloque {
+    transform: scale(1.06);
+}
+
+.bloque-inicio::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(20,29,36,0.95),
+        rgba(20,29,36,0.05)
+    );
+}
+
+.bloque-inicio-texto {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    color: white;
+}
+
+.bloque-inicio-texto span {
+    color: #e7c77e;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.bloque-inicio-texto h3 {
+    color: white !important;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.bloque-inicio-texto p {
+    color: #f2f2f2;
+    line-height: 1.6;
+}
+
+.bloque-inicio-texto strong {
+    color: #f1ce80;
+    display: inline-block;
+    margin-top: 8px;
+}
+
+.bloque-grande {
+    min-height: 420px;
+    grid-row: span 2;
+}
+
+/* INVITACIÓN FINAL */
+
+.invitacion-inicio {
+    margin: 90px auto 50px;
+    padding: 70px 25px;
+    text-align: center;
+    background: #26333d;
+    color: white;
+}
+
+.invitacion-inicio h2 {
+    color: white;
+    font-size: 36px;
+}
+
+.invitacion-inicio p {
+    color: #f2f2f2;
+    line-height: 1.8;
+}
+
+.invitacion-inicio .etiqueta-seccion {
+    color: #e7c77e;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 800px) {
+
+    .portada-inicio {
+        width: calc(100% - 25px);
+        min-height: 520px;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .portada-texto {
+        padding: 35px 25px;
+    }
+
+    .portada-decoracion {
+        display: none;
+    }
+
+    .bienvenida-inicio {
+        grid-template-columns: 1fr;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .cuadricula-inicio {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .bloque-grande {
+        grid-row: auto;
+        min-height: 340px;
+    }
+
+    .invitacion-inicio h2 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ===== PORTADA AMPLIA Y VIDEO CLARO ===== */
+
+.portada-inicio {
+    position: relative;
+    min-height: 620px;
+    height: 620px;
+    overflow: hidden;
+    background: #26333d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.imagen-portada {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: 0;
+}
+
+/* Eliminar cualquier capa oscura */
+.portada-capa {
+    display: none !important;
+}
+
+/* Título y textos */
+.portada-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 60px;
+}
+
+.portada-texto h2 {
+    color: #ffffff !important;
+    font-size: clamp(36px, 4vw, 58px);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.portada-texto p {
+    color: #ffffff !important;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.portada-decoracion {
+    position: relative;
+    z-index: 2;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 800px) {
+    .portada-inicio {
+        height: 560px;
+        min-height: 560px;
+    }
+
+    .portada-texto {
+        padding: 30px;
+    }
+
+    .portada-decoracion {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   VILLA 360 — IDENTIDAD VISUAL GLOBAL
+   ETAPA 1: UNIFICACIÓN DEL DISEÑO
+========================================== */
+
+:root {
+    --villa-crema: #f3ecdf;
+    --villa-crema-claro: #faf7f0;
+    --villa-blanco: #ffffff;
+    --villa-grafito: #26333d;
+    --villa-oscuro: #1c2730;
+    --villa-texto: #35434e;
+    --villa-secundario: #727c83;
+    --villa-borde: #e5dccd;
+    --villa-vino: #803746;
+    --villa-verde: #42634e;
+    --villa-ocre: #b18437;
+    --villa-azul: #405b78;
+}
+
+/* Fondo y tipografía general */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--villa-crema-claro);
+    color: var(--villa-texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Títulos */
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--villa-grafito);
+    line-height: 1.25;
+}
+
+p {
+    color: var(--villa-texto);
+}
+
+/* Contenedores de las secciones */
+.titulo-seccion {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.titulo-seccion h2 {
+    font-size: clamp(29px, 4vw, 43px);
+    margin-bottom: 14px;
+}
+
+.titulo-seccion p {
+    color: var(--villa-secundario);
+    max-width: 650px;
+    margin: auto;
+}
+
+/* Etiquetas culturales */
+.etiqueta-seccion {
+    color: var(--villa-vino);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Botones generales */
+.boton,
+button.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 999px;
+    background: var(--villa-vino);
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.boton:hover,
+button.boton:hover {
+    background: #692d3a;
+    transform: translateY(-2px);
+}
+
+/* Tarjetas generales */
+.tarjeta,
+.tarjeta-contenido,
+.tarjeta-objetivo,
+.tarjeta-gastronomia,
+.tarjeta-tradicion,
+.tarjeta-emprendimiento,
+.tarjeta-artesano,
+.tarjeta-lugar {
+    background: var(--villa-blanco);
+    border: 1px solid var(--villa-borde);
+    border-radius: 20px;
+    box-shadow: 0 7px 25px rgba(38, 51, 61, .07);
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.tarjeta:hover,
+.tarjeta-contenido:hover,
+.tarjeta-objetivo:hover,
+.tarjeta-gastronomia:hover,
+.tarjeta-tradicion:hover,
+.tarjeta-emprendimiento:hover,
+.tarjeta-artesano:hover,
+.tarjeta-lugar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 32px rgba(38, 51, 61, .13);
+}
+
+/* Formularios */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+    max-width: 100%;
+    border: 1px solid var(--villa-borde);
+    border-radius: 12px;
+    background: white;
+    color: var(--villa-grafito);
+    padding: 12px 15px;
+    font: inherit;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--villa-ocre);
+    box-shadow: 0 0 0 3px rgba(177, 132, 55, .13);
+}
+
+/* Separadores */
+hr {
+    border: 0;
+    border-top: 1px solid var(--villa-borde);
+    margin: 25px 0;
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 700px) {
+    body {
+        font-size: 15px;
+    }
+
+    .titulo-seccion {
+        margin-bottom: 25px;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 29px;
+    }
+
+    .boton {
+        padding: 12px 20px;
+    }
+}
+
+
+/* ===== AJUSTES VISUALES DE VILLA 360 ===== */
+
+/* Nombre del sitio en el encabezado */
+.identidad-sitio .logo h1,
+.logo h1 {
+    color: #f3ecdf !important;
+    text-shadow: none !important;
+}
+
+.identidad-sitio .logo p,
+.logo p {
+    color: #d8d1c5 !important;
+}
+
+/* Video más luminoso */
+.portada-inicio .imagen-portada {
+    filter: brightness(1.35) contrast(1.05) saturate(1.08);
+}
+
+/* Evitar capas oscuras adicionales */
+.portada-inicio::before,
+.portada-inicio::after,
+.portada-inicio .portada-capa {
+    background: transparent !important;
+    opacity: 0 !important;
+    display: none !important;
+}
+
+/* Mantener los textos por encima del video */
+.portada-texto,
+.portada-decoracion {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================
+   VILLA 360 - ENCABEZADO Y MENU LATERAL
+   ETAPA 2
+========================================== */
+
+.encabezado {
+    position: relative;
+    z-index: 1200;
+}
+
+.barra-superior-villa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 18px 5%;
+    background: var(--villa-oscuro, #1c2730);
+}
+
+.identidad-sitio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.marca-villa {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--villa-ocre, #b18437);
+    border-radius: 50%;
+    color: var(--villa-crema, #f3ecdf);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo h1 {
+    margin: 0;
+    color: var(--villa-crema, #f3ecdf);
+    font-size: clamp(17px, 2vw, 25px);
+}
+
+.logo p {
+    margin: 5px 0 0;
+    color: #d8d1c5;
+    font-size: 12px;
+}
+
+.herramientas-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.icono-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 11px;
+    border: 1px solid #ffffff30;
+    border-radius: 25px;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.icono-encabezado:hover {
+    background: #ffffff18;
+    border-color: var(--villa-ocre, #b18437);
+}
+
+.distintivo-villa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px;
+    background: var(--villa-crema, #f3ecdf);
+    color: var(--villa-grafito, #26333d);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.distintivo-villa strong {
+    color: var(--villa-vino, #803746);
+}
+
+/* Botón para abrir el menú */
+
+.boton-menu {
+    position: fixed;
+    top: 115px;
+    left: 18px;
+    z-index: 1400;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid var(--villa-borde, #e5dccd);
+    border-radius: 30px;
+    background: var(--villa-crema-claro, #faf7f0);
+    color: var(--villa-grafito, #26333d);
+    box-shadow: 0 5px 20px #00000020;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Fondo oscuro detrás del menú */
+
+.fondo-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1490;
+    background: #111820a8;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease, visibility .28s ease;
+}
+
+.fondo-menu.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menú lateral */
+
+.menu {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1500;
+    width: min(350px, 88vw);
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 25px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--villa-crema-claro, #faf7f0);
+    box-shadow: 15px 0 45px #00000025;
+    transform: translateX(-110%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s ease;
+}
+
+.menu.abierto {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--villa-borde, #e5dccd);
+}
+
+.menu-encabezado span {
+    color: var(--villa-vino, #803746);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.menu-encabezado h2 {
+    margin: 5px 0 0;
+    color: var(--villa-grafito, #26333d);
+    font-size: 25px;
+}
+
+.menu-encabezado button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #e9e1d5;
+    color: var(--villa-grafito, #26333d);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.menu-subtitulo {
+    margin: 14px 0;
+    color: var(--villa-secundario, #727c83);
+    font-size: 13px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: var(--villa-texto, #35434e);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.menu a:hover {
+    background: #e9e1d5;
+    color: var(--villa-vino, #803746);
+    padding-left: 18px;
+}
+
+.menu-separador {
+    margin: 17px 0 7px;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--villa-borde, #e5dccd);
+    color: var(--villa-vino, #803746);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+.menu-pie {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--villa-borde, #e5dccd);
+}
+
+.menu-pie p {
+    margin: 0;
+    color: var(--villa-secundario, #727c83);
+    font-size: 12px;
+}
+
+.menu-pie strong {
+    color: var(--villa-grafito, #26333d);
+}
+
+.menu-pie form button {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--villa-borde, #e5dccd);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--villa-texto, #35434e);
+    text-align: left;
+    cursor: pointer;
+}
+
+body.menu-activo {
+    overflow: hidden;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 700px) {
+    .barra-superior-villa {
+        padding: 16px 15px;
+        padding-left: 75px;
+        flex-wrap: wrap;
+    }
+
+    .identidad-sitio {
+        gap: 9px;
+    }
+
+    .marca-villa {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .logo h1 {
+        font-size: 15px;
+    }
+
+    .logo p {
+        font-size: 10px;
+    }
+
+    .herramientas-encabezado {
+        width: 100%;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .icono-encabezado {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .boton-menu {
+        top: 16px;
+        left: 12px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .icono-encabezado span {
+        display: none;
+    }
+}
+
+
+/* ==========================================
+   VILLA 360 - DISTRIBUCION DE TARJETAS
+   ETAPA 3
+========================================== */
+
+#sabores .rejilla-lugares {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#sabores .tarjeta-lugar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(38, 51, 61, 0.09);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#sabores .tarjeta-lugar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(38, 51, 61, 0.14);
+}
+
+#sabores .imagen-lugar {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+#sabores .imagen-lugar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+#sabores .tarjeta-lugar:hover .imagen-lugar img {
+    transform: scale(1.04);
+}
+
+#sabores .contenido-lugar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 28px;
+}
+
+#sabores .contenido-lugar h3 {
+    color: var(--villa-grafito, #26333d);
+    overflow-wrap: anywhere;
+}
+
+#sabores .descripcion-lugar {
+    color: var(--villa-secundario, #727c83);
+    line-height: 1.8;
+}
+
+#sabores .opiniones-tarjeta {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-top: 28px;
+    padding: 22px;
+    border: 1px solid var(--villa-borde, #e5dccd);
+    border-radius: 14px;
+    background: var(--villa-crema, #f3ecdf);
+}
+
+#sabores .opiniones-tarjeta textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#sabores .seleccion-estrellas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+@media (max-width: 1000px) {
+    #sabores .rejilla-lugares {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    #sabores .rejilla-lugares {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+        gap: 22px;
+    }
+
+    #sabores .contenido-lugar {
+        padding: 20px;
+    }
+
+    #sabores .imagen-lugar {
+        height: 210px;
+    }
+
+    #sabores .opiniones-tarjeta {
+        padding: 16px;
+    }
+}
+
+
+/* ==========================================
+   VILLA 360 - DETALLE EDITORIAL
+   ETAPA 4
+========================================== */
+
+.detalle-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 55px;
+    align-items: start;
+    max-width: 1350px;
+    margin: 35px auto 90px;
+    padding: 25px 5%;
+    box-sizing: border-box;
+}
+
+.detalle-galeria {
+    min-width: 0;
+}
+
+.detalle-imagen-principal {
+    width: 100%;
+    height: 590px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--villa-crema, #f3ecdf);
+}
+
+.detalle-imagen-principal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detalle-imagen-vacia {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--villa-crema, #f3ecdf);
+    color: var(--villa-secundario, #727c83);
+}
+
+.detalle-imagen-vacia span {
+    font-size: 65px;
+}
+
+.detalle-pie-imagen {
+    display: block;
+    margin-top: 15px;
+    color: var(--villa-secundario, #727c83);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.detalle-editorial-contenido {
+    min-width: 0;
+    padding: 25px 0;
+}
+
+.detalle-editorial-contenido h1 {
+    margin: 18px 0;
+    color: var(--villa-grafito, #26333d);
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.detalle-linea {
+    width: 65px;
+    height: 3px;
+    margin: 25px 0;
+    background: var(--villa-ocre, #b18437);
+}
+
+.detalle-editorial-contenido h2 {
+    color: var(--villa-vino, #803746);
+    font-family: Georgia, serif;
+    font-size: 22px;
+}
+
+.detalle-lugar-descripcion,
+.detalle-lugar-informacion {
+    color: var(--villa-texto, #35434e);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.detalle-destacado {
+    margin: 30px 0;
+    padding: 22px 25px;
+    border-left: 4px solid var(--villa-ocre, #b18437);
+    border-radius: 0 12px 12px 0;
+    background: var(--villa-crema, #f3ecdf);
+}
+
+.detalle-destacado span {
+    color: var(--villa-vino, #803746);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.detalle-destacado p {
+    margin-bottom: 0;
+    color: var(--villa-grafito, #26333d);
+    line-height: 1.8;
+}
+
+@media (max-width: 850px) {
+    .detalle-editorial {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 15px;
+    }
+
+    .detalle-imagen-principal {
+        height: 450px;
+    }
+
+    .detalle-editorial-contenido {
+        padding-top: 5px;
+    }
+}
+
+@media (max-width: 550px) {
+    .detalle-editorial {
+        padding: 15px 18px;
+    }
+
+    .detalle-imagen-principal {
+        height: 320px;
+    }
+
+    .detalle-editorial-contenido h1 {
+        font-size: 34px;
+    }
+}
+
+
+/* MAPA EN DETALLES DE LUGARES */
+
+.detalle-lugar-mapa {
+    max-width: 1250px;
+    margin: 20px auto 80px;
+    padding: 35px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: var(--villa-crema-claro, #faf7f0);
+}
+
+.detalle-lugar-mapa iframe {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .detalle-lugar-mapa {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .detalle-lugar-mapa iframe {
+        height: 300px;
+    }
+}
+
+
+
+/* ==========================================
+   PERFIL DEL USUARIO - VILLA 360
+========================================== */
+
+.perfil-contenedor {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 25px;
+}
+
+.perfil-encabezado {
+    margin-bottom: 30px;
+}
+
+.perfil-encabezado span {
+    color: var(--villa-vino);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.perfil-encabezado h1 {
+    color: var(--villa-grafito);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.perfil-encabezado p {
+    color: var(--villa-secundario);
+}
+
+.perfil-tarjeta {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    padding: 35px;
+    background: var(--villa-blanco);
+    border: 1px solid var(--villa-borde);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(38, 51, 61, 0.06);
+}
+
+.perfil-foto-contenedor {
+    text-align: center;
+    padding: 20px;
+}
+
+.perfil-foto,
+.perfil-foto-vacia {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 4px solid var(--villa-crema);
+}
+
+.perfil-foto-vacia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--villa-crema);
+    font-size: 65px;
+}
+
+.perfil-foto-contenedor h2 {
+    color: var(--villa-grafito);
+    overflow-wrap: anywhere;
+}
+
+.perfil-foto-contenedor p {
+    color: var(--villa-secundario);
+}
+
+.perfil-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.perfil-formulario label {
+    color: var(--villa-grafito);
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.perfil-formulario input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--villa-borde);
+    border-radius: 9px;
+    background: var(--villa-crema-claro);
+    box-sizing: border-box;
+}
+
+.perfil-formulario input:focus {
+    outline: 2px solid var(--villa-ocre);
+}
+
+.perfil-formulario input:disabled {
+    color: var(--villa-secundario);
+    cursor: not-allowed;
+}
+
+.perfil-fecha {
+    margin: 12px 0;
+    color: var(--villa-secundario);
+}
+
+.perfil-boton {
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--villa-vino);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.perfil-boton:hover {
+    background: var(--villa-oscuro);
+}
+
+.perfil-mensaje {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.perfil-mensaje.error {
+    background: #fbe9e9;
+    color: #922f36;
+}
+
+.perfil-mensaje.correcto {
+    background: #e8f2e9;
+    color: #42634e;
+}
+
+@media (max-width: 700px) {
+    .perfil-tarjeta {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 10px;
+    }
+
+    .perfil-contenedor {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .perfil-encabezado h1 {
+        font-size: 29px;
+    }
+}
+
+/* FAVORITOS VILLA 360 */
+
+.formulario-favorito {
+    display: flex;
+    justify-content: flex-end;
+    margin: 8px 0;
+}
+
+.boton-favorito {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--villa-borde);
+    border-radius: 50%;
+    background: var(--villa-crema-claro);
+    color: var(--villa-vino);
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.boton-favorito:hover {
+    background: var(--villa-vino);
+    color: white;
+    transform: scale(1.08);
+}
+
+.perfil-seccion-contrasena {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--villa-borde);
+}
+
+.perfil-seccion-contrasena h3 {
+    color: var(--villa-grafito);
+    margin-bottom: 18px;
+}
+
+.perfil-seccion-contrasena small {
+    display: block;
+    color: var(--villa-secundario);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* OPINIONES Y CALIFICACIONES */
+
+.opiniones-contenedor {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 30px 20px;
+}
+
+.opiniones-encabezado {
+    margin-bottom: 35px;
+}
+
+.opiniones-encabezado > span {
+    color: var(--villa-vino);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.opiniones-encabezado h2 {
+    color: var(--villa-grafito);
+    margin: 12px 0;
+}
+
+.opinion-formulario-contenedor,
+.opinion-tarjeta {
+    background: var(--villa-blanco);
+    border: 1px solid var(--villa-borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.opinion-formulario-contenedor form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opinion-formulario-contenedor input,
+.opinion-formulario-contenedor select,
+.opinion-formulario-contenedor textarea,
+.opinion-responder-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--villa-borde);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.opinion-usuario {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.opinion-usuario strong,
+.opinion-respuesta strong {
+    color: var(--villa-grafito);
+}
+
+.opinion-usuario span {
+    color: var(--villa-ocre);
+}
+
+.opinion-respuesta {
+    margin: 20px 0 20px 25px;
+    padding: 15px;
+    background: var(--villa-crema-claro);
+    border-left: 3px solid var(--villa-verde);
+    border-radius: 6px;
+}
+
+.opinion-responder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* SELECTOR DE IDIOMAS */
+.selector-idiomas {
+    position: relative;
+}
+
+.panel-idiomas {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+    width: 230px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--villa-borde);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.panel-idiomas.visible {
+    display: block;
+}
+
+.panel-idiomas label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+}
+
+.panel-idiomas select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--villa-borde);
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   VILLA 360 - AJUSTE DEFINITIVO VESTIMENTA
+========================================== */
+
+/* Portada de Vestimenta sin imagen */
+/* PORTADA DE VESTIMENTA CON IMAGEN DE FONDO */
+.portada-vestimenta {
+    height: auto !important;
+    min-height: 280px !important;
+    max-height: none !important;
+    background: linear-gradient(
+        90deg,
+        rgba(20, 30, 40, 0.75),
+        rgba(20, 30, 40, 0.30)
+    ) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.portada-vestimenta .imagen-portada {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.portada-vestimenta::before,
+.portada-vestimenta::after {
+    display: block;
+}
+
+/* Tarjetas del mismo tamaño que Gastronomía */
+#vestimenta .rejilla-lugares {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    align-items: stretch;
+}
+
+#vestimenta .tarjeta-lugar {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#vestimenta .imagen-lugar,
+#vestimenta .imagen-lugar-sin-foto {
+    width: 100%;
+    height: 230px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+#vestimenta .imagen-lugar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+#vestimenta .contenido-lugar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Tablets */
+@media (max-width: 1000px) {
+    #vestimenta .rejilla-lugares {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Celulares */
+@media (max-width: 650px) {
+    #vestimenta .rejilla-lugares {
+        grid-template-columns: 1fr !important;
+        padding: 14px;
+        gap: 22px;
+    }
+
+    #vestimenta .imagen-lugar,
+    #vestimenta .imagen-lugar-sin-foto {
+        height: 210px;
+    }
+
+    .portada-vestimenta {
+        min-height: 310px !important;
+    }
+}
+
+
+/* ==========================================
+   VILLA 360 - PORTADAS INTERIORES COMPACTAS
+   No modificar la portada ni el video de Inicio
+========================================== */
+
+.portada-objetivos,
+.portada-gastronomia,
+.portada-tradiciones,
+.portada-emprendimientos,
+.portada-artesanos,
+.portada-lugares {
+    min-height: 280px;
+    height: 280px;
+    padding: 35px 5%;
+    margin: 25px auto;
+    border-radius: 22px;
+}
+
+/* Imágenes de fondo */
+.portada-objetivos .imagen-portada,
+.portada-gastronomia .imagen-portada,
+.portada-tradiciones .imagen-portada,
+.portada-emprendimientos .imagen-portada,
+.portada-artesanos .imagen-portada,
+.portada-lugares .imagen-portada {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Títulos */
+.portada-objetivos h2,
+.portada-gastronomia h2,
+.portada-tradiciones h2,
+.portada-emprendimientos h2,
+.portada-artesanos h2,
+.portada-lugares h2 {
+    font-size: 34px;
+}
+
+/* Adaptación para celulares */
+@media screen and (max-width: 600px) {
+    .portada-objetivos,
+    .portada-gastronomia,
+    .portada-tradiciones,
+    .portada-emprendimientos,
+    .portada-artesanos,
+    .portada-lugares {
+        height: 250px;
+        min-height: 250px;
+        margin: 15px 12px;
+        padding: 25px 20px;
+    }
+
+    .portada-objetivos h2,
+    .portada-gastronomia h2,
+    .portada-tradiciones h2,
+    .portada-emprendimientos h2,
+    .portada-artesanos h2,
+    .portada-lugares h2 {
+        font-size: 27px;
+    }
+}
+/* =====================================================
+   VILLA 360 — REDISEÑO MAZAHUA Y OPINIONES
+===================================================== */
+
+/* Menú moderno sin alterar enlaces existentes */
+header.encabezado {
+    background: linear-gradient(135deg, #1d2023 0%, #4a1f2a 58%, #6e2d3a 100%);
+}
+.barra-superior-villa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 14px;
+}
+.barra-superior-villa .herramientas-encabezado,
+.barra-superior-villa .selector-idiomas,
+.barra-superior-villa > .icono-encabezado,
+.barra-superior-villa > .buscador-encabezado {
+    position: relative;
+}
+.icono-encabezado {
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+}
+.icono-encabezado:hover {
+    background: rgba(201,168,106,.18);
+    border-color: rgba(229,189,108,.55);
+}
+
+.menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(390px, 86vw);
+    height: 100vh;
+    z-index: 100;
+    display: block;
+    transform: translateX(-105%);
+    transition: transform .32s ease;
+    overflow-y: auto;
+    padding: 28px 26px 22px;
+    background: rgba(31,24,25,.96);
+    border-right: 1px solid rgba(229,189,108,.32);
+    box-shadow: 18px 0 45px rgba(0,0,0,.28);
+    backdrop-filter: blur(16px);
+}
+.menu.abierto { transform: translateX(0); }
+.menu-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(229,189,108,.22);
+    padding-bottom: 16px;
+}
+.menu-encabezado span {
+    color: #d7b268;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.menu-encabezado h2 { color: white; margin-top: 4px; }
+.menu-encabezado button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+.menu-subtitulo {
+    color: #d9d2ca;
+    margin: 18px 0 10px;
+    font-size: 13px;
+}
+.menu-separador {
+    width: 100%;
+    color: #d1b67c;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    margin: 18px 0 7px;
+}
+.menu a {
+    display: flex;
+    width: 100%;
+    margin: 3px 0;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+.menu a:hover {
+    transform: translateX(4px);
+    background: rgba(201,168,106,.12);
+    border-color: rgba(201,168,106,.24);
+}
+.fondo-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(20,14,15,.52);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transicion);
+}
+.fondo-menu.visible { opacity: 1; visibility: visible; }
+body.menu-activo { overflow: hidden; }
+
+/* Portadas compactas interiores */
+.portada-objetivos,
+.portada-gastronomia,
+.portada-tradiciones,
+.portada-emprendimientos,
+.portada-artesanos,
+.portada-lugares {
+    max-width: 1300px;
+    min-height: 270px;
+    height: 270px;
+    margin: 24px auto;
+    padding: 42px 6%;
+}
+.portada-objetivos h2,
+.portada-gastronomia h2,
+.portada-tradiciones h2,
+.portada-emprendimientos h2,
+.portada-artesanos h2,
+.portada-lugares h2 {
+    font-size: 38px;
+    margin: 8px 0 10px;
+}
+.portada-objetivos p,
+.portada-gastronomia p,
+.portada-tradiciones p,
+.portada-emprendimientos p,
+.portada-artesanos p,
+.portada-lugares p {
+    margin-bottom: 14px;
+}
+.portada-gastronomia .imagen-portada,
+.portada-tradiciones .imagen-portada,
+.portada-emprendimientos .imagen-portada,
+.portada-artesanos .imagen-portada,
+.portada-lugares .imagen-portada,
+.portada-objetivos .imagen-portada {
+    object-position: center 42%;
+}
+
+/* Tarjetas principales limpias */
+.opiniones-tarjeta,
+.tarjeta-lugar > hr,
+.tarjeta-lugar hr {
+    display: none !important;
+}
+.tarjeta-lugar {
+    border: 1px solid rgba(128,55,70,.10);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+.tarjeta-lugar:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--sombra-media);
+}
+.tarjeta-lugar .contenido-lugar {
+    padding: 22px;
+}
+.imagen-lugar {
+    height: 220px;
+}
+.imagen-lugar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.etiqueta-lugar { color: #9a702c; }
+.boton-favorito {
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(8px);
+}
+
+/* Apartado moderno de valoraciones y comentarios */
+.opiniones-contenedor {
+    max-width: 1200px;
+    margin: 42px auto 70px;
+    padding: 34px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(247,239,224,.96));
+    border: 1px solid rgba(128,55,70,.10);
+    box-shadow: var(--sombra-media);
+}
+.opiniones-encabezado span {
+    color: #9a702c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+.opiniones-encabezado h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2b3033;
+    margin: 6px 0;
+}
+.opinion-formulario-contenedor {
+    margin: 24px 0 18px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #fffaf2;
+    border: 1px solid #eadfc9;
+}
+.opinion-formulario-contenedor h3 { color: #602735; margin-bottom: 4px; }
+.estrellas-opinion {
+    border: 0;
+    padding: 0;
+    margin: 14px 0 10px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+.estrellas-opinion legend {
+    width: 100%;
+    margin-bottom: 7px;
+    color: #4c555a;
+    font-weight: 700;
+}
+.estrellas-opinion input {
+    position: absolute;
+    opacity: 0;
+}
+.estrellas-opinion label {
+    color: #c6bfb1;
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
+    transition: color .18s ease, transform .18s ease;
+}
+.estrellas-opinion label:hover,
+.estrellas-opinion label:hover ~ label,
+.estrellas-opinion input:checked ~ label {
+    color: #c79a45;
+}
+.campo-opinion {
+    display: block;
+    color: #4c555a;
+    font-weight: 700;
+}
+.campo-opinion textarea,
+.opinion-responder-form textarea {
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px 14px;
+    border: 1px solid #dfd2bc;
+    border-radius: 12px;
+    background: white;
+    font: inherit;
+    resize: vertical;
+}
+.campo-opinion textarea:focus,
+.opinion-responder-form textarea:focus {
+    outline: none;
+    border-color: #9a702c;
+    box-shadow: 0 0 0 3px rgba(154,112,44,.12);
+}
+.boton-publicar-opinion,
+.boton-respuesta {
+    margin-top: 10px;
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: #72283a;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+.boton-publicar-opinion:hover,
+.boton-respuesta:hover { background: #8d3548; }
+.opiniones-desplegable {
+    border-top: 1px solid #e8dcc7;
+    padding-top: 14px;
+}
+.opiniones-desplegable > summary {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    color: #602735;
+    font-weight: 800;
+}
+.opiniones-desplegable > summary::-webkit-details-marker { display: none; }
+.opiniones-desplegable > summary strong {
+    min-width: 26px;
+    height: 26px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: #efe3cb;
+    font-size: 12px;
+}
+.opiniones-lista {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+.opinion-tarjeta {
+    padding: 15px 16px;
+    border: 1px solid #eee4d2;
+    border-radius: 14px;
+    background: white;
+}
+.opinion-usuario {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.opinion-usuario strong { color: #3a3f42; }
+.estrellas-comentario { color: #bd9250; white-space: nowrap; }
+.opinion-texto { margin: 7px 0 3px; color: #4d575c; }
+.opinion-tarjeta time { color: #888; font-size: 12px; }
+.responder-comentario,
+.ver-respuestas {
+    display: inline-block;
+    margin: 8px 12px 0 0;
+    vertical-align: top;
+}
+.responder-comentario summary,
+.ver-respuestas summary {
+    cursor: pointer;
+    color: #7b3140;
+    font-size: 13px;
+    font-weight: 800;
+}
+.opinion-responder-form {
+    min-width: 280px;
+    max-width: 520px;
+    margin-top: 8px;
+}
+.opinion-responder-form label {
+    display: block;
+    font-size: 13px;
+    color: #5c6265;
+}
+.lista-respuestas {
+    min-width: 320px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    border-left: 2px solid #ddd0b7;
+}
+.opinion-respuesta { margin: 7px 0; }
+.opinion-respuesta strong { color: #602735; font-size: 13px; }
+.opinion-respuesta p { margin: 2px 0; color: #555; }
+.sin-respuestas { color: #777; font-size: 13px; }
+
+@media (max-width: 800px) {
+    .barra-superior-villa { flex-wrap: wrap; }
+    .herramientas-encabezado,
+    .selector-idiomas,
+    .barra-superior-villa > .icono-encabezado {
+        margin-left: 0;
+    }
+    .portada-objetivos,
+    .portada-gastronomia,
+    .portada-tradiciones,
+    .portada-emprendimientos,
+    .portada-artesanos,
+    .portada-lugares {
+        height: 240px;
+        min-height: 240px;
+        margin: 18px 12px;
+        padding: 30px 7%;
+    }
+    .portada-objetivos h2,
+    .portada-gastronomia h2,
+    .portada-tradiciones h2,
+    .portada-emprendimientos h2,
+    .portada-artesanos h2,
+    .portada-lugares h2 { font-size: 29px; }
+    .portada-objetivos p,
+    .portada-gastronomia p,
+    .portada-tradiciones p,
+    .portada-emprendimientos p,
+    .portada-artesanos p,
+    .portada-lugares p {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+    .portada-objetivos .simbolo-objetivos,
+    .portada-gastronomia .simbolo-gastronomia,
+    .portada-tradiciones .simbolo-tradiciones,
+    .portada-emprendimientos .simbolo-emprendimientos,
+    .portada-artesanos .simbolo-artesanos,
+    .portada-lugares .simbolo-lugares { display: none; }
+    .imagen-lugar { height: 210px; }
+    .opiniones-contenedor { margin: 28px 12px 50px; padding: 20px 16px; }
+    .opinion-responder-form,
+    .lista-respuestas { min-width: 0; max-width: 100%; }
+}
+
+/* Ajustes de perfil, comentarios, acceso e identidad del pie */
+.avatar-encabezado {
+    display: block;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    object-fit: cover;
+    border: 2px solid rgba(229,189,108,.8);
+    border-radius: 50%;
+}
+.perfil-encabezado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 210px;
+    color: #fff;
+    text-decoration: none;
+}
+.perfil-encabezado .nombre-usuario {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mensajes-sitio {
+    width: min(1120px, calc(100% - 32px));
+    margin: 20px auto 0;
+}
+.mensaje-sitio {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #f7edda;
+    border: 1px solid #e4d3b2;
+    color: #513b2c;
+}
+.mensaje-sitio.error {
+    background: #fff0ef;
+    border-color: #e8c3c0;
+    color: #7a2434;
+}
+.formulario-eliminar-opinion {
+    display: inline-block;
+    margin: 5px 12px 0 0;
+}
+.boton-eliminar-opinion {
+    border: 0;
+    padding: 4px 0;
+    background: transparent;
+    color: #8a3445;
+    font: inherit;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.boton-eliminar-opinion:hover { color: #59212e; }
+.opinion-destacada {
+    outline: 2px solid rgba(177,132,55,.65);
+    outline-offset: 3px;
+    transition: outline-color .4s ease;
+}
+.pie-villa,
+footer.pie-villa {
+    background: linear-gradient(135deg, #451b28, #652b39);
+    border-top: 3px solid #b18437;
+}
+.pie-villa .pie-contenido h2 { color: #f0d8a4; }
+.pie-villa .pie-contenido p,
+.pie-villa .pie-final { color: #f2e9df; }
+.apartado-contenido { white-space: pre-line; }
+
+.auth-page {
+    background:
+        linear-gradient(120deg, rgba(38,20,24,.52), rgba(91,40,49,.32)),
+        var(--villa-auth-background) center/cover no-repeat fixed !important;
+}
+.auth-page .contenedor {
+    border: 1px solid rgba(255,255,255,.44);
+    background: rgba(255,252,246,.84);
+    box-shadow: 0 24px 70px rgba(27,13,16,.32);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.auth-page h1 { color: #652938; }
+.auth-page input {
+    border: 1px solid rgba(91,55,61,.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,.94);
+}
+.auth-page button {
+    border-radius: 12px;
+    background: #713144;
+}
+.auth-page button:hover { background: #8b3a4e; }
+@media (max-width: 700px) {
+    .perfil-encabezado .nombre-usuario { max-width: 100px; }
+    .auth-page { background-attachment: scroll !important; }
+}
+
+/* PORTADA DE VESTIMENTA CON IMAGEN */
+.portada-vestimenta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 390px;
+}
+
+.portada-vestimenta .imagen-portada {
+    display: block !important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.portada-vestimenta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 25, 30, 0.78),
+        rgba(15, 25, 30, 0.25)
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.portada-vestimenta .portada-gastronomia-texto,
+.portada-vestimenta .simbolo-gastronomia {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ajustes visuales activos para el menú, tarjetas y páginas de acceso */
+.fondo-menu {
+    z-index: 1400;
+    background: rgba(38, 51, 61, .16);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+}
+.menu {
+    z-index: 1500;
+    background: rgba(250, 248, 243, .62);
+    border-right: 1px solid rgba(177, 132, 55, .4);
+    box-shadow: 18px 0 48px rgba(38, 51, 61, .16);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+.menu::before,
+.menu::after { content: none; display: none; }
+.menu-encabezado {
+    border-bottom-color: rgba(128, 55, 70, .2);
+}
+.menu-encabezado span,
+.menu-separador { color: #713144; }
+.menu-encabezado h2 { color: #30282a !important; }
+.menu-encabezado button {
+    border: 1px solid rgba(128, 55, 70, .2);
+    background: rgba(255, 255, 255, .55);
+    color: #542431;
+    transition: background .2s ease, border-color .2s ease;
+}
+.menu-encabezado button:hover {
+    border-color: rgba(128, 55, 70, .5);
+    background: rgba(128, 55, 70, .1);
+}
+.menu-subtitulo { color: #55494a; }
+.menu a {
+    min-height: 44px;
+    margin: 3px 0;
+    padding: 10px 13px;
+    border: 1px solid rgba(177, 132, 55, .32);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .48);
+    color: #30383d;
+    box-shadow: 0 3px 10px rgba(38, 51, 61, .045);
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.menu a:hover,
+.menu a:focus-visible,
+.menu a[aria-current="page"] {
+    transform: translateX(4px);
+    border-color: rgba(177, 132, 55, .72);
+    background: rgba(128, 55, 70, .1);
+    color: #642b3a;
+    box-shadow: 0 7px 17px rgba(38, 51, 61, .1);
+}
+.menu a:focus-visible,
+.menu-encabezado button:focus-visible {
+    outline: 2px solid #b18437;
+    outline-offset: 2px;
+}
+.menu-pie {
+    border-top: 1px solid rgba(128, 55, 70, .2);
+}
+.menu-pie p,
+.menu-pie strong { color: #3e3435; }
+.menu-pie form button {
+    border: 1px solid rgba(128, 55, 70, .3);
+    border-radius: 11px;
+    background: rgba(128, 55, 70, .1);
+    color: #642b3a;
+}
+.menu-pie form button:hover { background: rgba(128, 55, 70, .18); }
+.boton-menu { z-index: 1300; }
+
+header.encabezado {
+    background: linear-gradient(112deg, #293640 0%, #39383a 70%, #572a37 100%);
+    border-bottom: 2px solid rgba(177, 132, 55, .5);
+}
+.barra-superior-villa {
+    background: transparent;
+}
+.barra-superior-villa .icono-encabezado {
+    min-height: 44px;
+    border: 1px solid rgba(240, 215, 159, .42);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .08);
+    color: #fffaf2;
+    box-shadow: inset 0 1px rgba(255, 255, 255, .1);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.barra-superior-villa .icono-encabezado:hover,
+.barra-superior-villa .icono-encabezado:focus-visible {
+    border-color: rgba(240, 215, 159, .78);
+    background: rgba(255, 255, 255, .16);
+    transform: translateY(-1px);
+}
+.marca-villa {
+    border: 1px solid rgba(255, 255, 255, .42);
+    background: #f7efe2;
+    color: #713144;
+}
+.logo h1 { color: #fff !important; }
+.logo p { color: rgba(255, 250, 242, .82); }
+.distintivo-villa {
+    border: 1px solid rgba(240, 215, 159, .3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+}
+.distintivo-villa strong { color: #f0d79f; }
+
+.portada-inicio {
+    border: 1px solid rgba(177, 132, 55, .42);
+    box-shadow: 0 18px 44px rgba(65, 34, 39, .16);
+}
+.portada-gastronomia::before,
+.portada-gastronomia::after,
+.portada-tradiciones::before,
+.portada-tradiciones::after,
+.portada-emprendimientos::before,
+.portada-emprendimientos::after,
+.portada-artesanos::before,
+.portada-artesanos::after,
+.portada-lugares::before,
+.portada-lugares::after,
+.portada-vestimenta::before,
+.portada-vestimenta::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+}
+.portada-gastronomia-texto,
+.portada-tradiciones-texto,
+.portada-emprendimientos-texto,
+.portada-artesanos-texto,
+.portada-lugares-texto,
+.portada-vestimenta .portada-gastronomia-texto { text-shadow: 0 2px 8px rgba(30, 35, 38, .44); }
+.portada-vestimenta .imagen-portada { filter: none; }
+.bienvenida-inicio {
+    max-width: 1280px;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid rgba(128, 55, 70, .16);
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255, 252, 246, .88), rgba(243, 236, 223, .76));
+    box-shadow: 0 12px 32px rgba(65, 34, 39, .08);
+}
+.bienvenida-destacado {
+    border-color: rgba(128, 55, 70, .2);
+    background: rgba(255, 252, 246, .82);
+}
+.seccion-descubre {
+    border: 1px solid rgba(128, 55, 70, .16);
+    background: linear-gradient(145deg, #f8f2e8, #eee4d5);
+    box-shadow: 0 12px 30px rgba(65, 34, 39, .07);
+}
+.cuadricula-inicio { gap: 22px; }
+.bloque-inicio {
+    border: 1px solid rgba(177, 132, 55, .48);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(51, 30, 32, .15);
+}
+.bloque-inicio::after {
+    background: linear-gradient(180deg, rgba(69, 27, 40, .08), rgba(54, 25, 32, .82));
+}
+.bloque-inicio:hover {
+    border-color: rgba(177, 132, 55, .84);
+    box-shadow: 0 18px 38px rgba(65, 34, 39, .2);
+}
+.bloque-inicio-texto span,
+.bloque-inicio-texto strong { color: #f2d89e; }
+
+.rejilla-lugares {
+    gap: clamp(16px, 2.2vw, 26px);
+    align-items: stretch;
+}
+.tarjeta-lugar,
+#sabores .tarjeta-lugar,
+#vestimenta .tarjeta-lugar {
+    border: 1px solid rgba(177, 132, 55, .52);
+    border-radius: 24px;
+    background: linear-gradient(155deg, #fffefa, #faf6ed);
+    box-shadow: 0 10px 28px rgba(38, 51, 61, .09), 0 2px 8px rgba(177, 132, 55, .07);
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.tarjeta-lugar:hover,
+#sabores .tarjeta-lugar:hover,
+#vestimenta .tarjeta-lugar:hover {
+    transform: translateY(-5px);
+    border-color: rgba(128, 55, 70, .55);
+    box-shadow: 0 18px 38px rgba(38, 51, 61, .14), 0 4px 12px rgba(177, 132, 55, .1);
+}
+.tarjeta-lugar .contenido-lugar { padding: 22px; }
+#sabores .tarjeta-lugar .contenido-lugar,
+#vestimenta .tarjeta-lugar .contenido-lugar { padding: 22px; }
+.tarjeta-lugar h3 { color: #34383b; margin: 12px 0 8px; }
+.tarjeta-lugar .descripcion-lugar { color: #62595a; }
+.tarjeta-lugar .imagen-lugar,
+.tarjeta-lugar .imagen-lugar-sin-foto {
+    height: 224px;
+    background: #eee4d5;
+}
+.tarjeta-lugar .imagen-lugar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+    transition: transform .35s ease;
+}
+.tarjeta-lugar:hover .imagen-lugar img { transform: scale(1.035); }
+.tarjeta-lugar .enlace-mapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 9px 16px;
+    border: 1px solid rgba(177, 132, 55, .55);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #713144, #5f2938);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(38, 51, 61, .14);
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.tarjeta-lugar .enlace-mapa:hover {
+    transform: translateY(-2px);
+    background: #572a37;
+    box-shadow: 0 9px 20px rgba(38, 51, 61, .18);
+}
+.tarjeta-lugar .boton-favorito {
+    border: 1px solid rgba(128, 55, 70, .24);
+    color: #713144;
+    box-shadow: 0 4px 12px rgba(65, 34, 39, .12);
+}
+.mensaje-eliminacion-opinion {
+    margin: 8px 0 0;
+    color: #7a2434;
+    font-size: 13px;
+}
+
+.auth-page .contenedor {
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 24px;
+    background: rgba(255, 250, 242, .48);
+    box-shadow: 0 22px 58px rgba(27, 13, 16, .22), inset 0 1px rgba(255, 255, 255, .48);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+.auth-page input {
+    border: 1px solid rgba(91, 55, 61, .24);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .92);
+    color: #26333d;
+}
+.auth-page input:focus-visible { outline: 2px solid rgba(177, 132, 55, .72); outline-offset: 1px; }
+.auth-page button { box-shadow: 0 6px 16px rgba(38, 51, 61, .14); }
+.auth-page .selector-idioma-login button,
+.auth-page .selector-idioma button {
+    background: rgba(255, 255, 255, .72);
+}
+
+@media (max-width: 900px) {
+    .bienvenida-inicio { margin: 30px 16px; }
+    .seccion-descubre { margin: 28px 14px; padding: 24px 18px; }
+}
+@media (max-width: 600px) {
+    .cuadricula-inicio {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(220px, auto);
+        gap: 15px;
+    }
+    .bloque-grande { grid-column: auto; grid-row: auto; }
+    .bienvenida-inicio { grid-template-columns: 1fr; gap: 18px; }
+    .rejilla-lugares { gap: 17px; }
+    .tarjeta-lugar .imagen-lugar,
+    .tarjeta-lugar .imagen-lugar-sin-foto { height: 205px; }
+    .opiniones-contenedor { margin: 28px 12px 44px; padding: 22px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu a,
+    .bloque-inicio,
+    .tarjeta-lugar,
+    .tarjeta-lugar .imagen-lugar img { transition: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+    .menu { background: rgba(249, 246, 239, .96); }
+    .auth-page .contenedor { background: rgba(255, 250, 242, .88); }
+}

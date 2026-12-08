@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Gastronomía | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-gastronomia">
+    <img src="{% static 'img/fondo4.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada">
+    <div class="portada-gastronomia-texto">
+        <span class="etiqueta-seccion" data-es="VILLA 360 / SABORES DE NUESTRA TIERRA" data-maz="VILLA 360 / JÑAA RA ZI IN JÑIÑI">VILLA 360 / SABORES DE NUESTRA TIERRA</span>
+        <h2 data-es="La gastronomía de San José Villa de Allende" data-maz="In jñaa ra zi San José Villa de Allende">La gastronomía de San José Villa de Allende</h2>
+        <p data-es="Descubre los sabores, ingredientes y tradiciones que forman parte de nuestra identidad." data-maz="Nüü in jñaa ra zi, in jñaa ne in jñiñi yo b'übü in jñiñime.">Descubre los sabores, ingredientes y tradiciones que forman parte de nuestra identidad.</p>
+        <a href="#sabores" class="boton" data-es="Descubrir nuestros sabores →" data-maz="Nüü in jñaa ra zi →">Descubrir nuestros sabores →</a>
+    </div>
+    <div class="simbolo-gastronomia">
+        <span>01</span>
+        <p data-es="Sabores y tradiciones" data-maz="Jñaa ra zi ne jñiñi">Sabores y tradiciones</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-gastronomia">
+    <span class="etiqueta-seccion" data-es="NUESTRA IDENTIDAD" data-maz="IN JÑIÑIME">NUESTRA IDENTIDAD</span>
+    <h2 data-es="Sabores que representan nuestra cultura" data-maz="Jñaa ra zi yo xorüji in jñatjome">Sabores que representan nuestra cultura</h2>
+    <p data-es="La gastronomía de San José Villa de Allende forma parte de las costumbres y tradiciones de sus comunidades. Sus alimentos reflejan los conocimientos transmitidos de generación en generación y el aprovechamiento de los productos de la región." data-maz="In jñaa ra zi San José Villa de Allende joo b'übü in jñiñi ne in jñaa in xoñijü. In jñaa ra zi xorüji in jñiñi yo b'übü in jñaa yo b'echujnú.">La gastronomía de San José Villa de Allende forma parte de las costumbres y tradiciones de sus comunidades. Sus alimentos reflejan los conocimientos transmitidos de generación en generación y el aprovechamiento de los productos de la región.</p>
+    <p data-es="En las celebraciones familiares, fiestas patronales y reuniones comunitarias, la comida representa una forma de convivencia y preservación cultural." data-maz="Kja in mbaxua in xoñijü, in jñaa ra zi joo na joo ra nuu in xoñijü ne ra pejpi in jñatjo.">En las celebraciones familiares, fiestas patronales y reuniones comunitarias, la comida representa una forma de convivencia y preservación cultural.</p>
+</section>
+
+<!-- PLATILLOS Y PRODUCTOS -->
+<section class="seccion-gastronomia" id="sabores">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="SABORES REGIONALES" data-maz="JÑAA RA ZI IN XOÑIJÜ">SABORES REGIONALES</span>
+        <h2 data-es="Platillos y productos de nuestra región" data-maz="Jñaa ra zi in xoñijüme">Platillos y productos de nuestra región</h2>
+        <p data-es="Ingredientes y alimentos que forman parte de la cocina tradicional de nuestras comunidades." data-maz="Jñaa ra zi yo b'übü in jñaa yo b'echujnú in xoñijüme.">Ingredientes y alimentos que forman parte de la cocina tradicional de nuestras comunidades.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for tarjeta in tarjetas %}
+        <article class="tarjeta-lugar">
+            {% if tarjeta.imagen %}
+            <div class="imagen-lugar"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}" loading="lazy"></div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto"><span>🍲</span><p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p></div>
+            {% endif %}
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar" data-es="VILLA 360 / GASTRONOMÍA" data-maz="VILLA 360 / JÑAA RA ZI">VILLA 360 / GASTRONOMÍA</span>
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="gastronomia">
+                    <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if tarjeta.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+                <!-- TARJETA DINÁMICA: aquí está el cambio importante -->
+                <h3 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz|default:tarjeta.nombre }}">{{ tarjeta.nombre }}</h3>
+                <p class="descripcion-lugar" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz|default:tarjeta.descripcion }}">{{ tarjeta.descripcion }}</p>
+                <a href="{% url 'gastronomia_detalle' tarjeta.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="sin-lugares" data-es="Próximamente encontrarás más información sobre la gastronomía de San José Villa de Allende." data-maz="Ra xijmiji gi nuu más jñaa in jñaa ra zi San José Villa de Allende.">Próximamente encontrarás más información sobre la gastronomía de San José Villa de Allende.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- INVITACIÓN FINAL -->
+<section class="invitacion-gastronomia">
+    <span>VILLA 360</span>
+    <h2 data-es="Cada alimento cuenta una parte de nuestra historia." data-maz="Kada jñaa ra zi xorüji na jñaa yo b'echujnúme.">Cada alimento cuenta una parte de nuestra historia.</h2>
+    <p data-es="Te invitamos a conocer y valorar la riqueza gastronómica de San José Villa de Allende." data-maz="Ne ra nüji ra nuu ne ra xorüji in jñaa ra zi San José Villa de Allende.">Te invitamos a conocer y valorar la riqueza gastronómica de San José Villa de Allende.</p>
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}

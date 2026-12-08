@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}Cambiar contraseña | Villa 360{% endblock %}
+
+{% block contenido %}
+
+<section class="perfil-contenedor">
+    <div class="perfil-encabezado">
+        <span>SEGURIDAD DE MI CUENTA</span>
+        <h1>Cambiar contraseña</h1>
+        <p>Actualiza tu contraseña para mantener protegida tu cuenta.</p>
+    </div>
+
+    <div class="formulario-perfil">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="campo-perfil">
+                <label for="{{ form.old_password.id_for_label }}">Contraseña actual</label>
+                {{ form.old_password }}
+                {{ form.old_password.errors }}
+            </div>
+
+            <div class="campo-perfil">
+                <label for="{{ form.new_password1.id_for_label }}">Nueva contraseña</label>
+                {{ form.new_password1 }}
+                {{ form.new_password1.errors }}
+            </div>
+
+            <div class="campo-perfil">
+                <label for="{{ form.new_password2.id_for_label }}">Confirmar nueva contraseña</label>
+                {{ form.new_password2 }}
+                {{ form.new_password2.errors }}
+            </div>
+
+            <button type="submit" class="boton">Actualizar contraseña</button>
+            <a href="{% url 'mi_perfil' %}" class="enlace-mapa">Volver a mi perfil</a>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "SEGURIDAD DE MI CUENTA": "JÑIÑI IN KUENTA",
+        "Cambiar contraseña": "Xii jñaa yo njuu",
+        "Actualiza tu contraseña para mantener protegida tu cuenta.": "Xii in jñaa yo njuu pa jñii in kuenta yo jñiñi.",
+        "Contraseña actual": "Jñaa yo njuu yo b'echujnú",
+        "Nueva contraseña": "Nza'yo jñaa yo njuu",
+        "Confirmar nueva contraseña": "Ñonü nza'yo jñaa yo njuu",
+        "Actualizar contraseña": "Xii jñaa yo njuu",
+        "Volver a mi perfil": "Kuejmi kja in jñiñi"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}Mi perfil | Villa 360{% endblock %}
+
+{% block contenido %}
+
+<section class="perfil-contenedor">
+    <div class="perfil-encabezado">
+        <span>MI CUENTA</span>
+        <h1>Mi perfil</h1>
+        <p>Administra tu información personal en Villa 360.</p>
+    </div>
+
+    <div class="perfil-tarjeta">
+        <div class="perfil-foto-contenedor">
+            {% if perfil.foto %}
+                <img src="{{ perfil.foto.url }}" alt="Fotografía de perfil" class="perfil-foto">
+            {% else %}
+                <div class="perfil-foto-vacia">👤</div>
+            {% endif %}
+            <h2 data-no-translate>{{ request.user.username }}</h2>
+            <p>Miembro de Villa 360</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="perfil-formulario">
+            {% csrf_token %}
+            {% if error %}<p class="perfil-mensaje error">{{ error }}</p>{% endif %}
+            {% if mensaje %}<p class="perfil-mensaje correcto">{{ mensaje }}</p>{% endif %}
+
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" value="{{ request.user.first_name }}" required>
+
+            <label for="usuario">Nombre de usuario</label>
+            <input type="text" id="usuario" value="{{ request.user.username }}" disabled>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" value="{{ request.user.email }}" required>
+
+            <div class="perfil-seccion-contrasena">
+                <h3>Seguridad de la cuenta</h3>
+                <label for="contraseña_actual">Contraseña actual</label>
+                <input type="password" id="contraseña_actual" name="contraseña_actual" autocomplete="current-password">
+                <label for="nueva_contraseña">Nueva contraseña</label>
+                <input type="password" id="nueva_contraseña" name="nueva_contraseña" autocomplete="new-password">
+                <label for="confirmar_contraseña">Confirmar nueva contraseña</label>
+                <input type="password" id="confirmar_contraseña" name="confirmar_contraseña" autocomplete="new-password">
+                <small>Deja estos campos vacíos si no deseas cambiar tu contraseña.</small>
+            </div>
+
+            <label for="foto">Cambiar fotografía de perfil</label>
+            <input type="file" id="foto" name="foto" accept="image/*">
+
+            <div class="perfil-fecha">
+                <strong>Fecha de registro:</strong> <span data-no-translate>{{ request.user.date_joined|date:"d/m/Y" }}</span>
+            </div>
+
+            <button type="submit" class="perfil-boton">Guardar cambios</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+if (document.documentElement.lang === 'maz') {
+    const dicc = {
+        "MI CUENTA": "IN KUENTA",
+        "Mi perfil": "In jñiñi",
+        "Administra tu información personal en Villa 360.": "Peji in jñaa in jñiñi kja Villa 360.",
+        "Miembro de Villa 360": "Yo b'übü Villa 360",
+        "Nombre completo": "Jñaa in jñatjo yo b'übü",
+        "Nombre de usuario": "Jñaa in jñatjo",
+        "Correo electrónico": "Korreo",
+        "Seguridad de la cuenta": "Jñiñi in kuenta",
+        "Contraseña actual": "Jñaa yo njuu yo b'echujnú",
+        "Nueva contraseña": "Nza'yo jñaa yo njuu",
+        "Confirmar nueva contraseña": "Ñonü nza'yo jñaa yo njuu",
+        "Deja estos campos vacíos si no deseas cambiar tu contraseña.": "Jñii in joo dya b'übü jñaa si dya gi ne gi xii in jñaa yo njuu.",
+        "Cambiar fotografía de perfil": "Xii joo in jñiñi",
+        "Fecha de registro:": "Jñaa yo jñat'i:",
+        "Guardar cambios": "Peji in jñii"
+    };
+    window.Villa360I18n.registerMazahua(dicc);
+}
+</script>
+{% endblock %}

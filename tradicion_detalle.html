@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block titulo %}{{ tarjeta.nombre }} | Tradiciones Villa 360{% endblock %}
+
+{% block contenido %}
+<div class="regresar">
+    <a href="{% url 'tradiciones' %}">← Regresar a tradiciones</a>
+</div>
+
+<section class="detalle-editorial">
+    <div class="detalle-galeria">
+        {% if tarjeta.imagen %}
+            <div class="detalle-imagen-principal"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}"></div>
+        {% else %}
+            <div class="detalle-imagen-vacia"><span>✿</span><p>Fotografía próximamente</p></div>
+        {% endif %}
+        <span class="detalle-pie-imagen">TRADICIONES E IDENTIDAD DE NUESTRA COMUNIDAD</span>
+    </div>
+
+    <div class="detalle-editorial-contenido">
+        <span class="etiqueta-seccion">VILLA 360 / TRADICIONES</span>
+        <h1>{{ tarjeta.nombre }}</h1>
+        <div class="detalle-linea"></div>
+        <h2>Una tradición que mantiene viva nuestra historia</h2>
+        <p class="detalle-lugar-descripcion">{{ tarjeta.descripcion }}</p>
+        <div class="detalle-lugar-informacion">{{ tarjeta.contenido|linebreaks }}</div>
+        <div class="detalle-destacado">
+            <span>VILLA 360</span>
+            <p>Conocer nuestras tradiciones es preservar los conocimientos y costumbres de nuestra comunidad.</p>
+        </div>
+        <a href="{% url 'tradiciones' %}" class="boton">← Volver a tradiciones</a>
+    </div>
+</section>
+
+{% include 'opiniones_detalle.html' with categoria='tradiciones' tarjeta=tarjeta %}
+{% endblock %}

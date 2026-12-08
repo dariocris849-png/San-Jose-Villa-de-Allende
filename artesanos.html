@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+
+{% block titulo %}
+Artesanos | San José Villa de Allende
+{% endblock %}
+
+{% block contenido %}
+
+<!-- REGRESAR -->
+<div class="regresar">
+    <a href="{% url 'inicio' %}" data-es="← Regresar al inicio" data-maz="← Kuejmi kja mboxkua">← Regresar al inicio</a>
+</div>
+
+<!-- PORTADA -->
+<section class="portada-artesanos">
+    <img src="{% static 'img/fondo7.jpeg' %}" alt="Paisaje de San José Villa de Allende" class="imagen-portada" style="object-position: center 15%;">
+    <div class="portada-artesanos-texto">
+        <span class="etiqueta-seccion" data-es="VILLA 360 / CULTURA Y TRADICIÓN" data-maz="VILLA 360 / JÑATJO NE JÑAA YO B'ECHUJNÚ">VILLA 360 / CULTURA Y TRADICIÓN</span>
+        <h2 data-es="Artesanos de San José Villa de Allende" data-maz="Yo b'echujnú San José Villa de Allende">Artesanos de San José Villa de Allende</h2>
+        <p data-es="Manos que crean, conocimientos que permanecen y tradiciones que dan identidad a nuestra comunidad." data-maz="Yo jye'e yo b'echujnú, in mbaxua yo b'übü ne in jñaa yo uni in jñiñi in xoñijüme.">Manos que crean, conocimientos que permanecen y tradiciones que dan identidad a nuestra comunidad.</p>
+        <a href="#trabajo-artesanal" class="boton" data-es="Descubrir nuestro talento →" data-maz="Nüü in mbëfi →">Descubrir nuestro talento →</a>
+    </div>
+    <div class="simbolo-artesanos">
+        <span>360°</span>
+        <p data-es="Tradición que permanece" data-maz="Jñaa yo b'übü">Tradición que permanece</p>
+    </div>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section class="introduccion-artesanos">
+    <span class="etiqueta-seccion" data-es="NUESTRA IDENTIDAD" data-maz="IN JÑIÑI">NUESTRA IDENTIDAD</span>
+    <h2 data-es="El valor de nuestras artesanías" data-maz="In jñiñi in b'echujnúme">El valor de nuestras artesanías</h2>
+    <p data-es="Las artesanías representan una expresión importante de la cultura y la identidad de las comunidades. Cada creación refleja conocimientos, creatividad y técnicas que se transmiten entre generaciones." data-maz="In b'echujnú joo na joo ra xorüji in jñatjo ne in jñiñi in xoñijü. Kada b'echujnú xorüji in mbaxua, in mbëfi ne in jñaa yo pejpi kja yo b'echujnú.">Las artesanías representan una expresión importante de la cultura y la identidad de las comunidades. Cada creación refleja conocimientos, creatividad y técnicas que se transmiten entre generaciones.</p>
+    <p data-es="En San José Villa de Allende, el trabajo artesanal forma parte de la riqueza cultural de la región y permite conservar las tradiciones de sus habitantes." data-maz="Kja San José Villa de Allende, in mbëfi yo b'echujnú joo in jñatjo ne ra pejpi in jñaa yo b'echujnú in xoñijü.">En San José Villa de Allende, el trabajo artesanal forma parte de la riqueza cultural de la región y permite conservar las tradiciones de sus habitantes.</p>
+</section>
+
+<!-- TRABAJO ARTESANAL -->
+<section class="seccion-artesanos" id="trabajo-artesanal">
+    <div class="titulo-seccion">
+        <span class="etiqueta-seccion" data-es="EXPRESIONES CULTURALES" data-maz="JÑAA JÑATJO">EXPRESIONES CULTURALES</span>
+        <h2 data-es="El arte de nuestras manos" data-maz="In mbëfi in jye'eme">El arte de nuestras manos</h2>
+        <p data-es="Conocimientos, creatividad y tradición presentes en el trabajo artesanal." data-maz="Mbaxua, mbëfi ne jñaa kja in mbëfi yo b'echujnú.">Conocimientos, creatividad y tradición presentes en el trabajo artesanal.</p>
+    </div>
+
+    <div class="rejilla-lugares">
+        {% for tarjeta in tarjetas %}
+        <article class="tarjeta-lugar">
+            {% if tarjeta.imagen %}
+            <div class="imagen-lugar"><img src="{{ tarjeta.imagen.url }}" alt="{{ tarjeta.nombre }}" loading="lazy"></div>
+            {% else %}
+            <div class="imagen-lugar-sin-foto"><span>🏺</span><p data-es="Imagen próximamente" data-maz="Joo ra nuu ra xijmiji">Imagen próximamente</p></div>
+            {% endif %}
+
+            <div class="contenido-lugar">
+                <span class="etiqueta-lugar" data-es="VILLA 360 / ARTESANOS" data-maz="VILLA 360 / YO B'ECHUJNÚ">VILLA 360 / ARTESANOS</span>
+                <form method="POST" action="{% url 'alternar_favorito' %}" class="formulario-favorito">
+                    {% csrf_token %}
+                    <input type="hidden" name="categoria" value="artesanos">
+                    <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+                    <button type="submit" class="boton-favorito" aria-label="Agregar o quitar de favoritos" title="Agregar o quitar de favoritos">
+                        {% if tarjeta.slug in favoritos %}♥{% else %}♡{% endif %}
+                    </button>
+                </form>
+
+                <!-- TARJETA DINÁMICA -->
+                <h3 data-es="{{ tarjeta.nombre }}" data-maz="{{ tarjeta.nombre_maz|default:tarjeta.nombre }}">{{ tarjeta.nombre }}</h3>
+                <p class="descripcion-lugar" data-es="{{ tarjeta.descripcion }}" data-maz="{{ tarjeta.descripcion_maz|default:tarjeta.descripcion }}">{{ tarjeta.descripcion }}</p>
+                <a href="{% url 'artesano_detalle' tarjeta.slug %}" class="enlace-mapa" data-es="Descubrir más →" data-maz="Nüü más →">Descubrir más →</a>
+            </div>
+        </article>
+        {% empty %}
+            <div class="sin-lugares" data-es="Próximamente encontrarás más información sobre los artesanos de Villa de Allende." data-maz="Ra xijmiji gi nuu más jñaa in yo b'echujnú Villa de Allende.">Próximamente encontrarás más información sobre los artesanos de Villa de Allende.</div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- IMPORTANCIA -->
+<section class="importancia-artesanos">
+    <div class="numero-artesano-grande">05</div>
+    <div class="texto-importancia-artesanos">
+        <span class="etiqueta-seccion" data-es="VALORAR NUESTRAS RAÍCES" data-maz="NUU IN JÑIÑI">VALORAR NUESTRAS RAÍCES</span>
+        <h2 data-es="Reconocer el trabajo de nuestros artesanos" data-maz="Nüü in mbëfi in yo b'echujnúme">Reconocer el trabajo de nuestros artesanos</h2>
+        <p data-es="El trabajo artesanal merece reconocimiento porque conserva conocimientos tradicionales y representa una fuente de creatividad y sustento para muchas familias." data-maz="In mbëfi yo b'echujnú joo ra nuu pokjü in mbaxua yo b'echujnú ne in mbëfi ra xorüji in xoñijü.">El trabajo artesanal merece reconocimiento porque conserva conocimientos tradicionales y representa una fuente de creatividad y sustento para muchas familias.</p>
+        <p data-es="Apoyar a los artesanos significa valorar su esfuerzo, sus conocimientos y la riqueza cultural de San José Villa de Allende." data-maz="Peji yo b'echujnú joo nuu in mbëfi, in mbaxua ne in jñatjo San José Villa de Allende.">Apoyar a los artesanos significa valorar su esfuerzo, sus conocimientos y la riqueza cultural de San José Villa de Allende.</p>
+    </div>
+</section>
+
+<!-- INVITACIÓN -->
+<section class="invitacion-artesanos">
+    <span>VILLA 360</span>
+    <h2 data-es="Cada creación conserva una parte de nuestra historia." data-maz="Kada b'echujnú pejpi na parte in jñaa yo b'echujnúme.">Cada creación conserva una parte de nuestra historia.</h2>
+    <p data-es="Te invitamos a descubrir el talento de nuestra comunidad y contribuir a la conservación de sus tradiciones." data-maz="Gi xijme ra nuu in mbëfi in xoñijüme ne ra pejpi in jñaa yo b'echujnú.">Te invitamos a descubrir el talento de nuestra comunidad y contribuir a la conservación de sus tradiciones.</p>
+    <a href="{% url 'contacto' %}" class="boton" data-es="Compartir información →" data-maz="Ts'ixki jñaa →">Compartir información →</a>
+</section>
+
+{% endblock %}

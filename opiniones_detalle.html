@@ -1,0 +1,252 @@
+<section class="opiniones-contenedor" id="opiniones">
+    <div class="opiniones-encabezado">
+        <span data-es="COMUNIDAD VILLA 360" data-maz="XOÑIJÜ VILLA 360">COMUNIDAD VILLA 360</span>
+        <h2 data-es="Valoraciones y comentarios" data-maz="JÑIÑI NE JÑAA">Valoraciones y comentarios</h2>
+        <p>Calificación promedio: <strong id="promedio-valoracion">{{ tarjeta.promedio_valoracion|floatformat:1 }}</strong> / 5 ★</p>
+    </div>
+
+    <div class="opinion-formulario-contenedor">
+        <h3 data-es="Comparte tu experiencia" data-maz="TS'IXKI IN JÑAA GI NUU">Comparte tu experiencia</h3>
+        <p data-es="Tu opinión puede ayudar a otras personas a conocer mejor este lugar." data-maz="In jñaa gi pejpi yo nte'e ra nüü in joo.">Tu opinión puede ayudar a otras personas a conocer mejor este lugar.</p>
+        <form method="POST" action="{% url 'enviar_opinion' %}">
+            {% csrf_token %}
+            <input type="hidden" name="categoria" value="{{ categoria }}">
+            <input type="hidden" name="tarjeta_slug" value="{{ tarjeta.slug }}">
+
+            <fieldset class="estrellas-opinion">
+                <legend data-es="Tu calificación" data-maz="In jñiñi">Tu calificación</legend>
+                {% for estrella in "54321" %}
+                    <input type="radio" name="valoracion" id="valoracion-{{ categoria }}-{{ forloop.counter }}" value="{{ estrella }}" required>
+                    <label for="valoracion-{{ categoria }}-{{ forloop.counter }}" title="{{ estrella }} estrellas">★</label>
+                {% endfor %}
+            </fieldset>
+
+            <label class="campo-opinion" for="comentario-{{ categoria }}-{{ tarjeta.slug }}">
+                <span data-es="Tu opinión" data-maz="In jñaa">Tu opinión</span>
+                <textarea name="comentario" id="comentario-{{ categoria }}-{{ tarjeta.slug }}" maxlength="1000" rows="4" placeholder="Escribe tu experiencia..." required></textarea>
+            </label>
+            <button type="submit" class="boton-publicar-opinion" data-es="Publicar opinión" data-maz="PEJI IN JÑAA">Publicar opinión</button>
+        </form>
+    </div>
+
+    <details class="opiniones-desplegable">
+        <summary>
+            <span data-es="Ver comentarios" data-maz="NUU JÑAA">Ver comentarios</span>
+            <strong class="conteo-opiniones">{{ tarjeta.opiniones.count }}</strong>
+        </summary>
+
+        <div class="opiniones-lista">
+            {% for opinion in tarjeta.opiniones.all %}
+                <article class="opinion-tarjeta" id="opinion-{{ opinion.id }}">
+                    <div class="opinion-usuario">
+                        <strong data-no-translate>{{ opinion.usuario.username }}</strong>
+                        <span class="estrellas-comentario" aria-label="{{ opinion.valoracion }} de 5 estrellas">
+                            {% for estrella in "12345" %}{% if forloop.counter <= opinion.valoracion %}★{% else %}☆{% endif %}{% endfor %}
+                        </span>
+                    </div>
+                    <p class="opinion-texto" data-no-translate>{{ opinion.comentario }}</p>
+                    <time datetime="{{ opinion.fecha|date:'c' }}">{{ opinion.fecha|date:"d/m/Y H:i" }}</time>
+                    {% if request.user.id == opinion.usuario_id %}
+                        <form method="POST" action="{% url 'eliminar_opinion' opinion.id %}" class="formulario-eliminar-opinion">
+                            {% csrf_token %}
+                            <button type="submit" class="boton-eliminar-opinion" data-es="Eliminar mi comentario" data-maz="XII IN JÑAA">Eliminar mi comentario</button>
+                        </form>
+                    {% endif %}
+
+                    <details class="responder-comentario">
+                        <summary data-es="Responder" data-maz="ÑONÜ">Responder</summary>
+                        <form method="POST" action="{% url 'responder_opinion' opinion.id %}" class="opinion-responder-form">
+                            {% csrf_token %}
+                            <label for="respuesta-{{ opinion.id }}" data-es="Tu respuesta" data-maz="In ñonü">Tu respuesta</label>
+                            <textarea name="respuesta" id="respuesta-{{ opinion.id }}" maxlength="1000" rows="2" placeholder="Escribe una respuesta..." data-placeholder-es="Escribe una respuesta..." data-placeholder-maz="Xot'i na ñonü..." required></textarea>
+                            <button type="submit" class="boton-respuesta" data-es="Enviar respuesta" data-maz="PEJI ÑONÜ">Enviar respuesta</button>
+                        </form>
+                    </details>
+
+                    <details class="ver-respuestas">
+                        <summary><span data-es="Ver respuestas" data-maz="NUU ÑONÜ">Ver respuestas</span> (<strong class="conteo-respuestas">{{ opinion.respuestas.count }}</strong>)</summary>
+                        <div class="lista-respuestas">
+                            {% for respuesta in opinion.respuestas.all %}
+                                <div class="opinion-respuesta" id="respuesta-{{ respuesta.id }}">
+                                    <strong data-no-translate>{{ respuesta.usuario.username }}</strong>
+                                    <p data-no-translate>{{ respuesta.comentario }}</p>
+                                    <time datetime="{{ respuesta.fecha|date:'c' }}">{{ respuesta.fecha|date:"d/m/Y H:i" }}</time>
+                                    {% if request.user.id == respuesta.usuario_id %}
+                                        <form method="POST" action="{% url 'eliminar_opinion' respuesta.id %}" class="formulario-eliminar-opinion">
+                                            {% csrf_token %}
+                                            <button type="submit" class="boton-eliminar-opinion" data-es="Eliminar mi respuesta" data-maz="XII IN ÑONÜ">Eliminar mi respuesta</button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            {% empty %}
+                                <p class="sin-respuestas" data-es="Aún no hay respuestas." data-maz="Ngejma dya b'übü ñonü.">Aún no hay respuestas.</p>
+                            {% endfor %}
+                        </div>
+                    </details>
+                </article>
+            {% empty %}
+                <div class="sin-lugares">
+                    <h3 data-es="Aún no hay opiniones." data-maz="Ngejma dya b'übü jñaa.">Aún no hay opiniones.</h3>
+                    <p data-es="Sé la primera persona en compartir su experiencia." data-maz="Gi mboxkua ra ts'ixki in jñaa gi nuu.">Sé la primera persona en compartir su experiencia.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </details>
+</section>
+
+<script>
+(function () {
+    function buscarAnclaVisual(elementoEliminado) {
+        const candidatos = Array.from(document.querySelectorAll(
+            '#opiniones .opinion-tarjeta, #opiniones .opinion-respuesta, #opiniones .opiniones-desplegable > summary'
+        )).filter(function (elemento) {
+            return elemento !== elementoEliminado && !elementoEliminado.contains(elemento);
+        }).map(function (elemento) {
+            const rectangulo = elemento.getBoundingClientRect();
+            return {
+                elemento: elemento,
+                arriba: rectangulo.top,
+                centro: rectangulo.top + rectangulo.height / 2,
+                visible: rectangulo.bottom > 0 && rectangulo.top < window.innerHeight
+            };
+        }).filter(function (candidato) {
+            return candidato.visible;
+        }).sort(function (a, b) {
+            return Math.abs(a.centro - window.innerHeight / 2)
+                - Math.abs(b.centro - window.innerHeight / 2);
+        });
+
+        return candidatos[0] || null;
+    }
+
+    function mostrarError(formulario, mensaje) {
+        let aviso = formulario.querySelector('.mensaje-eliminacion-opinion');
+        if (!aviso) {
+            aviso = document.createElement('p');
+            aviso.className = 'mensaje-eliminacion-opinion';
+            aviso.setAttribute('role', 'status');
+            formulario.appendChild(aviso);
+        }
+        aviso.textContent = mensaje;
+    }
+
+    document.addEventListener('submit', async function (evento) {
+        const formulario = evento.target.closest('.formulario-eliminar-opinion');
+        if (!formulario) return;
+
+        evento.preventDefault();
+        const boton = formulario.querySelector('button[type="submit"]');
+        if (!boton || boton.disabled) return;
+        boton.disabled = true;
+
+        const comentario = formulario.closest('.opinion-tarjeta, .opinion-respuesta');
+        const esRespuesta = comentario.classList.contains('opinion-respuesta');
+        const tarjetaRaiz = esRespuesta
+            ? comentario.closest('.opinion-tarjeta')
+            : comentario;
+        const ancla = buscarAnclaVisual(comentario);
+        const desplazamientoInicial = window.scrollY;
+
+        try {
+            const respuesta = await fetch(formulario.action, {
+                method: 'POST',
+                body: new FormData(formulario),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            });
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.success) {
+                throw new Error(resultado.mensaje || 'No se pudo eliminar el comentario.');
+            }
+
+            comentario.remove();
+
+            if (esRespuesta) {
+                const lista = tarjetaRaiz.querySelector('.lista-respuestas');
+                const respuestasRestantes = lista.querySelectorAll('.opinion-respuesta');
+                const contador = tarjetaRaiz.querySelector('.conteo-respuestas');
+                if (contador) contador.textContent = String(respuestasRestantes.length);
+                if (respuestasRestantes.length === 0) {
+                    const vacio = document.createElement('p');
+                    vacio.className = 'sin-respuestas';
+                    vacio.dataset.es = 'Aún no hay respuestas.';
+                    vacio.dataset.maz = 'Ngejma dya b’übü ñonü.';
+                    vacio.textContent = vacio.dataset.es;
+                    lista.appendChild(vacio);
+                }
+            } else {
+                const contador = document.querySelector('.conteo-opiniones');
+                const lista = document.querySelector('.opiniones-lista');
+                const opinionesRestantes = lista.querySelectorAll('.opinion-tarjeta');
+                if (contador) contador.textContent = String(opinionesRestantes.length);
+                if (resultado.promedio_valoracion !== null) {
+                    const promedio = document.getElementById('promedio-valoracion');
+                    if (promedio) {
+                        promedio.textContent = Number(resultado.promedio_valoracion).toFixed(1);
+                    }
+                }
+                if (opinionesRestantes.length === 0) {
+                    const vacio = document.createElement('div');
+                    vacio.className = 'sin-lugares';
+                    const titulo = document.createElement('h3');
+                    titulo.dataset.es = 'Aún no hay opiniones.';
+                    titulo.dataset.maz = 'Ngejma dya b’übü jñaa.';
+                    titulo.textContent = titulo.dataset.es;
+                    const descripcion = document.createElement('p');
+                    descripcion.dataset.es = 'Sé la primera persona en compartir su experiencia.';
+                    descripcion.dataset.maz = 'Gi mboxkua ra ts’ixki in jñaa gi nuu.';
+                    descripcion.textContent = descripcion.dataset.es;
+                    vacio.append(titulo, descripcion);
+                    lista.appendChild(vacio);
+                }
+            }
+
+            requestAnimationFrame(function () {
+                const documento = document.documentElement;
+                const comportamientoAnterior = documento.style.scrollBehavior;
+                documento.style.scrollBehavior = 'auto';
+                if (ancla && ancla.elemento.isConnected) {
+                    const diferencia = ancla.elemento.getBoundingClientRect().top - ancla.arriba;
+                    window.scrollTo(0, window.scrollY + diferencia);
+                } else {
+                    window.scrollTo(0, desplazamientoInicial);
+                }
+                documento.style.scrollBehavior = comportamientoAnterior;
+            });
+        } catch (error) {
+            mostrarError(formulario, error.message);
+        } finally {
+            if (boton.isConnected) boton.disabled = false;
+        }
+    });
+})();
+
+(function () {
+    const fragment = window.location.hash;
+    if (!fragment || (fragment !== '#opiniones' && !/^#(?:opinion|respuesta)-\d+$/.test(fragment))) return;
+
+    const target = document.getElementById(fragment.slice(1));
+    if (!target) return;
+
+    document.querySelectorAll('.opiniones-desplegable').forEach(function (details) {
+        details.open = true;
+    });
+
+    let parent = target.parentElement;
+    while (parent) {
+        if (parent.tagName === 'DETAILS') parent.open = true;
+        parent = parent.parentElement;
+    }
+
+    requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (target.classList.contains('opinion-tarjeta') || target.classList.contains('opinion-respuesta')) {
+            target.classList.add('opinion-destacada');
+        }
+    });
+})();
+</script>
